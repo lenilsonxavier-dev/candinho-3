@@ -767,8 +767,7 @@ const CONHECIMENTO_CANDINHO: ConhecimentoItem[] = [
       'o que significa inovar', 'o que e inovar', 'o que é inovar',
       'qual a inovacao do candinho', 'qual a inovação do candinho',
       'qual a inovacao do projeto', 'qual a inovação do projeto',
-      'do pincel ao pixel', 'pequenos artistas do quirino', 'fei fei li', 'fei-fei li',
-      'inovacao', 'inovação', 'inovador', 'inovadora', 'inovar'
+      'do pincel ao pixel', 'pequenos artistas do quirino', 'fei fei li', 'fei-fei li'
     ],
     resposta: RESPOSTA_INOVACAO,
     matchedKey: 'inovacao'
@@ -4086,10 +4085,7 @@ export const PORQUES_ARTE: PorqueItem[] = [
       "o que e ser inovador",
       "o que é ser inovador",
       "o que e ser inovador para o candinho",
-      "o que é ser inovador para o candinho",
-      "inovador",
-      "inovacao",
-      "inovação"
+      "o que é ser inovador para o candinho"
     ],
     pergunta: "Por que o Candinho é inovador? O que é inovação?",
     resposta: RESPOSTA_INOVACAO
@@ -5228,10 +5224,18 @@ function resolverAjudaFunk(normalizedMsg: string): { reply: string, matchedKey?:
 export function resolverPerguntaInovacao(normalizedMsg: string): { reply: string, matchedKey: string } | null {
   if (!normalizedMsg) return null;
 
-  const isPerguntaInovacao = 
-    normalizedMsg.includes("inovac") || // inovacao, inovação, inovações...
-    normalizedMsg.includes("inovad") || // inovador, inovadora, inovadores...
-    normalizedMsg.includes("inovar") || // inovar, inova...
+  // Nunca sequestrar mensagens emocionais, negações ou correções do usuário
+  const ehEmocionalOuNegacao =
+    /\b(triste|tristeza|perdi|chatead\w*|chorando|chorei|angustia|ansios\w*|raiva|medo|frustrad\w*|desanimad\w*)\b/.test(normalizedMsg) ||
+    /\b(nao perguntei|nao pedi|nao quero|nao foi isso|nao falei|nao disse|esqueca|para de)\b/.test(normalizedMsg);
+
+  if (ehEmocionalOuNegacao) {
+    return null;
+  }
+
+  const isPerguntaInovacao =
+    /\b(o que e|o que significa|qual e|qual a)\s+(ser\s+)?(inovac\w*|inovador\w*)/.test(normalizedMsg) ||
+    /\b(por que|porque)\s+(o\s+)?candinho\s+e\s+inovador/.test(normalizedMsg) ||
     normalizedMsg.includes("pincel ao pixel") ||
     normalizedMsg.includes("artistas do quirino") ||
     normalizedMsg.includes("fei fei li") ||
@@ -5262,6 +5266,32 @@ function resolverMensagemLocalmenteRaw(mensagem: string, lib: Record<string, any
     return {
       reply: saudacoes[Math.floor(Math.random() * saudacoes.length)],
       matchedKey: "saudacao_nome"
+    };
+  }
+
+  // Prioridade máxima para sentimentos/emoções antes de qualquer palavra-chave técnica
+  if (/\b(estou triste|me sinto triste|triste|tristeza|chorei|chorando|chatead\w*|magoad\w*|frustrad\w*|desanimad\w*|perdi o concurso|perdi a|perdi meu)\b/.test(normalizedMsg)) {
+    return {
+      reply: getRandomElement(atividadesTriste),
+      matchedKey: "tristeza"
+    };
+  }
+  if (/\b(ansioso|ansiosa|ansiedade|nervoso|nervosa|com medo|assustad\w*)\b/.test(normalizedMsg)) {
+    return {
+      reply: getRandomElement(atividadesAnsioso),
+      matchedKey: "ansiedade"
+    };
+  }
+  if (/\b(angustia|angustiad\w*|aperto no peito)\b/.test(normalizedMsg)) {
+    return {
+      reply: getRandomElement(atividadesAngustia),
+      matchedKey: "angustia"
+    };
+  }
+  if (/\b(com raiva|raiva|zangad\w*|bravo|brava|raivos\w*)\b/.test(normalizedMsg)) {
+    return {
+      reply: getRandomElement(atividadesRaiva),
+      matchedKey: "raiva"
     };
   }
 

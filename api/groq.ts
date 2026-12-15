@@ -1454,7 +1454,7 @@ export default async function handler(req: any, res: any) {
           `Oi, **${nomeCrianca}**! Que alegria falar com você! 🤩 Me conta: qual assunto de arte ou imaginação você quer explorar agora?`
         ];
         textoFinal = saudacoes[Math.floor(Math.random() * saudacoes.length)];
-      } else if (localResult && analise.modo !== "fora_do_campo_arte") {
+      } else if (localResult && analise.modo !== "fora_do_campo_seguro") {
         if (containsImageKeywords && localResult.matchedKey && lib[localResult.matchedKey]) {
           const item = lib[localResult.matchedKey];
           const nomeFormatado = item.palavras_chave?.[0]
@@ -1489,7 +1489,8 @@ export default async function handler(req: any, res: any) {
     );
 
     const permitirImagemNesteTurno =
-      analise.modo !== "fora_do_campo_arte" &&
+      analise.modo !== "fora_do_campo_seguro" &&
+      analise.modo !== "correcao_dialogo" &&
       analise.modo !== "dificuldade_aprendizagem" &&
       analise.modo !== "acolhimento_emocional";
 

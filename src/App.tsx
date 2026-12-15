@@ -697,31 +697,18 @@ export default function App() {
     // Verify local structured dictionary immediately (client-side matching guarantee)
     const lowerQuery = queryText.toLowerCase().trim();
     const palavrasEmocionais = [
-      'triste', 'ansios', 'raiva', 'angustia', 'chateado', 'chateada', 'magoado', 'magoada',
-      'com medo', 'assustado', 'assustada', 'tristeza', 'ansiedade', 'nervoso', 'nervosa',
-      'chorei', 'chorando', 'sozinho', 'sozinha', 'solitario', 'solitaria', 'ruim'
+      'triste', 'ansios', 'raiva', 'angustia', 'chatead', 'magoad',
+      'com medo', 'assustad', 'tristeza', 'ansiedade', 'nervos',
+      'chorei', 'chorando', 'sozinho', 'sozinha', 'solitari', 'frustrad',
+      'desanimad', 'decepcionad', 'perdi o', 'perdi a', 'perdi meu', 'perdi minha'
     ];
     const isEmotionalQuery = palavrasEmocionais.some(palavra => lowerQuery.includes(palavra));
-    const containsArtKeywords = 
-      lowerQuery.includes("desenho") ||
-      lowerQuery.includes("pintura") ||
-      lowerQuery.includes("esboço") ||
-      lowerQuery.includes("esboco") ||
-      lowerQuery.includes("arte") ||
-      lowerQuery.includes("danca") ||
-      lowerQuery.includes("dança") ||
-      lowerQuery.includes("música") ||
-      lowerQuery.includes("musica") ||
-      lowerQuery.includes("poema") ||
-      lowerQuery.includes("poesia") ||
-      lowerQuery.includes("quem foi") ||
-      lowerQuery.includes("mostre") ||
-      lowerQuery.includes("mostra");
+    const containsTopicalSwitch = /\b(desenho|pintura|esboco|esboço|arte|danca|dança|musica|música|poema|poesia|quem foi|mostre|mostra|piada|charada|anime|manga|mangá|futebol|esporte|jogo|brincadeira|curiosidade|escola|muda de assunto|mudar de assunto|outro assunto)\b/.test(lowerQuery);
 
     let novoContexto = contextoEmocional;
     if (isEmotionalQuery) {
       novoContexto = "true";
-    } else if (containsArtKeywords) {
+    } else if (containsTopicalSwitch) {
       novoContexto = null;
     }
 
