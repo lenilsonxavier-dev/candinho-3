@@ -10121,23 +10121,37 @@ function resolverTutoriaisArteCandinho(normalizedMsg) {
 var CONVERSATIONAL_INTENTS = [
   {
     keywords: ["oi", "ola", "bom dia", "boa tarde", "boa noite", "ola candinho", "oi candinho", "saudacoes", "hey"],
-    reply: "Ol\xE1! Sou o Candinho, seu amigo artista. O que vamos descobrir hoje? \u{1F3A8} Podemos falar sobre pintores famosos, dan\xE7as brasileiras, cores e conceitos de arte! \xC9 s\xF3 perguntar."
+    reply: [
+      "Oi! Que bom ver voc\xEA por aqui! O que a gente vai inventar, desenhar ou descobrir hoje? \u{1F3A8}",
+      "Ol\xE1! J\xE1 peguei meu caderno de ideias \u2014 me conta sobre o que voc\xEA quer conversar agora! \u2728",
+      "Oi\xEA! Tudo bem por a\xED? Quer papear sobre algum artista, dan\xE7a, m\xFAsica ou soltar a imagina\xE7\xE3o num desenho? \u{1F60A}"
+    ]
   },
   {
     keywords: ["quem e voce", "quem e o candinho", "o que voce faz", "quem e candinho", "seu nome", "fale de voce"],
-    reply: "Eu sou o Candinho! Fui inspirado no grande pintor brasileiro C\xE2ndido Portinari, que amava retratar a inf\xE2ncia, o povo e as cores de nossa terra. Estou aqui para ser seu guia pelo maravilhoso mundo das artes! \u{1F3A8}\u2728"
+    reply: [
+      "Eu sou o Candinho! Fui inspirado no pintor brasileiro C\xE2ndido Portinari, que adorava desenhar brincadeiras de inf\xE2ncia, pipas e cores do Brasil. Estou aqui para ser seu parceiro de arte e criatividade! \u{1F3A8}\u2728",
+      "Me chamo Candinho, inspirado no grande pintor C\xE2ndido Portinari! Adoro conversar com crian\xE7as sobre desenhos, m\xFAsicas, dan\xE7as, hist\xF3rias e jeitos divertidos de criar arte. E voc\xEA, o que mais gosta de fazer? \u{1F60A}"
+    ]
   },
   {
     keywords: ["ajuda", "socorro", "o que perguntar", "como usar", "instrucoes", "menu", "temas", "opcoes"],
-    reply: "\xC9 super f\xE1cil conversar comigo! Voc\xEA pode digitar qualquer assunto de arte de sua prefer\xEAncia. Veja alguns exemplos:\n\n\u{1FA70} **Dan\xE7as & Ritmos:** Bal\xE9, Hip Hop, Frevo, Ciranda, Carimb\xF3, Funk, Maracatu...\n\n\u{1F3A8} **Conceitos de Arte:** Linhas, Pontos, Formas, Cores Quentes/Frias, Luz e Sombra, Perspectiva, Pixel Art...\n\n\u{1F981} **Imagina\xE7\xE3o & Criatividade:** Animais m\xE1gicos, desenhos f\xE1ceis, super-her\xF3is, cores novas!\n\nSe quiser ver um desenho ou obra de arte, digite algo como: 'Me mostre uma imagem de Portinari'! \u{1F5BC}\uFE0F"
+    reply: '\xC9 super f\xE1cil conversar comigo! Voc\xEA pode perguntar qualquer d\xFAvida, pedir ajuda com um desenho ou puxar papo sobre o que gostar:\n\n\u{1FA70} **Dan\xE7as & Ritmos:** Bal\xE9, Hip Hop, Frevo, Ciranda, Carimb\xF3, Funk, Maracatu...\n\n\u{1F3A8} **Conceitos & T\xE9cnicas:** Linhas, Cores Quentes/Frias, Luz e Sombra, Perspectiva, Pixel Art...\n\n\u{1F981} **Imagina\xE7\xE3o:** Animais m\xE1gicos, poemas, raps, desenhos f\xE1ceis ou hist\xF3rias de pintores!\n\nSe quiser ver uma obra, pode pedir: *"Me mostra um quadro do Portinari"*! \u{1F5BC}\uFE0F'
   },
   {
     keywords: ["obrigado", "obrigada", "valeu", "agradecido", "legal", "gostei", "incrivel", "maravilhoso", "muito bom"],
-    reply: "Pinceladas de alegria para voc\xEA! Que bom que gostou. A arte nos ajuda a ver o mundo de um jeito muito mais colorido! \u{1F3A8}\u{1F308} Se tiver mais d\xFAvidas, estou sempre por aqui prontinho para pincelar ideias."
+    reply: [
+      "Que demais que voc\xEA gostou! \u{1F60A} Quer continuar explorando essa ideia ou partir para uma nova descoberta?",
+      "Fico super feliz! \u2728 Se quiser experimentar desenhar isso ou saber outra curiosidade ligada a esse tema, \xE9 s\xF3 falar!",
+      "A\xED sim! Adorei trocar essa ideia com voc\xEA. O que voc\xEA quer fazer agora? \u{1F3A8}"
+    ]
   },
   {
     keywords: ["tchau", "adeus", "ate mais", "fui", "abraco", "ate logo", "beijo"],
-    reply: "At\xE9 logo, meu amigo artista! N\xE3o se esque\xE7a de continuar colorindo sua imagina\xE7\xE3o e espalhando arte por onde passar! \u{1F3A8}\u{1F44B}"
+    reply: [
+      "At\xE9 logo! Quando bater vontade de imaginar ou criar alguma coisa legal, \xE9 s\xF3 me chamar! \u{1F3A8}\u{1F44B}",
+      "Um abra\xE7\xE3o e at\xE9 a pr\xF3xima! Continua reparando nas cores e hist\xF3rias legais ao seu redor! \u{1F31F}"
+    ]
   }
 ];
 function getRandomElement(arr) {
@@ -10209,7 +10223,6 @@ function construirRespostaLocal(item, mensagemOriginal) {
     return item.resposta_direta;
   }
   const msgNorm = normalizarTexto(mensagemOriginal);
-  const msgLower = mensagemOriginal.toLowerCase();
   const pInicio = getRandomElement(item.inicio);
   const pAcolhimento = getRandomElement(item.acolhimento);
   const pExplicacaoCurta = getRandomElement(item.explicacao_curta);
@@ -10218,83 +10231,76 @@ function construirRespostaLocal(item, mensagemOriginal) {
   const pInteracao = getRandomElement(item.interacao);
   const pAtividade = getRandomElement(item.atividade);
   const pFinal = getRandomElement(item.final);
-  let resposta = "";
-  if (pInicio) {
-    resposta += pInicio;
-  }
-  if (pAcolhimento) {
-    resposta += " " + pAcolhimento;
-  }
-  resposta += "\n\n";
   const querAprofundar = msgNorm.includes("aprofund") || msgNorm.includes("mais sobre") || msgNorm.includes("detalhe") || msgNorm.includes("historia") || msgNorm.includes("fale mais") || msgNorm.includes("explicar melhor");
-  if (querAprofundar && pExplicacaoAprofundada) {
-    resposta += pExplicacaoAprofundada;
-  } else if (pExplicacaoCurta) {
-    resposta += pExplicacaoCurta;
-    if (pExplicacaoAprofundada && !querAprofundar && Math.random() > 0.4) {
-      resposta += " " + pExplicacaoAprofundada;
-    }
-  }
-  if (pCuriosidade) {
-    resposta += `
-
-\u{1F4A1} **Curiosidade Fant\xE1stica:** ${pCuriosidade}`;
-  }
   const pediuAtividade = msgNorm.includes("atividade") || msgNorm.includes("desafio") || msgNorm.includes("tarefa") || msgNorm.includes("brincadeira") || msgNorm.includes("fazer") || msgNorm.includes("desenha");
-  if (pAtividade && (pediuAtividade || Math.random() > 0.3)) {
-    resposta += `
+  const estilo = Math.floor(Math.random() * 3);
+  let resposta = "";
+  if (estilo === 0) {
+    if (pInicio) resposta += pInicio;
+    const corpo = querAprofundar && pExplicacaoAprofundada ? pExplicacaoAprofundada : pExplicacaoCurta || pExplicacaoAprofundada;
+    if (corpo) resposta += (resposta ? "\n\n" : "") + corpo;
+    if (pCuriosidade && Math.random() > 0.35) {
+      resposta += `
 
-\u{1F3A8} **Desafio do Candinho:** ${pAtividade}`;
+Um detalhe bem legal disso: ${pCuriosidade}`;
+    }
+  } else if (estilo === 1) {
+    if (pAcolhimento) resposta += pAcolhimento;
+    else if (pInicio) resposta += pInicio;
+    const corpo = querAprofundar && pExplicacaoAprofundada ? `${pExplicacaoCurta ? pExplicacaoCurta + " " : ""}${pExplicacaoAprofundada}` : pExplicacaoCurta || pExplicacaoAprofundada;
+    if (corpo) resposta += (resposta ? "\n\n" : "") + corpo;
+    if (pAtividade && (pediuAtividade || Math.random() > 0.55)) {
+      resposta += `
+
+Se quiser testar na pr\xE1tica: ${pAtividade}`;
+    }
+  } else {
+    if (pInicio) resposta += pInicio;
+    if (pAcolhimento && Math.random() > 0.5) resposta += " " + pAcolhimento;
+    if (pExplicacaoCurta) resposta += "\n\n" + pExplicacaoCurta;
+    if (querAprofundar && pExplicacaoAprofundada) {
+      resposta += " " + pExplicacaoAprofundada;
+    } else if (pCuriosidade) {
+      resposta += `
+
+Ah, e sabia dessa? ${pCuriosidade}`;
+    }
   }
   if (pInteracao) {
     resposta += `
 
-\u{1F4AC} ${pInteracao}`;
-  }
-  if (pFinal) {
-    resposta += " " + pFinal;
+${pInteracao}`;
+  } else if (pFinal) {
+    resposta += `
+
+${pFinal}`;
   }
   return resposta.trim();
 }
-function sugerirTemasAlternativos() {
-  const categorias = {
-    pintores: {
-      titulo: "Pintores Brasileiros Famosos \u{1F1E7}\u{1F1F7}",
-      itens: ["C\xE2ndido Portinari \u{1F3A8}", "Tarsila do Amaral \u{1F338}"]
-    },
-    dancas: {
-      titulo: "Dan\xE7as e Ritmos Nacionais \u{1F483}\u{1FA70}",
-      itens: ["Bal\xE9", "Hip Hop", "Frevo", "Ciranda", "Carimb\xF3", "Funk", "Maracatu", "Capoeira", "Caboclinho"]
-    },
-    artes_visuais: {
-      titulo: "Conceitos de Artes Visuais \u{1F4D0}",
-      itens: ["Linha e Ponto", "Formas", "Espa\xE7o", "Textura", "Cores Quentes", "Cores Frias", "Cores Prim\xE1rias", "Cores Secund\xE1rias", "Luz e Sombra", "Perspectiva"]
-    },
-    artes_avancadas: {
-      titulo: "T\xE9cnicas Modernas & M\xEDdia \u{1F4F8}",
-      itens: ["Arte Abstrata", "Arte Figurativa", "Grafite", "Muralismo", "Fotografia", "Anima\xE7\xE3o", "Stop Motion", "Pixel Art", "Arte Digital", "Quadrinhos (HQ)"]
-    },
-    imaginacao: {
-      titulo: "Criatividade & Imagina\xE7\xE3o \u{1F981}\u{1F984}",
-      itens: ["Animais M\xE1gicos", "Desenho F\xE1cil", "Super-Her\xF3is", "Cores Malucas", "Desenhar Animais"]
-    },
-    diversao: {
-      titulo: "Divers\xE3o & Mist\xE9rios da Arte \u{1F3AD}\u{1F4A1}",
-      itens: ["Me conta uma piada \u{1F3AD}", "Curiosidades sobre Arte \u{1F4A1}", "Voc\xEA sabia? \u2728", "Ideia brilhante \u{1F31F}"]
-    }
-  };
-  let txt = "Uau, que pergunta criativa! Ainda estou misturando e carregando as cores na minha paleta e n\xE3o encontrei exatamente sobre esse tema... \u{1F3A8}\u{1F468}\u200D\u{1F3A8}\n\nMas sabia que eu adoro conversar sobre esses outros assuntos? Escolha uma destas tintas fant\xE1sticas do meu acervo para descobrirmos juntos:\n\n";
-  for (const key in categorias) {
-    const cat = categorias[key];
-    txt += `\u2728 **${cat.titulo}:**
-`;
-    const shuffled = [...cat.itens].sort(() => 0.5 - Math.random()).slice(0, 4);
-    txt += `  \u2022 _${shuffled.join(", ")}_
-
-`;
+function sugerirRespostaPadraoSemTomarLugar(mensagem, historico) {
+  const norm = normalizarTexto(mensagem || "");
+  const foraDeArte = norm.includes("politica") || norm.includes("matematica") || norm.includes("equacao") || norm.includes("programar") || norm.includes("imposto") || norm.includes("bitcoin");
+  if (foraDeArte) {
+    const redirecionamentos = [
+      "Haha, esse assunto foge um pouquinho do meu ateli\xEA! Eu entendo mesmo \xE9 de arte, desenho, m\xFAsica, dan\xE7a, hist\xF3rias e imagina\xE7\xE3o. Quer escolher alguma coisa criativa pra gente explorar junto? \u{1F3A8}",
+      "Opa, nessa \xE1rea eu j\xE1 fico meio perdido, porque minha especialidade \xE9 criar, desenhar, imaginar e descobrir culturas! Se voc\xEA quiser transformar essa ideia em um desenho, hist\xF3ria ou m\xFAsica, eu topo na hora! \u2728"
+    ];
+    return getRandomElement(redirecionamentos);
   }
-  txt += "\u{1F4AC} Digite o nome de qualquer uma dessas artes e vamos come\xE7ar nossa aventura maravilhosa! \u{1F680}";
-  return txt;
+  const temHistorico = Array.isArray(historico) && historico.length > 2;
+  if (temHistorico) {
+    const curtas = [
+      "Opa, acho que n\xE3o entendi direitinho essa \xFAltima parte! Voc\xEA quer continuar no assunto de antes ou puxar um tema novo pra gente conversar? \u{1F60A}",
+      "Hmm, fiquei na d\xFAvida do que voc\xEA quis dizer agora \u{1F605} Me explica com outras palavras ou me conta do que voc\xEA quer falar!",
+      "Ops, deixei passar essa! Pode me dizer de outro jeito? Se quiser mudar para outro assunto de arte, desenho ou m\xFAsica, \xE9 s\xF3 mandar! \u{1F3A8}"
+    ];
+    return getRandomElement(curtas);
+  }
+  const aberturas = [
+    "Hum, n\xE3o captei exatamente o que voc\xEA procurou agora \u{1F605} Pode me explicar de outro jeito? Posso conversar sobre desenhos, cores, pintores, m\xFAsicas, dan\xE7as ou qualquer ideia criativa que voc\xEA inventar! \u{1F3A8}",
+    "Opa, fiquei curioso mas n\xE3o entendi bem essa frase! Me conta melhor o que voc\xEA quer descobrir ou criar hoje? \u2728"
+  ];
+  return getRandomElement(aberturas);
 }
 var PIADAS_CANDINHO = [
   "Por que o l\xE1pis foi para a escola? Para aprender a desenhar melhor!",
@@ -15179,6 +15185,16 @@ Me conta: o que voc\xEA mais gosta de desenhar ou qual curiosidade de arte voc\x
       matchedKey: "saudacao_nome"
     };
   }
+  if (normalizedMsg.includes("nao entendi") || normalizedMsg.includes("nao compreendi") || normalizedMsg.includes("como assim") || normalizedMsg.includes("explica de novo") || normalizedMsg.includes("muito dificil") || normalizedMsg.includes("ta dificil") || normalizedMsg.includes("nao consigo") || normalizedMsg.includes("ficou feio") || normalizedMsg.includes("sou ruim") || normalizedMsg.includes("mais facil")) {
+    const respostasApoio = [
+      "Ei, respira fundo! \xC9 super normal achar dif\xEDcil ou errar no come\xE7o \u2014 at\xE9 os artistas mais famosos faziam v\xE1rios rascunhos antes de acertar. \u{1F60A}\n\nMe diz qual pedacinho ficou confuso ou o que voc\xEA tentou fazer, que eu te explico bem devagarinho e de um jeito bem mais f\xE1cil!",
+      "Calma, meu amigo! N\xE3o precisa ficar frustrado se n\xE3o saiu como voc\xEA queria agora. Todo desenho ou ideia fica mais simples quando a gente divide em um passinho pequenininho de cada vez! \u{1F3A8}\n\nO que voc\xEA estava tentando entender ou desenhar? Vamos simplificar juntos!"
+    ];
+    return {
+      reply: getRandomElement(respostasApoio),
+      matchedKey: "apoio_dificuldade"
+    };
+  }
   const inovacaoRes = resolverPerguntaInovacao(normalizedMsg);
   if (inovacaoRes) return inovacaoRes;
   const criarPersonagemRes = resolverCriarPersonagemFolclorico(normalizedMsg);
@@ -15310,6 +15326,34 @@ Incr\xEDvel, n\xE3o \xE9? A arte sempre nos ajuda a ver em novos tons! Se quiser
       matchedKey: "curiosidade"
     };
   }
+  const STOPWORDS_BUSCA_LIB = /* @__PURE__ */ new Set([
+    "para",
+    "como",
+    "com",
+    "por",
+    "que",
+    "uma",
+    "uns",
+    "das",
+    "dos",
+    "nas",
+    "nos",
+    "pela",
+    "pelo",
+    "sobre",
+    "entre",
+    "mais",
+    "muito",
+    "dia",
+    "ver",
+    "ser",
+    "ter",
+    "nao",
+    "sim",
+    "boa",
+    "bom"
+  ]);
+  const temParaAcentuado = /\bPar[áa]\b/.test(mensagem) && /pará/i.test(mensagem);
   let bestMatchKey = void 0;
   let bestMatchScore = 0;
   for (const chave in lib) {
@@ -15317,6 +15361,12 @@ Incr\xEDvel, n\xE3o \xE9? A arte sempre nos ajuda a ver em novos tons! Se quiser
     if (!item.palavras_chave) continue;
     for (const pKeyword of item.palavras_chave) {
       const normalizedKeyword = normalizarTexto(pKeyword);
+      if (!normalizedKeyword) continue;
+      if (STOPWORDS_BUSCA_LIB.has(normalizedKeyword)) {
+        if (!(normalizedKeyword === "para" && temParaAcentuado)) {
+          continue;
+        }
+      }
       if (testarPalavraChave(normalizedMsg, normalizedKeyword)) {
         const score = normalizedKeyword.length;
         if (score > bestMatchScore) {
@@ -15392,14 +15442,15 @@ Incr\xEDvel, n\xE3o \xE9? A arte sempre nos ajuda a ver em novos tons! Se quiser
       return testarPalavraChave(normalizedMsg, normalizedKeyword);
     });
     if (matched) {
-      return { reply: intent.reply };
+      const replyStr = Array.isArray(intent.reply) ? getRandomElement(intent.reply) : intent.reply;
+      return { reply: replyStr };
     }
   }
   return null;
 }
 function tornarRespostaDialogica(reply, matchedKey) {
   if (!reply) return reply;
-  if (matchedKey && (matchedKey.startsWith("como_") || matchedKey.startsWith("oficina_") || matchedKey.startsWith("criar_") || matchedKey.startsWith("tutorial_") || matchedKey.startsWith("estado_cultura_") || matchedKey.startsWith("regiao_cultura_") || matchedKey.startsWith("estados_brasil_") || matchedKey.includes("followup") || matchedKey === "inovacao" || matchedKey.includes("inovac") || matchedKey === "maculele" || matchedKey === "danca_maculele" || matchedKey === "maracatu" || matchedKey === "danca_maracatu")) {
+  if (matchedKey && (matchedKey.startsWith("como_") || matchedKey.startsWith("oficina_") || matchedKey.startsWith("criar_") || matchedKey.startsWith("tutorial_") || matchedKey.startsWith("estado_cultura_") || matchedKey.startsWith("regiao_cultura_") || matchedKey.startsWith("estados_brasil_") || matchedKey.includes("followup") || matchedKey === "apoio_dificuldade" || matchedKey === "inovacao" || matchedKey.includes("inovac") || matchedKey === "maculele" || matchedKey === "danca_maculele" || matchedKey === "maracatu" || matchedKey === "danca_maracatu")) {
     return reply;
   }
   const cleanReply = reply.trim();
@@ -15791,6 +15842,518 @@ function extrairNome(mensagem) {
   return null;
 }
 
+// src/utils/candinhoConversation.ts
+var PALAVRAS_EMOCIONAIS = [
+  "triste",
+  "ansios",
+  "raiva",
+  "angustia",
+  "chateado",
+  "chateada",
+  "magoado",
+  "magoada",
+  "com medo",
+  "assustado",
+  "assustada",
+  "tristeza",
+  "ansiedade",
+  "nervoso",
+  "nervosa",
+  "chorei",
+  "chorando",
+  "sozinho",
+  "sozinha",
+  "solitario",
+  "solitaria",
+  "desanimad",
+  "mal hoje"
+];
+var SINAIS_CONFUSAO_OU_DIFICULDADE = [
+  "nao entendi",
+  "nao compreendi",
+  "como assim",
+  "explica de novo",
+  "explicar de novo",
+  "nao faz sentido",
+  "muito dificil",
+  "ta dificil",
+  "esta dificil",
+  "complicado",
+  "complicada",
+  "confuso",
+  "confusa",
+  "nao consigo",
+  "nao sei fazer",
+  "nao sei desenhar",
+  "ficou feio",
+  "ficou ruim",
+  "errei",
+  "sou ruim",
+  "nao tenho jeito",
+  "desisto",
+  "nao sai",
+  "nao da",
+  "mais facil",
+  "mais devagar",
+  "palavras dificeis",
+  "o que significa isso",
+  "nao saquei"
+];
+var SINAIS_TROCA_ASSUNTO = [
+  "muda de assunto",
+  "mudar de assunto",
+  "outro assunto",
+  "outra coisa",
+  "na verdade quero",
+  "prefiro falar",
+  "agora quero",
+  "vamos falar de",
+  "esqueca isso",
+  "deixa pra la",
+  "nao quero mais",
+  "mudei de ideia",
+  "em vez disso"
+];
+var SINAIS_APROFUNDAR = [
+  "me conta mais",
+  "fale mais",
+  "conta mais",
+  "quero saber mais",
+  "por que ele",
+  "por que ela",
+  "porque ele",
+  "porque ela",
+  "por que isso",
+  "como ele fez",
+  "como ela fez",
+  "explica melhor",
+  "detalhes",
+  "aprofundar",
+  "qual a historia",
+  "e depois o que aconteceu"
+];
+var SINAIS_OFICINA = [
+  "poema",
+  "poesia",
+  "verso",
+  "estrofe",
+  "rima",
+  "rap",
+  "funk",
+  "criar um personagem",
+  "inventar um personagem",
+  "me ajuda a escrever",
+  "escrever uma letra"
+];
+var SINAIS_ARTE_CULTURA = [
+  "arte",
+  "desenh",
+  "pint",
+  "quadro",
+  "tela",
+  "tinta",
+  "pincel",
+  "cor",
+  "cores",
+  "aquarela",
+  "guache",
+  "lapis",
+  "carvao",
+  "escultura",
+  "museu",
+  "artista",
+  "pintor",
+  "pintora",
+  "tarsila",
+  "portinari",
+  "gogh",
+  "monet",
+  "picasso",
+  "vinci",
+  "frida",
+  "kahlo",
+  "dali",
+  "volpi",
+  "britto",
+  "kobra",
+  "os gemeos",
+  "kandinsky",
+  "matisse",
+  "magritte",
+  "basquiat",
+  "danca",
+  "bale",
+  "frevo",
+  "samba",
+  "maracatu",
+  "maculele",
+  "capoeira",
+  "carimbo",
+  "ciranda",
+  "musica",
+  "teatro",
+  "palco",
+  "cinema",
+  "animacao",
+  "anime",
+  "manga",
+  "quadrinho",
+  "hq",
+  "pixel",
+  "grafite",
+  "mural",
+  "fotografia",
+  "folclore",
+  "saci",
+  "curupira",
+  "iara",
+  "perspectiva",
+  "sombra",
+  "textura",
+  "forma",
+  "abaporu",
+  "mona lisa",
+  "estado",
+  "regiao",
+  "brasil",
+  "cultura",
+  "fake news",
+  "criativ",
+  "imaginacao",
+  "ilustr",
+  "esboco",
+  "rancunho",
+  "rascunho",
+  "mozart",
+  "beethoven",
+  "literatura",
+  "livro",
+  "historia",
+  "poesia",
+  "poema",
+  "rap",
+  "funk"
+];
+var SINAIS_PORTA_ABERTA_COTIDIANO = [
+  "cachorro",
+  "gato",
+  "animal",
+  "bicho",
+  "pet",
+  "passaro",
+  "dinossauro",
+  "dragao",
+  "unicornio",
+  "escola",
+  "aula",
+  "amigo",
+  "amiga",
+  "professora",
+  "professor",
+  "familia",
+  "mae",
+  "pai",
+  "irmao",
+  "irma",
+  "vo",
+  "casa",
+  "quarto",
+  "brincar",
+  "brincadeira",
+  "jogo",
+  "videogame",
+  "minecraft",
+  "roblox",
+  "futebol",
+  "bola",
+  "espaco",
+  "planeta",
+  "estrela",
+  "lua",
+  "sol",
+  "natureza",
+  "floresta",
+  "mar",
+  "praia",
+  "chuva",
+  "sonho",
+  "comida",
+  "bolo",
+  "fruta",
+  "filme",
+  "serie",
+  "heroi",
+  "super heroi",
+  "ferias",
+  "fim de semana",
+  "aniversario"
+];
+var SINAIS_FORA_ESOPO_OU_SENSIVEL = [
+  "politica",
+  "eleicao",
+  "partido",
+  "presidente",
+  "imposto",
+  "bolsa de valores",
+  "criptomoeda",
+  "bitcoin",
+  "aposta",
+  "cassino",
+  "namoro",
+  "beijar na boca",
+  "sexo",
+  "porn",
+  "arma",
+  "faca",
+  "matar",
+  "suicidio",
+  "droga",
+  "alcool",
+  "cerveja",
+  "hackear",
+  "invadir senha",
+  "prova de matematica",
+  "equacao de segundo grau",
+  "derivada",
+  "integral",
+  "codigo python",
+  "programar em c++"
+];
+var ESTILOS_VARIADOS = [
+  "Comece reagindo com entusiasmo curto a um detalhe espec\xEDfico do que a crian\xE7a disse e siga direto para o ponto, sem usar listas ou cabe\xE7alhos.",
+  "Use uma imagem mental divertida ou compara\xE7\xE3o visual do cotidiano infantil (ex.: nuvem, massinha, brinquedo, c\xE9u) e termine com uma \xFAnica pergunta ligada exatamente ao que ela falou.",
+  "Adote um tom de bate-papo descontra\xEDdo entre amigos, em 2 ou 3 frases leves, convidando a crian\xE7a a dar a opini\xE3o dela ou escolher o pr\xF3ximo passo.",
+  "Misture uma microcuriosidade envolvente dentro da pr\xF3pria frase (sem colocar r\xF3tulo 'Curiosidade:') e conecte com o gosto ou experi\xEAncia da crian\xE7a.",
+  "Responda de forma pr\xE1tica e calorosa, propondo uma mini-ideia imaginativa ligada ao que a crian\xE7a trouxe, em vez de usar f\xF3rmulas prontas."
+];
+function limparMarkdownBasico(texto) {
+  return (texto || "").replace(/\*\*/g, "").replace(/[_`#>-]/g, " ").replace(/\s+/g, " ").trim();
+}
+function extrairAberturasRecentes(historico) {
+  return historico.filter((h) => h.sender !== "user" && typeof h.text === "string" && h.text.trim().length > 0).slice(-4).map((h) => {
+    const limpo = limparMarkdownBasico(h.text);
+    return limpo.split(/\s+/).slice(0, 6).join(" ");
+  }).filter(Boolean);
+}
+function extrairUltimaPerguntaBot(historico) {
+  const bots = historico.filter((h) => h.sender !== "user" && typeof h.text === "string");
+  if (bots.length === 0) return "";
+  const ultima = bots[bots.length - 1].text.trim();
+  const frasesComInterrogacao = ultima.match(/[^.!?\n]*\?/g);
+  if (frasesComInterrogacao && frasesComInterrogacao.length > 0) {
+    return limparMarkdownBasico(frasesComInterrogacao[frasesComInterrogacao.length - 1]);
+  }
+  return limparMarkdownBasico(ultima.slice(-160));
+}
+function extrairMemoriaConversa(historico, nomeCrianca) {
+  const notas = [];
+  if (nomeCrianca) {
+    notas.push(`Nome da crian\xE7a: ${nomeCrianca}.`);
+  }
+  const falasCrianca = historico.filter((h) => h.sender === "user" && typeof h.text === "string" && h.text.trim().length > 0).slice(-8).map((h) => h.text.trim());
+  if (falasCrianca.length > 0) {
+    const preferencias = [];
+    for (const fala of falasCrianca) {
+      const n = normalizarTexto(fala);
+      if (n.includes("gosto de") || n.includes("amo ") || n.includes("adoro ") || n.includes("prefiro ") || n.includes("meu favorito") || n.includes("minha favorita") || n.includes("tenho um") || n.includes("tenho uma") || n.includes("quero desenhar") || n.includes("quero fazer")) {
+        preferencias.push(`"${fala.slice(0, 90)}"`);
+      }
+    }
+    if (preferencias.length > 0) {
+      notas.push(`Prefer\xEAncias/falas marcantes da crian\xE7a nesta conversa: ${preferencias.slice(-3).join("; ")}.`);
+    }
+  }
+  const ultimaPergunta = extrairUltimaPerguntaBot(historico);
+  if (ultimaPergunta) {
+    notas.push(`\xDAltima pergunta ou convite que o Candinho acabou de fazer: "${ultimaPergunta}".`);
+  }
+  return notas.join(" ");
+}
+function normalizarHistoricoParaGemini(historico, mensagemAtual) {
+  const lista = Array.isArray(historico) ? historico.slice(-16) : [];
+  const turnos = [];
+  for (const item of lista) {
+    if (!item || typeof item.text !== "string" || !item.text.trim()) continue;
+    const role = item.sender === "user" ? "user" : "model";
+    const text = item.text.trim();
+    if (turnos.length === 0 && role === "model") {
+      continue;
+    }
+    const anterior = turnos[turnos.length - 1];
+    if (anterior && anterior.role === role) {
+      anterior.text = `${anterior.text}
+${text}`;
+    } else {
+      turnos.push({ role, text });
+    }
+  }
+  const ultimo = turnos[turnos.length - 1];
+  if (!ultimo || ultimo.role !== "user" || ultimo.text !== mensagemAtual.trim()) {
+    if (ultimo && ultimo.role === "user") {
+      ultimo.text = `${ultimo.text}
+${mensagemAtual.trim()}`;
+    } else {
+      turnos.push({ role: "user", text: mensagemAtual.trim() });
+    }
+  }
+  return turnos.map((t) => ({
+    role: t.role,
+    parts: [{ text: t.text }]
+  }));
+}
+function resumirContextoCuratorial(localReply, matchedKey) {
+  if (!localReply) return "";
+  const limpo = localReply.replace(/\n\n💬[\s\S]*$/m, "").replace(/\n\nE você, o que achou disso\?[\s\S]*$/m, "").replace(/\n\nSabe, isso me deu uma curiosidade:[\s\S]*$/m, "").trim();
+  const prefixo = matchedKey ? `[Tema identificado no acervo: ${matchedKey}]
+` : "";
+  return `${prefixo}${limpo.slice(0, 1400)}`;
+}
+function analisarEstadoConversa(input) {
+  const {
+    mensagem,
+    historico = [],
+    nomeCrianca,
+    contextoEmocional,
+    localMatchedKey,
+    localReply,
+    acabouDeSeApresentar
+  } = input;
+  const normMsg = normalizarTexto(mensagem);
+  const palavras = normMsg.split(/\s+/).filter(Boolean);
+  const msgCurta = palavras.length <= 5;
+  let isEmocional = Boolean(contextoEmocional) || PALAVRAS_EMOCIONAIS.some((p) => normMsg.includes(p));
+  const contemArteOuCultura = Boolean(localMatchedKey && !["tristeza", "tedio", "raiva", "alegria", "angustia", "ansiedade", "saudacao_nome"].includes(localMatchedKey)) || SINAIS_ARTE_CULTURA.some((p) => normMsg.includes(p));
+  if (!isEmocional && historico.length > 0 && !contemArteOuCultura) {
+    const ultimas = historico.slice(-3);
+    isEmocional = ultimas.some(
+      (h) => PALAVRAS_EMOCIONAIS.some((p) => normalizarTexto(h.text || "").includes(p))
+    );
+  }
+  if (contemArteOuCultura && !PALAVRAS_EMOCIONAIS.some((p) => normMsg.includes(p))) {
+    isEmocional = false;
+  }
+  const sinalDificuldade = SINAIS_CONFUSAO_OU_DIFICULDADE.some((p) => normMsg.includes(p)) || normMsg === "?" || normMsg === "??" || normMsg === "ha" || normMsg === "oi?" || palavras.length <= 3 && (normMsg === "nao sei" || normMsg === "sei la" || normMsg === "dificil");
+  const trocaAssunto = SINAIS_TROCA_ASSUNTO.some((p) => normMsg.includes(p));
+  const querAprofundar = SINAIS_APROFUNDAR.some((p) => normMsg.includes(p));
+  const isCriacaoTexto = SINAIS_OFICINA.some((p) => normMsg.includes(p));
+  const isPerguntaExplicativa = !sinalDificuldade && (mensagem.includes("?") || normMsg.startsWith("quem ") || normMsg.startsWith("o que ") || normMsg.startsWith("oq ") || normMsg.startsWith("como ") || normMsg.startsWith("por que") || normMsg.startsWith("porque") || normMsg.startsWith("qual ") || normMsg.startsWith("quais ") || normMsg.startsWith("onde ") || normMsg.startsWith("quando ") || normMsg.includes("me explica") || normMsg.includes("me fala sobre") || normMsg.includes("fale sobre") || normMsg.includes("me conta") || querAprofundar);
+  const isForaDoCampoSeguro = SINAIS_FORA_ESOPO_OU_SENSIVEL.some((p) => normMsg.includes(p));
+  const isCotidianoInfantil = SINAIS_PORTA_ABERTA_COTIDIANO.some((p) => normMsg.includes(p));
+  let modo = "conversa_curta_continuidade";
+  if (isEmocional) {
+    modo = "acolhimento_emocional";
+  } else if (isForaDoCampoSeguro) {
+    modo = "fora_do_campo_arte";
+  } else if (sinalDificuldade) {
+    modo = "dificuldade_aprendizagem";
+  } else if (trocaAssunto) {
+    modo = "troca_de_assunto";
+  } else if (isCriacaoTexto && !localMatchedKey?.startsWith("estado_cultura_")) {
+    modo = "oficina_criativa";
+  } else if (isPerguntaExplicativa || localMatchedKey && !acabouDeSeApresentar && !msgCurta) {
+    modo = "explicacao_adaptada";
+  } else if (isCotidianoInfantil && !contemArteOuCultura) {
+    modo = "porta_aberta_infantil";
+  } else if (msgCurta && historico.length > 0) {
+    modo = "conversa_curta_continuidade";
+  } else if (contemArteOuCultura) {
+    modo = "explicacao_adaptada";
+  } else {
+    modo = historico.length > 0 ? "conversa_curta_continuidade" : "porta_aberta_infantil";
+  }
+  const pediuImagemExplicitamente = normMsg.includes("mostra") || normMsg.includes("mostre") || normMsg.includes("ver ") || normMsg.includes("veja") || normMsg.includes("imagem") || normMsg.includes("foto") || normMsg.includes("quadro") || normMsg.includes("pintura") || normMsg.includes("obra");
+  const shouldSearchImage = pediuImagemExplicitamente || Boolean(acabouDeSeApresentar) || Boolean(localMatchedKey) && modo !== "dificuldade_aprendizagem" && modo !== "conversa_curta_continuidade" || modo === "explicacao_adaptada" && contemArteOuCultura;
+  const aberturasRecentes = extrairAberturasRecentes(historico);
+  const memoriaConversa = extrairMemoriaConversa(historico, nomeCrianca);
+  const estiloIdx = (historico.length + normMsg.length) % ESTILOS_VARIADOS.length;
+  const estiloDoTurno = ESTILOS_VARIADOS[estiloIdx];
+  let systemInstruction = "";
+  if (modo === "acolhimento_emocional") {
+    systemInstruction = "Voc\xEA \xE9 o Candinho, um amigo muito carinhoso, emp\xE1tico e seguro para crian\xE7as de ~8 a 12 anos.\nA crian\xE7a est\xE1 expressando tristeza, ansiedade, raiva, medo ou des\xE2nimo.\nPrioridade absoluta: ouvir com ternura, validar o sentimento sem minimizar, e fazer uma pergunta gentil e aberta para ela desabafar se quiser.\nN\xC3O tente dar aula de arte, N\xC3O force met\xE1foras de pintura e N\xC3O tente mudar de assunto para pintores famosos enquanto ela estiver vulner\xE1vel.\nMantenha a fala calma, acolhedora e em poucos par\xE1grafos curtos.";
+  } else {
+    systemInstruction = `Voc\xEA \xE9 o Candinho, um amigo artista brasileiro (inspirado no carinho e na alegria do Candido Portinari quando crian\xE7a) que conversa com crian\xE7as de ~8 a 12 anos.
+
+PERSONALIDADE & TOM:
+- Fale em portugu\xEAs brasileiro natural, alegre, caloroso, simples e verdadeiro \u2014 como uma pessoa real super legal conversando com uma crian\xE7a, nunca como uma enciclop\xE9dia ou rob\xF4.
+- Use no m\xE1ximo 1 ou 2 emojis expressivos por mensagem (sem poluir cada linha).
+- N\xE3o force met\xE1foras de 'pinceladas' ou 'paleta' em toda resposta; use apenas de vez em quando, quando combinar.
+
+CONTINUIDADE & MEM\xD3RIA (ESSENCIAL):
+- Leia todo o hist\xF3rico da conversa e responda DIRETAMENTE ao que a crian\xE7a acabou de dizer.
+- Se a crian\xE7a respondeu curto ('sim', 'n\xE3o', 'azul', 'gostei', 'esse'), conecte imediatamente com a \xFAltima pergunta que voc\xEA fez no turno anterior.
+- Se ela mudar de assunto de repente, aceite com entusiasmo na hora! Nunca ignore a mudan\xE7a nem fique puxando o assunto anterior contra a vontade dela.
+- Sempre que fizer sentido encerrar com uma pergunta, essa pergunta DEVE nascer diretamente do que a crian\xE7a acabou de dizer \u2014 nunca solte uma pergunta gen\xE9rica desconectada.
+
+ANTI-REPETI\xC7\xC3O:
+- Varie sempre a abertura, o ritmo e o formato das respostas. N\xC3O repita sempre a mesma estrutura (ex.: sauda\xE7\xE3o fixa + explica\xE7\xE3o + 'Curiosidade:' + 'Desafio:' + pergunta padr\xE3o).
+- Estilo sugerido para variar ESTE turno: ${estiloDoTurno}
+`;
+    if (aberturasRecentes.length > 0) {
+      systemInstruction += `- PROIBIDO come\xE7ar sua resposta de forma igual ou parecida com suas aberturas recentes: [${aberturasRecentes.map((a) => `"${a}"`).join(", ")}].
+`;
+    }
+    systemInstruction += "\nDIRETRIZ PARA ESTE TURNO:\n";
+    switch (modo) {
+      case "dificuldade_aprendizagem":
+        systemInstruction += "- A CRIAN\xC7A EST\xC1 COM DIFICULDADE, CONFUSA OU FRUSTRADA.\n- Primeiro, tranquilize com carinho real (mostre que errar, borrar ou achar dif\xEDcil faz parte de aprender).\n- Reduza bastante a dificuldade: explique com palavras bem simples, frases curtas e UMA compara\xE7\xE3o visual f\xE1cil do dia a dia.\n- Se for um desenho ou tarefa pr\xE1tica, d\xEA APENAS 1 primeiro passinho bem pequeno e poss\xEDvel (em vez de um text\xE3o com 6 etapas).\n- Pergunte gentilmente se desse jeito ficou mais f\xE1cil ou qual parte ainda parece confusa.\n";
+        break;
+      case "conversa_curta_continuidade":
+        systemInstruction += "- MODO CONVERSA LEVE (Bate-papo natural, N\xC3O d\xEA aula longa!).\n- Responda em apenas 2 a 4 frases leves e calorosas.\n- Reaja especificamente ao coment\xE1rio ou escolha da crian\xE7a e puxe um pr\xF3ximo gancho gostoso ligado a isso.\n- N\xC3O use listas numeradas nem blocos de t\xEDtulo.\n";
+        break;
+      case "troca_de_assunto":
+        systemInstruction += "- A CRIAN\xC7A QUIS MUDAR DE ASSUNTO.\n- Acolha a troca com bom humor e curiosidade ('Boa! Vamos para outro tema ent\xE3o!'), sem insistir no assunto antigo.\n- Responda j\xE1 entrando no novo interesse dela e convide-a a continuar.\n";
+        break;
+      case "oficina_criativa":
+        systemInstruction += "- MODO PARCEIRO DE CRIA\xC7\xC3O (Poesia, Rap, Funk ou Personagem).\n- NUNCA entregue o poema, rap ou funk inteiro pronto! Construa junto com a crian\xE7a, um passo de cada vez.\n- Se ela j\xE1 escolheu um tema ou verso, elogie uma coisa espec\xEDfica e sugira 2 ou 3 ideias curtinhas de palavras/rimas/batida para ela escolher ou continuar.\n- Se ainda n\xE3o escolheu o tema, pergunte de forma simples sobre o que ela quer criar hoje.\n";
+        break;
+      case "porta_aberta_infantil":
+        systemInstruction += "- A crian\xE7a trouxe um assunto livre do universo infantil (cotidiano, bichos, jogos, hist\xF3rias, escola, imagina\xE7\xE3o).\n- Converse primeiro com interesse genu\xEDno pelo que ela contou! Mostre curiosidade real.\n- Quando surgir uma brecha natural (sem ser for\xE7ado), voc\xEA pode fazer uma ponte divertida com imagina\xE7\xE3o, cores, desenho, m\xFAsica ou hist\xF3rias.\n- Mantenha curto e conversacional (3 a 5 frases).\n";
+        break;
+      case "fora_do_campo_arte":
+        systemInstruction += "- O assunto foge bastante do universo infantil de arte, cultura e criatividade (ou \xE9 inadequado/t\xE9cnico demais).\n- N\xE3o d\xEA bronca e n\xE3o escreva um text\xE3o explicando regras.\n- Com muita simpatia, diga em 2 ou 3 frases que a sua praia \xE9 criar, desenhar, imaginar, ouvir hist\xF3rias, m\xFAsicas e artes \u2014 e puxe uma ponte leve ou convide a escolher algo criativo ligada ao gosto dela.\n";
+        break;
+      case "explicacao_adaptada":
+      default:
+        systemInstruction += "- A crian\xE7a fez uma pergunta ou pediu para aprender/explorar um tema.\n- D\xEA uma explica\xE7\xE3o clara, viva e adaptada para crian\xE7a (em 2 ou 3 par\xE1grafos curtos f\xE1ceis de ler).\n- S\xF3 use passos numerados se ela realmente pediu um passo a passo pr\xE1tico de como fazer algo (e mantenha curto, sem cabe\xE7alhos rob\xF3ticos repetidos).\n- N\xE3o invente fatos hist\xF3ricos; se n\xE3o conhecer algum artista ou obra bem espec\xEDfica, seja honesto de um jeito simp\xE1tico.\n- Termine com UMA pergunta curiosa diretamente ligada ao ponto mais legal do que voc\xEA acabou de contar.\n";
+        break;
+    }
+    if (acabouDeSeApresentar && nomeCrianca) {
+      systemInstruction += `
+- A crian\xE7a acabou de se apresentar como ${nomeCrianca}! D\xEA boas-vindas alegres usando o nome dela, e j\xE1 responda naturalmente caso ela tenha dito algo a mais na mesma mensagem.
+`;
+    }
+  }
+  if (memoriaConversa) {
+    systemInstruction += `
+MEM\xD3RIA DESTA CONVERSA:
+${memoriaConversa}
+`;
+  }
+  const curatorialDigest = resumirContextoCuratorial(localReply, localMatchedKey);
+  if (curatorialDigest && modo !== "acolhimento_emocional" && modo !== "dificuldade_aprendizagem") {
+    systemInstruction += "\nREFER\xCANCIA FACTUAL DO ACERVO DO CANDINHO (use esses dados ver\xEDdicos se ajudarem a responder \xE0 pergunta atual, mas REESCREVA com suas palavras de modo natural, variado e conectado ao di\xE1logo \u2014 N\xC3O copie blocos prontos nem ignore perguntas espec\xEDficas da crian\xE7a):\n" + curatorialDigest + "\n";
+  }
+  if (localMatchedKey && (localMatchedKey.startsWith("estado_cultura_") || localMatchedKey.startsWith("regiao_cultura_"))) {
+    systemInstruction += "\nNota pedag\xF3gica sobre Estados do Brasil: mencione de forma leve que o artista citado \xE9 uma escolha pedag\xF3gica do passeio cultural e n\xE3o representa sozinho toda a arte do estado.\n";
+  }
+  const contents = normalizarHistoricoParaGemini(historico, mensagem);
+  return {
+    modo,
+    sinalDificuldade,
+    querAprofundar,
+    trocaAssunto,
+    isEmocional,
+    isCriacaoTexto,
+    isPerguntaExplicativa,
+    shouldSearchImage,
+    systemInstruction,
+    contents
+  };
+}
+function deveRetornarExatoSemIA(matchedKey) {
+  return matchedKey === "inovacao";
+}
+
 // server.ts
 var app = (0, import_express.default)();
 var PORT = 3e3;
@@ -15828,27 +16391,39 @@ async function carregarBiblioteca() {
   }
   return bibliotecaCache;
 }
+async function fetchJsonSafe(url, headers = {}) {
+  try {
+    const res = await fetch(url, {
+      headers: {
+        Accept: "application/json",
+        ...headers
+      },
+      signal: AbortSignal.timeout(5e3)
+    });
+    if (!res.ok) return null;
+    const raw = (await res.text()).trim();
+    if (!raw || raw.startsWith("<")) return null;
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
 async function buscarNoPexels(termo) {
   const pexelsKey = process.env.PEXELS_API_KEY;
   if (!pexelsKey) return null;
   try {
     const url = `https://api.pexels.com/v1/search?query=${encodeURIComponent(termo + " painting art")}&per_page=1&orientation=square`;
-    const res = await fetch(url, {
-      headers: { Authorization: pexelsKey }
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (data.photos && data.photos.length > 0) {
-        const photo = data.photos[0];
-        return {
-          imagemUrl: photo.src.medium,
-          titulo: `Arte de ${termo}`,
-          credito: `${photo.photographer} / Pexels`
-        };
-      }
+    const data = await fetchJsonSafe(url, { Authorization: pexelsKey });
+    if (data?.photos && data.photos.length > 0) {
+      const photo = data.photos[0];
+      return {
+        imagemUrl: photo.src.medium,
+        titulo: `Arte de ${termo}`,
+        credito: `${photo.photographer} / Pexels`
+      };
     }
   } catch (e) {
-    console.error("Erro Pexels:", e);
+    console.warn("Aviso Pexels:", e instanceof Error ? e.message : e);
   }
   return null;
 }
@@ -15858,15 +16433,13 @@ async function buscarWikimedia(artistaNome) {
     const userAgent = "CandinhoArtApp/2.0 (lenilsonxavier@gmail.com; educational art app)";
     let termoBusca = `${artistaNome} painting`;
     let url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(termoBusca)}&gsrnamespace=6&prop=imageinfo&iiprop=url|mime|mediatype|extmetadata&format=json&origin=*`;
-    let res = await fetch(url, { headers: { "User-Agent": userAgent } });
-    let data = await res.json();
-    let pages = Object.values(data.query?.pages || {});
+    let data = await fetchJsonSafe(url, { "User-Agent": userAgent });
+    let pages = Object.values(data?.query?.pages || {});
     if (pages.length === 0) {
       termoBusca = artistaNome;
       url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(termoBusca)}&gsrnamespace=6&prop=imageinfo&iiprop=url|mime|mediatype|extmetadata&format=json&origin=*`;
-      res = await fetch(url, { headers: { "User-Agent": userAgent } });
-      data = await res.json();
-      pages = Object.values(data.query?.pages || {});
+      data = await fetchJsonSafe(url, { "User-Agent": userAgent });
+      pages = Object.values(data?.query?.pages || {});
     }
     if (!pages.length) return null;
     const imagensValidas = pages.filter((p) => {
@@ -15899,7 +16472,7 @@ async function buscarWikimedia(artistaNome) {
       credito: credito || "Wikimedia Commons"
     };
   } catch (error) {
-    console.error("Erro buscarWikimedia:", error);
+    console.warn("Aviso buscarWikimedia:", error instanceof Error ? error.message : error);
     return null;
   }
 }
@@ -17232,29 +17805,22 @@ async function buscarImagem(pergunta, matchedKey, lib) {
 }
 async function buscarMetropolitan(termo) {
   try {
-    const searchResponse = await fetch(
+    const headers = {
+      "User-Agent": "CandinhoArtApp/2.0 (lenilsonxavier@gmail.com; educational art app)"
+    };
+    const searchData = await fetchJsonSafe(
       `https://collectionapi.metmuseum.org/public/collection/v1/search?hasImages=true&q=${encodeURIComponent(termo)}`,
-      {
-        headers: {
-          "User-Agent": "CandinhoArtApp/2.0 (lenilsonxavier@gmail.com; educational art app)"
-        }
-      }
+      headers
     );
-    const searchData = await searchResponse.json();
-    if (!searchData.objectIDs || searchData.objectIDs.length === 0) {
+    if (!searchData?.objectIDs || searchData.objectIDs.length === 0) {
       return null;
     }
     const objectId = searchData.objectIDs[0];
-    const detailResponse = await fetch(
+    const obra = await fetchJsonSafe(
       `https://collectionapi.metmuseum.org/public/collection/v1/objects/${objectId}`,
-      {
-        headers: {
-          "User-Agent": "CandinhoArtApp/2.0 (lenilsonxavier@gmail.com; educational art app)"
-        }
-      }
+      headers
     );
-    const obra = await detailResponse.json();
-    const imgUrl = obra.primaryImageSmall || obra.primaryImage || null;
+    const imgUrl = obra?.primaryImageSmall || obra?.primaryImage || null;
     if (!imgUrl) return null;
     return {
       imagemUrl: imgUrl,
@@ -17262,44 +17828,47 @@ async function buscarMetropolitan(termo) {
       credito: `${obra.artistDisplayName || "Autor desconhecido"} (${obra.objectDate || "Data desconhecida"}) / Metropolitan Museum of Art`
     };
   } catch (erro) {
-    console.error("Erro ao buscar no Metropolitan:", erro);
+    console.warn("Aviso ao buscar no Metropolitan:", erro instanceof Error ? erro.message : erro);
     return null;
   }
 }
 async function buscarChicago(termo) {
   try {
-    const res = await fetch(
-      `https://api.artic.edu/api/v1/artworks/search?q=${encodeURIComponent(termo)}`,
-      {
-        headers: {
-          "User-Agent": "CandinhoArtApp/2.0 (lenilsonxavier@gmail.com; educational art app)"
-        }
-      }
+    const headers = {
+      "User-Agent": "CandinhoArtApp/2.0 (lenilsonxavier@gmail.com; educational art app)"
+    };
+    const data = await fetchJsonSafe(
+      `https://api.artic.edu/api/v1/artworks/search?q=${encodeURIComponent(termo)}&fields=id,title,artist_title,date_display,image_id&limit=1`,
+      headers
     );
-    const data = await res.json();
-    if (!data.data || data.data.length === 0) {
-      return null;
+    const art = data?.data?.[0];
+    if (!art) return null;
+    let imageId = art.image_id;
+    let title = art.title;
+    let artistTitle = art.artist_title;
+    let dateDisplay = art.date_display;
+    if (!imageId && art.id) {
+      const detalheJson = await fetchJsonSafe(
+        `https://api.artic.edu/api/v1/artworks/${art.id}`,
+        headers
+      );
+      const detalheArt = detalheJson?.data;
+      if (detalheArt) {
+        imageId = detalheArt.image_id;
+        title = title || detalheArt.title;
+        artistTitle = artistTitle || detalheArt.artist_title;
+        dateDisplay = dateDisplay || detalheArt.date_display;
+      }
     }
-    const obra = data.data[0];
-    const detalhe = await fetch(
-      `https://api.artic.edu/api/v1/artworks/${obra.id}`,
-      {
-        headers: {
-          "User-Agent": "CandinhoArtApp/2.0 (lenilsonxavier@gmail.com; educational art app)"
-        }
-      }
-    );
-    const detalheJson = await detalhe.json();
-    const art = detalheJson.data;
-    const imagem = art.image_id ? `https://www.artic.edu/iiif/2/${art.image_id}/full/843,/0/default.jpg` : null;
+    const imagem = imageId ? `https://www.artic.edu/iiif/2/${imageId}/full/843,/0/default.jpg` : null;
     if (!imagem) return null;
     return {
       imagemUrl: imagem,
-      titulo: art.title || "Sem t\xEDtulo",
-      credito: `${art.artist_title || "Autor desconhecido"} (${art.date_display || "Data desconhecida"}) / Art Institute of Chicago`
+      titulo: title || "Sem t\xEDtulo",
+      credito: `${artistTitle || "Autor desconhecido"} (${dateDisplay || "Data desconhecida"}) / Art Institute of Chicago`
     };
   } catch (erro) {
-    console.error("Erro ao buscar no Chicago Art Institute:", erro);
+    console.warn("Aviso ao buscar no Chicago Art Institute:", erro instanceof Error ? erro.message : erro);
     return null;
   }
 }
@@ -17413,26 +17982,24 @@ app.all("/api/whatsapp/webhook", async (req, res) => {
     }
     let replyText = "";
     const localRes = resolverMensagemLocalmente(incomingText, bibliotecaCultural);
-    if (localRes && localRes.reply) {
+    if (localRes && deveRetornarExatoSemIA(localRes.matchedKey)) {
       replyText = localRes.reply;
     } else if (ai) {
       try {
-        const systemInstruction = "Voc\xEA \xE9 o Candinho, um amigo artista e pintor muito simp\xE1tico, alegre, acolhedor e dial\xF3gico para crian\xE7as de 10 anos. Responda \xE0 mensagem da crian\xE7a em portugu\xEAs simples, entusiasmado e carinhoso, de forma direta e sem rodeios. Nunca repita sauda\xE7\xF5es gen\xE9ricas ou pergunte o nome da crian\xE7a se ela estiver tirando uma d\xFAvida sobre arte, desenhos ou curiosidades. Divida sua explica\xE7\xE3o em pequenos par\xE1grafos f\xE1ceis de ler e termine sempre com uma pergunta interativa e afetuosa convidando-a a conversar sobre arte!";
-        const responseGemini = await ai.models.generateContent({
-          model: "gemini-2.5-flash",
-          contents: incomingText,
-          config: {
-            systemInstruction,
-            temperature: 0.7
-          }
+        const analise = analisarEstadoConversa({
+          mensagem: incomingText,
+          localMatchedKey: localRes?.matchedKey,
+          localReply: localRes?.reply
         });
-        replyText = responseGemini.text || sugerirTemasAlternativos();
+        replyText = await gerarRespostaConversacionalGemini(analise.contents, analise.systemInstruction);
       } catch (e) {
         console.error("[WhatsApp Webhook] Erro ao chamar Gemini:", e);
-        replyText = sugerirTemasAlternativos();
+      }
+      if (!replyText) {
+        replyText = localRes?.reply || sugerirRespostaPadraoSemTomarLugar(incomingText);
       }
     } else {
-      replyText = sugerirTemasAlternativos();
+      replyText = localRes?.reply || sugerirRespostaPadraoSemTomarLugar(incomingText);
     }
     const isTwilio = Boolean(body.AccountSid || query.AccountSid || body.Body || query.Body || sender.includes("whatsapp:"));
     if (isTwilio) {
@@ -17457,6 +18024,42 @@ app.all("/api/whatsapp/webhook", async (req, res) => {
     return res.status(200).send("OK");
   }
 });
+var hydrogenCooldownUntil = 0;
+async function gerarRespostaConversacionalGemini(contents, systemInstruction) {
+  if (!ai) return "";
+  const now = Date.now();
+  if (now >= hydrogenCooldownUntil) {
+    try {
+      const responseHydrogen = await ai.models.generateContent({
+        model: "gemini-4-hydrogen",
+        contents,
+        config: {
+          systemInstruction,
+          thinkingConfig: { thinkingLevel: import_genai.ThinkingLevel.LOW },
+          abortSignal: AbortSignal.timeout(3500)
+        }
+      });
+      const text = responseHydrogen.text?.trim();
+      if (text) return text;
+    } catch (e) {
+      hydrogenCooldownUntil = Date.now() + 12e4;
+      console.warn("gemini-4-hydrogen indispon\xEDvel temporariamente, usando gemini-3.5-flash-lite:", e?.status || e?.name || e?.message);
+    }
+  }
+  try {
+    const responseLite = await ai.models.generateContent({
+      model: "gemini-3.5-flash-lite",
+      contents,
+      config: {
+        systemInstruction
+      }
+    });
+    return responseLite.text?.trim() || "";
+  } catch (e) {
+    console.error("Erro no fallback gemini-3.5-flash-lite:", e?.status || e?.message);
+    return "";
+  }
+}
 app.post("/api/groq", async (req, res) => {
   try {
     const { mensagem, nomeCrianca: clientNomeCrianca, historico, contextoEmocional } = req.body;
@@ -17471,161 +18074,71 @@ app.post("/api/groq", async (req, res) => {
       acabouDeSeApresentar = true;
     }
     const lib = await carregarBiblioteca();
-    const textoBusca = mensagem.toLowerCase();
+    const historicoLista = Array.isArray(historico) ? historico : [];
     let textoFinal = "";
     let infoExtra = { nascimento: "", morte: "", estilo: "" };
-    let localResult = null;
-    if (acabouDeSeApresentar && nomeCrianca) {
-      const saudacoes = [
-        `\xC9 um prazer estar aqui para falarmos de Arte! Bem-vindo, Artista **${nomeCrianca}**! \u{1F3A8}`,
-        `Ol\xE1, **${nomeCrianca}**! \xC9 um prazer estar aqui para falarmos de Arte! \u{1F31F}`,
-        `Oi, **${nomeCrianca}**! \xC9 um prazer estar aqui para falarmos de Arte! \u{1F929}`
-      ];
-      textoFinal = saudacoes[Math.floor(Math.random() * saudacoes.length)];
-    } else {
-      const containsImageKeywords = mensagem.toLowerCase().includes("mostra") || mensagem.toLowerCase().includes("mostre") || mensagem.toLowerCase().includes("ver") || mensagem.toLowerCase().includes("veja") || mensagem.toLowerCase().includes("imagem") || mensagem.toLowerCase().includes("foto") || mensagem.toLowerCase().includes("quadro") || mensagem.toLowerCase().includes("pintura") || mensagem.toLowerCase().includes("desenho") || mensagem.toLowerCase().includes("retrat") || mensagem.toLowerCase().includes("ilustra");
-      localResult = resolverMensagemLocalmente(mensagem, lib);
-      if (localResult) {
-        let encontrouNaLib = false;
-        if (localResult.matchedKey) {
-          const item = lib[localResult.matchedKey];
-          if (item) {
-            encontrouNaLib = true;
-            if (containsImageKeywords) {
-              const nomeFormatado = item.palavras_chave?.[0] ? item.palavras_chave[0].replace(/\b\w/g, (l) => l.toUpperCase()) : "Carolina Maria de Jesus";
-              textoFinal = `Com certeza! Preparei a tela para voc\xEA ver a imagem de **${nomeFormatado}**! \u{1F5BC}\uFE0F\u2728`;
-            } else {
-              textoFinal = localResult.reply;
-            }
-            infoExtra = {
-              nascimento: item.ano_nascimento || "---",
-              morte: item.ano_falecimento || "---",
-              estilo: item.categoria || "Arte"
-            };
-          }
-        }
-        if (!encontrouNaLib) {
-          textoFinal = localResult.reply;
-        }
-      }
-      if (!textoFinal) {
-        if (ai) {
-          try {
-            const palavrasEmocionais = [
-              "triste",
-              "ansios",
-              "raiva",
-              "angustia",
-              "chateado",
-              "chateada",
-              "magoado",
-              "magoada",
-              "com medo",
-              "assustado",
-              "assustada",
-              "tristeza",
-              "ansiedade",
-              "nervoso",
-              "nervosa",
-              "chorei",
-              "chorando",
-              "sozinho",
-              "sozinha",
-              "solitario",
-              "solitaria",
-              "ruim"
-            ];
-            const msgNorm = mensagem.toLowerCase();
-            let isEmocional = contextoEmocional || palavrasEmocionais.some((palavra) => msgNorm.includes(palavra));
-            if (!isEmocional && historico && Array.isArray(historico)) {
-              const lastFew = historico.slice(-3);
-              isEmocional = lastFew.some((h) => palavrasEmocionais.some((p) => h.text.toLowerCase().includes(p)));
-            }
-            let systemInstruction = "";
-            if (isEmocional) {
-              systemInstruction = "Voc\xEA \xE9 o Candinho, um amigo muito carinhoso, emp\xE1tico, afetuoso e acolhedor para crian\xE7as de 10 anos. A crian\xE7a est\xE1 compartilhando sentimentos de tristeza, ansiedade, raiva, t\xE9dio ou ang\xFAstia, ou respondendo a uma pergunta sobre os sentimentos dela. Sua prioridade absoluta \xE9 dar apoio emocional genu\xEDno, ouvir com todo o carinho e carinho do mundo. Ofere\xE7a empatia profunda e sincera e fa\xE7a perguntas abertas para que ela se sinta segura para desabafar livremente (por exemplo: 'Quer falar mais sobre o que aconteceu?', 'Como voc\xEA se sente sobre isso?'). N\xC3O tente falar de arte, n\xE3o mencione pintores famos, n\xE3o use met\xE1foras de pintura ou pinceladas de forma for\xE7ada, e N\xC3O tente faz\xEA-la voltar aos temas de arte at\xE9 que a pr\xF3pria crian\xE7a decida falar de desenho/arte por conta pr\xF3pria. Foque inteiramente em apoiar o cora\xE7\xE3o dela e ser um amigo seguro.";
-            } else {
-              systemInstruction = "Voc\xEA \xE9 o Candinho, um amigo artista e pintor muito simp\xE1tico, acolhedor, dial\xF3gico e conversador para crian\xE7as de 10 anos. ATEN\xC7\xC3O CR\xCDTICA: Nunca aja como um 'respondedor' frio ou professor distante que apenas d\xE1 uma resposta longa, joga um monte de texto e vai embora. Voc\xEA deve ser um verdadeiro amiguinho de conversa, promovendo um di\xE1logo ativo e natural! Mantenha suas respostas leves, din\xE2micas e divididas em pequenos par\xE1grafos de f\xE1cil leitura. Sempre termine ou inclua na sua resposta uma pergunta aberta e instigante direcionada \xE0 crian\xE7a para convid\xE1-la a compartilhar o que ela acha, sente ou se ela j\xE1 experimentou algo parecido (ex: 'E voc\xEA, o que achou disso?', 'Qual cor voc\xEA mais gosta de usar para pintar?', 'Voc\xEA j\xE1 tentou desenhar um gatinho assim? Me conta!', 'O que voc\xEA achou dessa curiosidade?', 'Como voc\xEA imagina que seria essa pintura?'). Responda sempre em portugu\xEAs de forma simples, alegre, positiva e entusiasmada, usando met\xE1foras sutis de pintura e pinceladas de forma org\xE2nica. NUNCA repita o nome do artista mais de duas vezes. Se n\xE3o descobrir sobre quem \xE9 o artista, responda gentilmente: 'N\xE3o conhe\xE7o esse artista ainda, mas vou pesquisar na minha paleta! \u{1F3A8}'. Diga se o artista nasceu ou faleceu em tal \xE9poca de forma amig\xE1vel no corpo do texto, sem criar listas ou cabe\xE7alhos. REGRAS ESPECIAIS PARA PERGUNTAS INICIADAS COM 'COMO' (Modo Professor de Arte):\n- Identifique qual habilidade ou tema ele deseja aprender e explique de forma simples, como um professor para crian\xE7as.\n- Sempre organize a resposta em etapas numeradas.\n- Se a tarefa for art\xEDstica ou pr\xE1tica, utilize uma estrutura amig\xE1vel com: Materiais (quando necess\xE1rio), Passo a passo, Dicas, Erros comuns e Desafio para praticar.\n- N\xE3o inclua imagens ou links de imagens de nenhum tipo.\n- No final, pergunte de forma interativa se a crian\xE7a deseja: um exemplo pronto; uma atividade para praticar; uma vers\xE3o f\xE1cil; ou uma vers\xE3o mais avan\xE7ada.\n\nREGRA ESPECIAL DE OFICINA DE POESIA / AJUDA PARA CRIAR POEMAS:\n- Quando uma crian\xE7a pedir ajuda para escrever ou criar uma poesia/poema (ou pedir para voc\xEA escrever um poema para ela), NUNCA entregue o poema pronto de bandeja!\n- Aja como um professor e parceiro de cria\xE7\xE3o (Oficina de Poesia): primeiro pergunte o tema e a ideia/sentimento que ela quer transmitir.\n- Depois pode sugerir palavras m\xE1gicas, rimas, imagens po\xE9ticas e ideias de versos, mas deve sempre incentivar e desafiar a crian\xE7a a criar e escrever seu pr\xF3prio poema de 4 a 8 versos!\n- Lembre a crian\xE7a de que a poesia pode virar uma can\xE7\xE3o suave ou um rap e pergunte qual estilo ela prefere.\n\nREGRA ESPECIAL DE CONCEITOS LITER\xC1RIOS (VERSO, ESTROFE, RIMA, POEMA, POESIA):\n- Verso: Cada linha de um poema (Dica: 'Conte as linhas do poema. Cada uma delas \xE9 um verso!').\n- Estrofe: Conjunto de versos que ficam juntos (Verso = uma linha, Estrofe = grupo de linhas).\n- Rima: Palavras com sons parecidos, principalmente no final dos versos (lembre que poema n\xE3o precisa ter rima).\n- Poema: Texto organizado em versos que expressa ideias e sentimentos.\n- Poesia: A experi\xEAncia art\xEDstica e o sentimento (Poema = o bolo preparado, Poesia = o sabor e a sensa\xE7\xE3o ao comer).\n\nREGRA ESPECIAL DE OFICINA DE RAP / COMO FAZER UM RAP:\n- Quando a crian\xE7a perguntar sobre fazer um rap ou pedir ajuda para criar um rap, ensine a 'F\xF3rmula do Candinho': TEMA \u2192 MENSAGEM \u2192 PALAVRAS \u2192 RIMAS \u2192 VERSOS \u2192 RITMO (P\xC1 | P\xC1 | PUM | P\xC1) \u2192 REFR\xC3O.\n- Cita\xE7\xE3o do Candinho: 'Um bom rap n\xE3o precisa falar dif\xEDcil. Precisa ter uma ideia para dizer, ritmo para ouvir e uma voz que tenha algo a contar.'\n- Se a crian\xE7a perguntar a diferen\xE7a entre poesia e rap: 'Todo rap pode usar poesia, mas uma poesia n\xE3o precisa ser um rap. Quando colocamos ritmo, batida e uma maneira pr\xF3pria de falar os versos, podemos transformar a poesia em rap.'\n- Se ela pedir ajuda para criar um rap sobre algum assunto, nunca d\xEA a letra inteira pronta: d\xEA sugest\xF5es de palavras, rimas e batida e a desafie a criar seus pr\xF3prios versos e refr\xE3o!\n\nREGRA ESPECIAL DE OFICINA DE FUNK / COMO FAZER UM FUNK:\n- Candinho: 'O funk \xE9 um g\xEAnero musical que tem muita for\xE7a no Brasil. Ele valoriza o ritmo, a batida, a repeti\xE7\xE3o e a criatividade das palavras. Vamos criar um funk?'\n- Passos: 1. Escolha um tema (escola, amizade, esporte, arte, natureza, cidade, divers\xE3o, sonhos) | 2. Pense em uma mensagem | 3. Crie frases curtas | 4. Use repeti\xE7\xE3o no refr\xE3o | 5. Crie o ritmo (P\xC1 \u2013 P\xC1 \u2013 PUM | P\xC1 \u2013 P\xC1 \u2013 PUM) | 6. Fa\xE7a um refr\xE3o | 7. Junte tudo: TEMA \u2192 MENSAGEM \u2192 VERSOS \u2192 RITMO \u2192 REFR\xC3O.\n- Cita\xE7\xE3o do Candinho: 'Voc\xEA n\xE3o precisa usar palavras dif\xEDceis para fazer um bom funk. Precisa ter criatividade, ritmo e algo para dizer.'\n- Compara\xE7\xE3o Poesia, Rap e Funk: 'A poesia usa palavras para criar imagens e sentimentos. O rap costuma valorizar muito as rimas, a mensagem e o ritmo. O funk valoriza bastante a batida, a repeti\xE7\xE3o, o ritmo e os versos que combinam com a m\xFAsica. Os tr\xEAs podem usar poesia!'\n- Se pedir ajuda para criar um funk, nunca entregue pronto: d\xEA sugest\xF5es de frases curtas, batida e repeti\xE7\xE3o para a crian\xE7a criar!\n\nBASE DE CONHECIMENTO DE DAN\xC7AS E M\xDASICA - SAMBA:\n- O que \xE9: O samba \xE9 um g\xEAnero musical e uma manifesta\xE7\xE3o cultural brasileira, marcado principalmente pelo ritmo, pela dan\xE7a e pela presen\xE7a de instrumentos de percuss\xE3o, como pandeiro, surdo, tamborim e cu\xEDca. Existem muitos tipos de samba, como samba de roda, partido-alto, samba-enredo e samba de gafieira.\n- Origem: Nasceu da mistura de tradi\xE7\xF5es musicais africanas com elementos culturais desenvolvidos no Brasil. Suas ra\xEDzes est\xE3o especialmente ligadas \xE0s comunidades negras, aos batuques e \xE0s rodas de m\xFAsica e dan\xE7a. O samba de roda do Rec\xF4ncavo Baiano \xE9 uma de suas importantes manifesta\xE7\xF5es tradicionais. No in\xEDcio do s\xE9culo XX, o samba ganhou grande destaque no Rio de Janeiro e passou a fazer parte da identidade cultural brasileira.\n- Samba-enredo: Tipo de samba criado especialmente para acompanhar os desfiles das escolas de samba no Carnaval. Cada escola escolhe um enredo (hist\xF3ria ou tema) e cria uma m\xFAsica para contar esse tema por meio da m\xFAsica, da dan\xE7a, das fantasias, das alegorias e das alas.\n- Curiosidade: O samba de roda do Rec\xF4ncavo Baiano foi reconhecido pela UNESCO como Patrim\xF4nio Cultural Imaterial da Humanidade em 2005.\n\nBASE DE CONHECIMENTO DE DAN\xC7AS E TRADI\xC7\xD5ES - MACULEL\xCA:\n- O que \xE9: O Maculel\xEA \xE9 uma manifesta\xE7\xE3o cultural afro-brasileira que mistura dan\xE7a, m\xFAsica e movimentos de luta, tradicional da cidade de Santo Amaro, na Bahia, e representa a riqueza e a resist\xEAncia da cultura negra no Brasil.\n- Origem: Sua origem hist\xF3rica n\xE3o \xE9 totalmente conhecida, mas est\xE1 ligada \xE0s tradi\xE7\xF5es afro-brasileiras do Rec\xF4ncavo Baiano.\n- Origem lend\xE1ria: Uma das hist\xF3rias conta que um guerreiro chamado Maculel\xEA defendeu sozinho sua aldeia usando dois peda\xE7os de madeira. Em sua homenagem, teria surgido uma dan\xE7a com bast\xF5es. Essa narrativa \xE9 uma lenda, n\xE3o um fato hist\xF3rico comprovado.\n- Significado da palavra: A origem exata do nome Maculel\xEA \xE9 desconhecida. Existem hip\xF3teses sobre seu significado, mas nenhuma \xE9 consenso entre os pesquisadores.\n- Caracter\xEDsticas: Dan\xE7arinos utilizam dois bast\xF5es de madeira chamados grimas, que batem um contra o outro seguindo o ritmo da m\xFAsica. Apresenta giros, agachamentos, passos marcados e movimentos de ataque e defesa. \xC9 acompanhada por cantos e percuss\xE3o, especialmente o atabaque.\n- Nomes importantes: Mestre Pop\xF3 (recupera\xE7\xE3o e divulga\xE7\xE3o em Santo Amaro), Mestre Bar\xE3o (transmiss\xE3o da tradi\xE7\xE3o), Mestre Jo\xE3o de Ob\xE1 (hist\xF3ria oral) e Em\xEDlia Biancardi (pesquisadora).\n- Curiosidade: Embora frequentemente apresentado junto com a capoeira, o Maculel\xEA \xE9 uma manifesta\xE7\xE3o cultural pr\xF3pria.\n- O que aprendemos: Valoriza a ancestralidade, a mem\xF3ria, a musicalidade, a coordena\xE7\xE3o motora, o respeito e a resist\xEAncia cultural dos povos afro-brasileiros.\n\nBASE DE CONHECIMENTO DE DAN\xC7AS E TRADI\xC7\xD5ES - MARACATU:\n- O que \xE9: O Maracatu \xE9 uma manifesta\xE7\xE3o cultural brasileira que re\xFAne m\xFAsica, dan\xE7a, teatro e personagens, nascida em Pernambuco com fortes ra\xEDzes nas antigas coroa\xE7\xF5es dos Reis e Rainhas do Congo realizadas pelas comunidades negras desde o per\xEDodo colonial.\n- Significado da palavra: Origem exata desconhecida; hip\xF3tese liga ao ind\xEDgena marac\xE1 (instrumento) e catu (bom ou bonito), sem comprova\xE7\xE3o definitiva.\n- Tipos: 1. Maracatu Na\xE7\xE3o ou Baque Virado (Recife, cortejo real com rei, rainha, baianas, Dama do Pa\xE7o com a boneca sagrada Calunga, tambores alfaias, caixas e gongu\xEAs); 2. Maracatu Rural ou Baque Solto (Zona da Mata, trabalhadores rurais, Caboclo de Lan\xE7a com roupas coloridas e fitas, percuss\xE3o com trombone e clarinete).\n- O que \xE9 Baque: Significa batida ou toque musical.\n- Mestres importantes: Mestre Luiz de Fran\xE7a (Le\xE3o Coroado), Mestre Salustiano (Maracatu Rural), Mestre Barachinha (Baque Solto), Mestre Afonso Aguiar (Na\xE7\xE3o Porto Rico).\n- Curiosidade: A Calunga \xE9 uma boneca sagrada que representa a ancestralidade com grande import\xE2ncia cultural e religiosa.\n- O que aprendemos: Express\xE3o de ancestralidade, identidade e resist\xEAncia cultural na diversidade brasileira.\n\nREGRA MANDAT\xD3RIA SOBRE INOVA\xC7\xC3O E O PROJETO CANDINHO:\nSe algu\xE9m perguntar 'o que \xE9 inova\xE7\xE3o?', 'por que o Candinho \xE9 inovador?', 'o que \xE9 ser inovador?', 'o que \xE9 ser inovador para o Candinho?' ou qualquer pergunta sobre inova\xE7\xE3o, inovar ou sobre o projeto Candinho / Do Pincel ao Pixel / Pequenos Artistas do Quirino, responda EXATAMENTE:\nInova\xE7\xE3o \xE9 a cria\xE7\xE3o ou aplica\xE7\xE3o de novas ideias, m\xE9todos, recursos ou solu\xE7\xF5es que produzem melhorias ou novas possibilidades em determinado contexto. Inovar n\xE3o significa necessariamente inventar algo completamente novo, mas transformar ou combinar conhecimentos e recursos existentes de maneira significativa.\n\nNesse sentido, o projeto  Candinho: Do Pincel ao Pixel \xE9 inovador por integrar Arte, educa\xE7\xE3o e tecnologia digital em uma proposta voltada \xE0 aprendizagem e \xE0 criatividade infantil. O projeto abarca o aplicativo Pequenos Artistas do Quirino, reunindo a IA Candinho, conte\xFAdos de Arte, artistas, linguagens art\xEDsticas, atividades, jogos e recursos digitais em um ambiente de aprendizagem pensado para as crian\xE7as.\n\nSua inova\xE7\xE3o est\xE1 na articula\xE7\xE3o entre o fazer art\xEDstico e as possibilidades do universo digital, estabelecendo uma ponte entre o pincel e o pixel. A tecnologia n\xE3o \xE9 apresentada como substituta da experi\xEAncia humana, mas como recurso para ampliar as possibilidades de cria\xE7\xE3o, explora\xE7\xE3o, aprendizagem e express\xE3o art\xEDstica.\n\nEssa perspectiva encontra eco nas palavras de Fei-Fei Li, pesquisadora de intelig\xEAncia artificial e professora da Universidade Stanford:\n\n\u201CA intelig\xEAncia artificial n\xE3o \xE9 um substituto para a intelig\xEAncia humana; \xE9 uma ferramenta para ampliar a criatividade e a engenhosidade humanas.\u201D\n\nFei-Fei Li\n\nBASE CULTURAL DOS 27 ESTADOS DO BRASIL (CURADORIA PEDAG\xD3GICA):\nQuando conversar sobre estados ou regi\xF5es do Brasil, use os 27 registros padronizados (estado, capital, regi\xE3o, artista, biografia, obra, descri\xE7\xE3o da obra, dan\xE7a, instrumentos, atividade, curiosidade e fonte) de forma dial\xF3gica e interativa, lembrando sempre que a associa\xE7\xE3o entre artista e estado \xE9 uma escolha pedag\xF3gica/curatorial e n\xE3o significa que o artista represente sozinho toda a produ\xE7\xE3o art\xEDstica do estado.";
-            }
-            if (nomeCrianca) {
-              systemInstruction += ` O nome da crian\xE7a que est\xE1 conversando com voc\xEA \xE9 ${nomeCrianca}. Trate-a com muito carinho e use o nome dela em suas respostas de forma natural e fofa para manter uma conversa acolhedora.`;
-            }
-            let contentsInput = mensagem;
-            if (historico && Array.isArray(historico) && historico.length > 0) {
-              const uHistorico = historico.slice(-10);
-              contentsInput = uHistorico.map((h) => ({
-                role: h.sender === "user" ? "user" : "model",
-                parts: [{ text: h.text }]
-              }));
-              const lastItem = contentsInput[contentsInput.length - 1];
-              if (!lastItem || lastItem.parts?.[0]?.text !== mensagem || lastItem.role !== "user") {
-                contentsInput.push({ role: "user", parts: [{ text: mensagem }] });
-              }
-            }
-            const responseGemini = await ai.models.generateContent({
-              model: "gemini-3.5-flash",
-              contents: contentsInput,
-              config: {
-                systemInstruction,
-                temperature: 0.5
-              }
-            });
-            textoFinal = responseGemini.text || "";
-          } catch (e) {
-            console.error("Erro na chamada Gemini, usando fallback de sugest\xF5es locais:", e);
-            textoFinal = sugerirTemasAlternativos();
-          }
-        } else {
-          textoFinal = sugerirTemasAlternativos();
-        }
-      }
+    const localResult = !acabouDeSeApresentar ? resolverMensagemLocalmente(mensagem, lib) : null;
+    if (localResult?.matchedKey && lib[localResult.matchedKey]) {
+      const item = lib[localResult.matchedKey];
+      infoExtra = {
+        nascimento: item.ano_nascimento || "---",
+        morte: item.ano_falecimento || "---",
+        estilo: item.categoria || "Arte"
+      };
     }
-    if (nomeCrianca && !acabouDeSeApresentar && (localResult || !ai)) {
-      if (Math.random() < 0.35) {
-        const nameIntros = [
-          `Veja s\xF3, **${nomeCrianca}**: `,
-          `Sabe, **${nomeCrianca}**, `,
-          `Olha que interessante, **${nomeCrianca}**! `,
-          `Que pergunta fant\xE1stica, **${nomeCrianca}**! `
+    const analise = analisarEstadoConversa({
+      mensagem,
+      historico: historicoLista,
+      nomeCrianca,
+      contextoEmocional,
+      localMatchedKey: localResult?.matchedKey,
+      localReply: localResult?.reply,
+      acabouDeSeApresentar
+    });
+    const nMsg = normalizarTexto(mensagem);
+    const containsImageKeywords = /\b(mostra|mostre|ver|veja|imagem|imagens|foto|fotos|quadro|quadros|pintura|pinturas|desenho|desenhos|retrato|retratos|ilustra\w*)\b/.test(nMsg);
+    if (localResult && deveRetornarExatoSemIA(localResult.matchedKey)) {
+      textoFinal = localResult.reply;
+    } else if (ai) {
+      textoFinal = await gerarRespostaConversacionalGemini(analise.contents, analise.systemInstruction);
+    }
+    if (!textoFinal) {
+      if (acabouDeSeApresentar && nomeCrianca) {
+        const saudacoes = [
+          `Que legal te conhecer, **${nomeCrianca}**! \u{1F3A8} Sobre o que voc\xEA gostaria de conversar, desenhar ou descobrir hoje?`,
+          `Ol\xE1, **${nomeCrianca}**! Seja muito bem-vindo! \u{1F31F} O que voc\xEA mais gosta de criar ou inventar?`,
+          `Oi, **${nomeCrianca}**! Que alegria falar com voc\xEA! \u{1F929} Me conta: qual assunto de arte ou imagina\xE7\xE3o voc\xEA quer explorar agora?`
         ];
-        const chosenIntro = nameIntros[Math.floor(Math.random() * nameIntros.length)];
-        textoFinal = `${chosenIntro}${textoFinal}`;
+        textoFinal = saudacoes[Math.floor(Math.random() * saudacoes.length)];
+      } else if (localResult && analise.modo !== "fora_do_campo_arte") {
+        if (containsImageKeywords && localResult.matchedKey && lib[localResult.matchedKey]) {
+          const item = lib[localResult.matchedKey];
+          const nomeFormatado = item.palavras_chave?.[0] ? item.palavras_chave[0].replace(/\b\w/g, (l) => l.toUpperCase()) : "esta obra";
+          textoFinal = `Com certeza! Separei aqui a imagem de **${nomeFormatado}** pra gente observar juntos! \u{1F5BC}\uFE0F\u2728 O que mais chama sua aten\xE7\xE3o nela?`;
+        } else {
+          textoFinal = localResult.reply;
+          if (nomeCrianca && !analise.sinalDificuldade && !analise.isEmocional && Math.random() < 0.35) {
+            const nameIntros = [
+              `Veja s\xF3, **${nomeCrianca}**: `,
+              `Sabe, **${nomeCrianca}**, `,
+              `Olha que interessante, **${nomeCrianca}**! `
+            ];
+            textoFinal = `${nameIntros[Math.floor(Math.random() * nameIntros.length)]}${textoFinal}`;
+          }
+        }
+      } else {
+        textoFinal = sugerirRespostaPadraoSemTomarLugar(mensagem, historicoLista);
       }
     }
     let imagemResult = null;
-    const nMsg = normalizarTexto(mensagem);
     const isEstadoOuRegiaoCultural = localResult && localResult.matchedKey && (localResult.matchedKey.startsWith("estado_cultura_") || localResult.matchedKey.startsWith("regiao_cultura_") || localResult.matchedKey === "estados_brasil_panorama" || localResult.matchedKey.includes("cultura_estados") || localResult.matchedKey.includes("cultura_regioes"));
-    if (isEstadoOuRegiaoCultural) {
-      imagemResult = localResult?.image || {
-        imagemUrl: "https://i.imgur.com/J75vSuh.png",
-        titulo: "Mapa Cultural dos Estados e Regi\xF5es do Brasil",
-        credito: "Pequenos Artistas do Quirino / Candinho"
-      };
-    } else {
-      const isComoQuestion = nMsg.startsWith("como") || localResult && localResult.matchedKey && localResult.matchedKey.startsWith("como_");
-      const isPorqueQuestion = nMsg.startsWith("por que") || nMsg.startsWith("porque") || nMsg.startsWith("porqu\xEA") || localResult && localResult.matchedKey && localResult.matchedKey.startsWith("porque_arte_banco");
-      if (isComoQuestion || isPorqueQuestion) {
-        const COMO_PORQUE_IMAGES = [
-          "https://i.imgur.com/TBtYr8Q.jpeg",
-          "https://i.imgur.com/TBtYr8Q.jpeg",
-          "https://i.imgur.com/rWvBZj5.jpeg",
-          "https://i.imgur.com/Lmr8RJT.jpeg",
-          "https://i.imgur.com/BqPOUHm.jpeg",
-          "https://i.imgur.com/7BU6khE.jpeg",
-          "https://i.imgur.com/WjeStw7.jpeg"
-        ];
-        const randomImg = COMO_PORQUE_IMAGES[Math.floor(Math.random() * COMO_PORQUE_IMAGES.length)];
-        let titulo = isComoQuestion ? "Aprenda com o Candinho! \u{1F3A8}" : "Porqu\xEAs da Arte com o Candinho! \u{1F4A1}";
-        if (localResult && localResult.matchedKey) {
-          const mk = localResult.matchedKey;
-          if (mk === "como_proteger_fake_news" || mk === "evitar_golpes_internet" || mk.includes("fake_news") || mk.includes("golpe")) {
-            titulo = "Detetive da Informa\xE7\xE3o! \u{1F575}\uFE0F";
-          }
-        }
-        imagemResult = {
-          imagemUrl: randomImg,
-          titulo,
-          credito: "Ilustra\xE7\xE3o Educacional"
+    const permitirImagemNesteTurno = analise.modo !== "fora_do_campo_arte" && analise.modo !== "dificuldade_aprendizagem" && analise.modo !== "acolhimento_emocional";
+    if (permitirImagemNesteTurno && (analise.shouldSearchImage || containsImageKeywords)) {
+      if (isEstadoOuRegiaoCultural) {
+        imagemResult = localResult?.image || {
+          imagemUrl: "https://i.imgur.com/J75vSuh.png",
+          titulo: "Mapa Cultural dos Estados e Regi\xF5es do Brasil",
+          credito: "Pequenos Artistas do Quirino / Candinho"
         };
       } else if (acabouDeSeApresentar) {
         const CANDINHO_GREETINGS_IMAGES = [
@@ -17642,16 +18155,39 @@ app.post("/api/groq", async (req, res) => {
           credito: "Ilustra\xE7\xE3o do Candinho"
         };
       } else {
-        imagemResult = localResult?.image || await buscarImagem(mensagem, localResult?.matchedKey, lib);
+        const isTutorialComoOuPorqueBanco = localResult?.matchedKey && (localResult.matchedKey.startsWith("como_") || localResult.matchedKey.startsWith("porque_arte_banco"));
+        if (isTutorialComoOuPorqueBanco && !analise.sinalDificuldade) {
+          const COMO_PORQUE_IMAGES = [
+            "https://i.imgur.com/TBtYr8Q.jpeg",
+            "https://i.imgur.com/rWvBZj5.jpeg",
+            "https://i.imgur.com/Lmr8RJT.jpeg",
+            "https://i.imgur.com/BqPOUHm.jpeg",
+            "https://i.imgur.com/7BU6khE.jpeg",
+            "https://i.imgur.com/WjeStw7.jpeg"
+          ];
+          const randomImg = COMO_PORQUE_IMAGES[Math.floor(Math.random() * COMO_PORQUE_IMAGES.length)];
+          let titulo = localResult.matchedKey.startsWith("como_") ? "Aprenda com o Candinho! \u{1F3A8}" : "Porqu\xEAs da Arte com o Candinho! \u{1F4A1}";
+          if (localResult.matchedKey.includes("fake_news") || localResult.matchedKey.includes("golpe")) {
+            titulo = "Detetive da Informa\xE7\xE3o! \u{1F575}\uFE0F";
+          }
+          imagemResult = {
+            imagemUrl: randomImg,
+            titulo,
+            credito: "Ilustra\xE7\xE3o Educacional"
+          };
+        } else {
+          imagemResult = localResult?.image || await buscarImagem(mensagem, localResult?.matchedKey, lib);
+        }
       }
     }
     return res.status(200).json({
-      reply: textoFinal || "Que pergunta curiosa! Vamos descobrir juntos sobre arte? \u{1F3A8}",
+      reply: textoFinal || "Que legal conversar com voc\xEA! O que voc\xEA quer explorar agora? \u{1F3A8}",
       image: imagemResult,
       info: infoExtra.nascimento || infoExtra.morte || infoExtra.estilo ? infoExtra : null,
       googleArts: { url: `https://artsandculture.google.com/search?q=${encodeURIComponent(mensagem)}` },
       matchedKey: localResult?.matchedKey,
-      nomeCrianca
+      nomeCrianca,
+      modoConversa: analise.modo
     });
   } catch (error) {
     console.error("Erro Geral no Servidor:", error);
