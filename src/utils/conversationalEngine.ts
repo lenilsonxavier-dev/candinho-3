@@ -259,26 +259,40 @@ export function resolverTutoriaisArteCandinho(normalizedMsg: string): { reply: s
 }
 
 // 2. Core local dialog dictionary for standard greetings and chat utilities
-const CONVERSATIONAL_INTENTS: DialogIntent[] = [
+const CONVERSATIONAL_INTENTS: Array<{ keywords: string[]; reply: string | string[] }> = [
   {
     keywords: ["oi", "ola", "bom dia", "boa tarde", "boa noite", "ola candinho", "oi candinho", "saudacoes", "hey"],
-    reply: "Olá! Sou o Candinho, seu amigo artista. O que vamos descobrir hoje? 🎨 Podemos falar sobre pintores famosos, danças brasileiras, cores e conceitos de arte! É só perguntar."
+    reply: [
+      "Oi! Que bom ver você por aqui! O que a gente vai inventar, desenhar ou descobrir hoje? 🎨",
+      "Olá! Já peguei meu caderno de ideias — me conta sobre o que você quer conversar agora! ✨",
+      "Oiê! Tudo bem por aí? Quer papear sobre algum artista, dança, música ou soltar a imaginação num desenho? 😊"
+    ]
   },
   {
     keywords: ["quem e voce", "quem e o candinho", "o que voce faz", "quem e candinho", "seu nome", "fale de voce"],
-    reply: "Eu sou o Candinho! Fui inspirado no grande pintor brasileiro Cândido Portinari, que amava retratar a infância, o povo e as cores de nossa terra. Estou aqui para ser seu guia pelo maravilhoso mundo das artes! 🎨✨"
+    reply: [
+      "Eu sou o Candinho! Fui inspirado no pintor brasileiro Cândido Portinari, que adorava desenhar brincadeiras de infância, pipas e cores do Brasil. Estou aqui para ser seu parceiro de arte e criatividade! 🎨✨",
+      "Me chamo Candinho, inspirado no grande pintor Cândido Portinari! Adoro conversar com crianças sobre desenhos, músicas, danças, histórias e jeitos divertidos de criar arte. E você, o que mais gosta de fazer? 😊"
+    ]
   },
   {
     keywords: ["ajuda", "socorro", "o que perguntar", "como usar", "instrucoes", "menu", "temas", "opcoes"],
-    reply: "É super fácil conversar comigo! Você pode digitar qualquer assunto de arte de sua preferência. Veja alguns exemplos:\n\n🩰 **Danças & Ritmos:** Balé, Hip Hop, Frevo, Ciranda, Carimbó, Funk, Maracatu...\n\n🎨 **Conceitos de Arte:** Linhas, Pontos, Formas, Cores Quentes/Frias, Luz e Sombra, Perspectiva, Pixel Art...\n\n🦁 **Imaginação & Criatividade:** Animais mágicos, desenhos fáceis, super-heróis, cores novas!\n\nSe quiser ver um desenho ou obra de arte, digite algo como: 'Me mostre uma imagem de Portinari'! 🖼️"
+    reply: "É super fácil conversar comigo! Você pode perguntar qualquer dúvida, pedir ajuda com um desenho ou puxar papo sobre o que gostar:\n\n🩰 **Danças & Ritmos:** Balé, Hip Hop, Frevo, Ciranda, Carimbó, Funk, Maracatu...\n\n🎨 **Conceitos & Técnicas:** Linhas, Cores Quentes/Frias, Luz e Sombra, Perspectiva, Pixel Art...\n\n🦁 **Imaginação:** Animais mágicos, poemas, raps, desenhos fáceis ou histórias de pintores!\n\nSe quiser ver uma obra, pode pedir: *\"Me mostra um quadro do Portinari\"*! 🖼️"
   },
   {
     keywords: ["obrigado", "obrigada", "valeu", "agradecido", "legal", "gostei", "incrivel", "maravilhoso", "muito bom"],
-    reply: "Pinceladas de alegria para você! Que bom que gostou. A arte nos ajuda a ver o mundo de um jeito muito mais colorido! 🎨🌈 Se tiver mais dúvidas, estou sempre por aqui prontinho para pincelar ideias."
+    reply: [
+      "Que demais que você gostou! 😊 Quer continuar explorando essa ideia ou partir para uma nova descoberta?",
+      "Fico super feliz! ✨ Se quiser experimentar desenhar isso ou saber outra curiosidade ligada a esse tema, é só falar!",
+      "Aí sim! Adorei trocar essa ideia com você. O que você quer fazer agora? 🎨"
+    ]
   },
   {
     keywords: ["tchau", "adeus", "ate mais", "fui", "abraco", "ate logo", "beijo"],
-    reply: "Até logo, meu amigo artista! Não se esqueça de continuar colorindo sua imaginação e espalhando arte por onde passar! 🎨👋"
+    reply: [
+      "Até logo! Quando bater vontade de imaginar ou criar alguma coisa legal, é só me chamar! 🎨👋",
+      "Um abração e até a próxima! Continua reparando nas cores e histórias legais ao seu redor! 🌟"
+    ]
   }
 ];
 
@@ -376,14 +390,13 @@ function obterImagemDaGaleria(key: string): { imagemUrl: string; titulo: string;
   return item;
 }
 
-// 3. Builds a customized, structured conversational response natively using metadata parameters
+// 3. Builds a customized, structured conversational response natively using metadata parameters (with varied layouts)
 export function construirRespostaLocal(item: any, mensagemOriginal: string): string {
   if (item && item.resposta_direta) {
     return item.resposta_direta;
   }
   const msgNorm = normalizarTexto(mensagemOriginal);
-  const msgLower = mensagemOriginal.toLowerCase();
-  
+
   const pInicio = getRandomElement(item.inicio);
   const pAcolhimento = getRandomElement(item.acolhimento);
   const pExplicacaoCurta = getRandomElement(item.explicacao_curta);
@@ -392,57 +405,115 @@ export function construirRespostaLocal(item: any, mensagemOriginal: string): str
   const pInteracao = getRandomElement(item.interacao);
   const pAtividade = getRandomElement(item.atividade);
   const pFinal = getRandomElement(item.final);
-  
+
+  const querAprofundar =
+    msgNorm.includes("aprofund") ||
+    msgNorm.includes("mais sobre") ||
+    msgNorm.includes("detalhe") ||
+    msgNorm.includes("historia") ||
+    msgNorm.includes("fale mais") ||
+    msgNorm.includes("explicar melhor");
+
+  const pediuAtividade =
+    msgNorm.includes("atividade") ||
+    msgNorm.includes("desafio") ||
+    msgNorm.includes("tarefa") ||
+    msgNorm.includes("brincadeira") ||
+    msgNorm.includes("fazer") ||
+    msgNorm.includes("desenha");
+
+  const estilo = Math.floor(Math.random() * 3);
   let resposta = "";
-  
-  // A. Welcome Intro
-  if (pInicio) {
-    resposta += pInicio;
-  }
-  if (pAcolhimento) {
-    resposta += " " + pAcolhimento;
-  }
-  
-  // B. Body Explanations (Short + Optional elaboration)
-  resposta += "\n\n";
-  const querAprofundar = msgNorm.includes("aprofund") || msgNorm.includes("mais sobre") || msgNorm.includes("detalhe") || msgNorm.includes("historia") || msgNorm.includes("fale mais") || msgNorm.includes("explicar melhor");
-  
-  if (querAprofundar && pExplicacaoAprofundada) {
-    resposta += pExplicacaoAprofundada;
-  } else if (pExplicacaoCurta) {
-    resposta += pExplicacaoCurta;
-    // For general flow, merge a portion of extended content 60% of the time to keep learning rich
-    if (pExplicacaoAprofundada && !querAprofundar && Math.random() > 0.4) {
+
+  if (estilo === 0) {
+    // Estilo direto e conversacional: vai direto à ideia principal e fecha com 1 gancho
+    if (pInicio) resposta += pInicio;
+    const corpo = querAprofundar && pExplicacaoAprofundada
+      ? pExplicacaoAprofundada
+      : pExplicacaoCurta || pExplicacaoAprofundada;
+    if (corpo) resposta += (resposta ? "\n\n" : "") + corpo;
+    if (pCuriosidade && Math.random() > 0.35) {
+      resposta += `\n\nUm detalhe bem legal disso: ${pCuriosidade}`;
+    }
+  } else if (estilo === 1) {
+    // Estilo caloroso com acolhimento + atividade opcional
+    if (pAcolhimento) resposta += pAcolhimento;
+    else if (pInicio) resposta += pInicio;
+
+    const corpo = querAprofundar && pExplicacaoAprofundada
+      ? `${pExplicacaoCurta ? pExplicacaoCurta + " " : ""}${pExplicacaoAprofundada}`
+      : pExplicacaoCurta || pExplicacaoAprofundada;
+    if (corpo) resposta += (resposta ? "\n\n" : "") + corpo;
+
+    if (pAtividade && (pediuAtividade || Math.random() > 0.55)) {
+      resposta += `\n\nSe quiser testar na prática: ${pAtividade}`;
+    }
+  } else {
+    // Estilo mistura leve com curiosidade integrada
+    if (pInicio) resposta += pInicio;
+    if (pAcolhimento && Math.random() > 0.5) resposta += " " + pAcolhimento;
+    if (pExplicacaoCurta) resposta += "\n\n" + pExplicacaoCurta;
+    if (querAprofundar && pExplicacaoAprofundada) {
       resposta += " " + pExplicacaoAprofundada;
+    } else if (pCuriosidade) {
+      resposta += `\n\nAh, e sabia dessa? ${pCuriosidade}`;
     }
   }
-  
-  // C. Fun Facts (Fascinating Curiosities)
-  if (pCuriosidade) {
-    resposta += `\n\n💡 **Curiosidade Fantástica:** ${pCuriosidade}`;
-  }
-  
-  // D. Drawing/Acting Activities (Draws a creative challenge)
-  const pediuAtividade = msgNorm.includes("atividade") || msgNorm.includes("desafio") || msgNorm.includes("tarefa") || msgNorm.includes("brincadeira") || msgNorm.includes("fazer") || msgNorm.includes("desenha");
-  if (pAtividade && (pediuAtividade || Math.random() > 0.3)) {
-    resposta += `\n\n🎨 **Desafio do Candinho:** ${pAtividade}`;
-  }
-  
-  // E. Interaction Prompts / Engaging Questions
+
   if (pInteracao) {
-    resposta += `\n\n💬 ${pInteracao}`;
+    resposta += `\n\n${pInteracao}`;
+  } else if (pFinal) {
+    resposta += `\n\n${pFinal}`;
   }
-  
-  // F. Closure
-  if (pFinal) {
-    resposta += " " + pFinal;
-  }
-  
+
   return resposta.trim();
 }
 
-// 4. Formats a supportive auto-layout with categorized suggestions when queries do not match
-export function sugerirTemasAlternativos(): string {
+// Resposta padrão leve quando não entende algo no meio do papo (sem sequestrar a conversa com menu gigante)
+export function sugerirRespostaPadraoSemTomarLugar(
+  mensagem?: string,
+  historico?: Array<{ sender: string; text: string }>
+): string {
+  const norm = normalizarTexto(mensagem || "");
+  const foraDeArte =
+    norm.includes("politica") ||
+    norm.includes("matematica") ||
+    norm.includes("equacao") ||
+    norm.includes("programar") ||
+    norm.includes("imposto") ||
+    norm.includes("bitcoin");
+
+  if (foraDeArte) {
+    const redirecionamentos = [
+      "Haha, esse assunto foge um pouquinho do meu ateliê! Eu entendo mesmo é de arte, desenho, música, dança, histórias e imaginação. Quer escolher alguma coisa criativa pra gente explorar junto? 🎨",
+      "Opa, nessa área eu já fico meio perdido, porque minha especialidade é criar, desenhar, imaginar e descobrir culturas! Se você quiser transformar essa ideia em um desenho, história ou música, eu topo na hora! ✨"
+    ];
+    return getRandomElement(redirecionamentos);
+  }
+
+  const temHistorico = Array.isArray(historico) && historico.length > 2;
+  if (temHistorico) {
+    const curtas = [
+      "Opa, acho que não entendi direitinho essa última parte! Você quer continuar no assunto de antes ou puxar um tema novo pra gente conversar? 😊",
+      "Hmm, fiquei na dúvida do que você quis dizer agora 😅 Me explica com outras palavras ou me conta do que você quer falar!",
+      "Ops, deixei passar essa! Pode me dizer de outro jeito? Se quiser mudar para outro assunto de arte, desenho ou música, é só mandar! 🎨"
+    ];
+    return getRandomElement(curtas);
+  }
+
+  const aberturas = [
+    "Hum, não captei exatamente o que você procurou agora 😅 Pode me explicar de outro jeito? Posso conversar sobre desenhos, cores, pintores, músicas, danças ou qualquer ideia criativa que você inventar! 🎨",
+    "Opa, fiquei curioso mas não entendi bem essa frase! Me conta melhor o que você quer descobrir ou criar hoje? ✨"
+  ];
+  return getRandomElement(aberturas);
+}
+
+// 4. Formats a supportive auto-layout with categorized suggestions when queries explicitly ask for themes or full fallback
+export function sugerirTemasAlternativos(emConversa = false): string {
+  if (emConversa) {
+    return sugerirRespostaPadraoSemTomarLugar();
+  }
+
   const categorias = {
     pintores: {
       titulo: "Pintores Brasileiros Famosos 🇧🇷",
@@ -470,18 +541,17 @@ export function sugerirTemasAlternativos(): string {
     }
   };
 
-  let txt = "Uau, que pergunta criativa! Ainda estou misturando e carregando as cores na minha paleta e não encontrei exatamente sobre esse tema... 🎨👨‍🎨\n\n" +
-            "Mas sabia que eu adoro conversar sobre esses outros assuntos? Escolha uma destas tintas fantásticas do meu acervo para descobrirmos juntos:\n\n";
+  let txt = "Ainda não entendi direitinho sobre esse tema, mas posso te ajudar de vários jeitos! 🎨\n\n" +
+            "Você pode me explicar com outras palavras, mudar de assunto, ou escolher alguma destas ideias para começarmos:\n\n";
 
   for (const key in categorias) {
     const cat = (categorias as any)[key];
     txt += `✨ **${cat.titulo}:**\n`;
-    // We mix and grab up to 4 elements randomly to make the screen rich but clean
     const shuffled = [...cat.itens].sort(() => 0.5 - Math.random()).slice(0, 4);
     txt += `  • _${shuffled.join(", ")}_\n\n`;
   }
 
-  txt += "💬 Digite o nome de qualquer uma dessas artes e vamos começar nossa aventura maravilhosa! 🚀";
+  txt += "💬 Pode digitar qualquer tema ou dúvida sua por aqui!";
   return txt;
 }
 
@@ -5195,6 +5265,29 @@ function resolverMensagemLocalmenteRaw(mensagem: string, lib: Record<string, any
     };
   }
 
+  // Intercept struggle / confusion offline before keyword hijacking
+  if (
+    normalizedMsg.includes("nao entendi") ||
+    normalizedMsg.includes("nao compreendi") ||
+    normalizedMsg.includes("como assim") ||
+    normalizedMsg.includes("explica de novo") ||
+    normalizedMsg.includes("muito dificil") ||
+    normalizedMsg.includes("ta dificil") ||
+    normalizedMsg.includes("nao consigo") ||
+    normalizedMsg.includes("ficou feio") ||
+    normalizedMsg.includes("sou ruim") ||
+    normalizedMsg.includes("mais facil")
+  ) {
+    const respostasApoio = [
+      "Ei, respira fundo! É super normal achar difícil ou errar no começo — até os artistas mais famosos faziam vários rascunhos antes de acertar. 😊\n\nMe diz qual pedacinho ficou confuso ou o que você tentou fazer, que eu te explico bem devagarinho e de um jeito bem mais fácil!",
+      "Calma, meu amigo! Não precisa ficar frustrado se não saiu como você queria agora. Todo desenho ou ideia fica mais simples quando a gente divide em um passinho pequenininho de cada vez! 🎨\n\nO que você estava tentando entender ou desenhar? Vamos simplificar juntos!"
+    ];
+    return {
+      reply: getRandomElement(respostasApoio),
+      matchedKey: "apoio_dificuldade"
+    };
+  }
+
   // Intercept innovation and project Candinho questions
   const inovacaoRes = resolverPerguntaInovacao(normalizedMsg);
   if (inovacaoRes) return inovacaoRes;
@@ -5350,6 +5443,13 @@ function resolverMensagemLocalmenteRaw(mensagem: string, lib: Record<string, any
   }
 
   // Step A: Search the hand-crafted cultural library entries (the primary database/lib) with safe word boundary check
+  const STOPWORDS_BUSCA_LIB = new Set([
+    "para", "como", "com", "por", "que", "uma", "uns", "das", "dos",
+    "nas", "nos", "pela", "pelo", "sobre", "entre", "mais", "muito",
+    "dia", "ver", "ser", "ter", "nao", "sim", "boa", "bom"
+  ]);
+  const temParaAcentuado = /\bPar[áa]\b/.test(mensagem) && /pará/i.test(mensagem);
+
   let bestMatchKey: string | undefined = undefined;
   let bestMatchScore = 0;
 
@@ -5359,7 +5459,15 @@ function resolverMensagemLocalmenteRaw(mensagem: string, lib: Record<string, any
 
     for (const pKeyword of item.palavras_chave) {
       const normalizedKeyword = normalizarTexto(pKeyword);
-      
+      if (!normalizedKeyword) continue;
+
+      if (STOPWORDS_BUSCA_LIB.has(normalizedKeyword)) {
+        // Exceção: "para" só casa se a criança escreveu explicitamente "Pará" com acento
+        if (!(normalizedKeyword === "para" && temParaAcentuado)) {
+          continue;
+        }
+      }
+
       // Check matching strength using robust keyword bound helper to prevent substring overlaps (like "rio" in "curiosidade")
       if (testarPalavraChave(normalizedMsg, normalizedKeyword)) {
         // Find match length score so specific phrases are prioritized over tiny subsets (e.g. "hip hop" over "hip")
@@ -5450,7 +5558,8 @@ function resolverMensagemLocalmenteRaw(mensagem: string, lib: Record<string, any
     });
     
     if (matched) {
-      return { reply: intent.reply };
+      const replyStr = Array.isArray(intent.reply) ? getRandomElement(intent.reply) : intent.reply;
+      return { reply: replyStr };
     }
   }
 
@@ -5465,7 +5574,7 @@ function resolverMensagemLocalmenteRaw(mensagem: string, lib: Record<string, any
 export function tornarRespostaDialogica(reply: string, matchedKey?: string): string {
   if (!reply) return reply;
   
-  // Se for uma resposta estruturada de oficinas, tutoriais, "como_", "followup" ou resposta institucional de inovação, mantém o texto limpo e fiel
+  // Se for uma resposta estruturada de oficinas, tutoriais, "como_", "followup", apoio à dificuldade ou resposta institucional de inovação, mantém o texto limpo e fiel
   if (matchedKey && (
     matchedKey.startsWith("como_") ||
     matchedKey.startsWith("oficina_") ||
@@ -5475,6 +5584,7 @@ export function tornarRespostaDialogica(reply: string, matchedKey?: string): str
     matchedKey.startsWith("regiao_cultura_") ||
     matchedKey.startsWith("estados_brasil_") ||
     matchedKey.includes("followup") ||
+    matchedKey === "apoio_dificuldade" ||
     matchedKey === "inovacao" ||
     matchedKey.includes("inovac") ||
     matchedKey === "maculele" ||

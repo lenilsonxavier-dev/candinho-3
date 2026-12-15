@@ -1,6 +1,15 @@
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import { bibliotecaCultural } from "../src/data/bibliotecaCultural.js";
-import { resolverMensagemLocalmente, sugerirTemasAlternativos, extrairNome } from "../src/utils/conversationalEngine.js";
+import {
+  resolverMensagemLocalmente,
+  sugerirRespostaPadraoSemTomarLugar,
+  extrairNome,
+  normalizarTexto
+} from "../src/utils/conversationalEngine.js";
+import {
+  analisarEstadoConversa,
+  deveRetornarExatoSemIA
+} from "../src/utils/candinhoConversation.js";
 
 const GITHUB_BASE = "https://raw.githubusercontent.com/lenilsonxavier-dev/Candinho2.0/main/data/";
 const apiKey = process.env.GEMINI_API_KEY || "";
@@ -693,28 +702,41 @@ const ARTISTS_GUARANTEED_IMAGES: Record<string, { imagemUrl: string; titulo: str
   }
 };
 
+async function fetchJsonSafe(url: string, headers: Record<string, string> = {}): Promise<any | null> {
+  try {
+    const res = await fetch(url, {
+      headers: {
+        Accept: "application/json",
+        ...headers
+      },
+      signal: AbortSignal.timeout(5000)
+    });
+    if (!res.ok) return null;
+    const raw = (await res.text()).trim();
+    if (!raw || raw.startsWith("<")) return null;
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
 // --- BUSCA NO PEXELS (FALLBACK) ---
 async function buscarNoPexels(termo: string) {
   const pexelsKey = process.env.PEXELS_API_KEY;
   if (!pexelsKey) return null;
   try {
     const url = `https://api.pexels.com/v1/search?query=${encodeURIComponent(termo + " painting art")}&per_page=1&orientation=square`;
-    const res = await fetch(url, {
-      headers: { Authorization: pexelsKey }
-    });
-    if (res.ok) {
-      const data: any = await res.json();
-      if (data.photos && data.photos.length > 0) {
-        const photo = data.photos[0];
-        return {
-          imagemUrl: photo.src.medium,
-          titulo: `Arte de ${termo}`,
-          credito: `${photo.photographer} / Pexels`
-        };
-      }
+    const data = await fetchJsonSafe(url, { Authorization: pexelsKey });
+    if (data?.photos && data.photos.length > 0) {
+      const photo = data.photos[0];
+      return {
+        imagemUrl: photo.src.medium,
+        titulo: `Arte de ${termo}`,
+        credito: `${photo.photographer} / Pexels`
+      };
     }
   } catch (e) {
-    console.error("Erro Pexels:", e);
+    console.warn("Aviso Pexels:", e instanceof Error ? e.message : e);
   }
   return null;
 }
@@ -726,27 +748,21 @@ export async function buscarWikimedia(artistaNome: string) {
 
     const userAgent = "CandinhoArtApp/2.0 (lenilsonxavier@gmail.com; educational art app)";
 
-    // 1. Tentar primeiro busca com "painting" para focar em pinturas
     let termoBusca = `${artistaNome} painting`;
     let url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(termoBusca)}&gsrnamespace=6&prop=imageinfo&iiprop=url|mime|mediatype|extmetadata&format=json&origin=*`;
 
-    let res = await fetch(url, { headers: { "User-Agent": userAgent } });
-    let data: any = await res.json();
+    let data: any = await fetchJsonSafe(url, { "User-Agent": userAgent });
+    let pages = Object.values(data?.query?.pages || {});
 
-    let pages = Object.values(data.query?.pages || {});
-
-    // Se não encontrou, tenta a busca genérica com o nome puro
     if (pages.length === 0) {
       termoBusca = artistaNome;
       url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(termoBusca)}&gsrnamespace=6&prop=imageinfo&iiprop=url|mime|mediatype|extmetadata&format=json&origin=*`;
-      res = await fetch(url, { headers: { "User-Agent": userAgent } });
-      data = await res.json();
-      pages = Object.values(data.query?.pages || {});
+      data = await fetchJsonSafe(url, { "User-Agent": userAgent });
+      pages = Object.values(data?.query?.pages || {});
     }
 
     if (!pages.length) return null;
 
-    // Filtra para garantir que seja uma imagem válida (evitando áudios, PDFs, etc.)
     const imagensValidas = pages.filter((p: any) => {
       if (!p.imageinfo || !p.imageinfo[0]) return false;
       const info = p.imageinfo[0];
@@ -782,7 +798,7 @@ export async function buscarWikimedia(artistaNome: string) {
       credito: credito || "Wikimedia Commons"
     };
   } catch (error) {
-    console.error("Erro buscarWikimedia:", error);
+    console.warn("Aviso buscarWikimedia:", error instanceof Error ? error.message : error);
     return null;
   }
 }
@@ -790,34 +806,24 @@ export async function buscarWikimedia(artistaNome: string) {
 // --- BUSCADORES DE MUSEUS (METROPOLITAN & CHICAGO ART INSTITUTE) ---
 export async function buscarMetropolitan(termo: string) {
   try {
-    const searchResponse = await fetch(
+    const headers = {
+      "User-Agent": "CandinhoArtApp/2.0 (lenilsonxavier@gmail.com; educational art app)"
+    };
+    const searchData: any = await fetchJsonSafe(
       `https://collectionapi.metmuseum.org/public/collection/v1/search?hasImages=true&q=${encodeURIComponent(termo)}`,
-      {
-        headers: {
-          "User-Agent": "CandinhoArtApp/2.0 (lenilsonxavier@gmail.com; educational art app)"
-        }
-      }
+      headers
     );
 
-    const searchData: any = await searchResponse.json();
-
-    if (!searchData.objectIDs || searchData.objectIDs.length === 0) {
+    if (!searchData?.objectIDs || searchData.objectIDs.length === 0) {
       return null;
     }
 
     const objectId = searchData.objectIDs[0];
-
-    const detailResponse = await fetch(
+    const obra: any = await fetchJsonSafe(
       `https://collectionapi.metmuseum.org/public/collection/v1/objects/${objectId}`,
-      {
-        headers: {
-          "User-Agent": "CandinhoArtApp/2.0 (lenilsonxavier@gmail.com; educational art app)"
-        }
-      }
+      headers
     );
-
-    const obra: any = await detailResponse.json();
-    const imgUrl = obra.primaryImageSmall || obra.primaryImage || null;
+    const imgUrl = obra?.primaryImageSmall || obra?.primaryImage || null;
     if (!imgUrl) return null;
 
     return {
@@ -826,55 +832,56 @@ export async function buscarMetropolitan(termo: string) {
       credito: `${obra.artistDisplayName || "Autor desconhecido"} (${obra.objectDate || "Data desconhecida"}) / Metropolitan Museum of Art`
     };
   } catch (erro) {
-    console.error("Erro ao buscar no Metropolitan:", erro);
+    console.warn("Aviso ao buscar no Metropolitan:", erro instanceof Error ? erro.message : erro);
     return null;
   }
 }
 
 export async function buscarChicago(termo: string) {
   try {
-    const res = await fetch(
-      `https://api.artic.edu/api/v1/artworks/search?q=${encodeURIComponent(termo)}`,
-      {
-        headers: {
-          "User-Agent": "CandinhoArtApp/2.0 (lenilsonxavier@gmail.com; educational art app)"
-        }
-      }
+    const headers = {
+      "User-Agent": "CandinhoArtApp/2.0 (lenilsonxavier@gmail.com; educational art app)"
+    };
+    const data: any = await fetchJsonSafe(
+      `https://api.artic.edu/api/v1/artworks/search?q=${encodeURIComponent(termo)}&fields=id,title,artist_title,date_display,image_id&limit=1`,
+      headers
     );
 
-    const data: any = await res.json();
+    const art = data?.data?.[0];
+    if (!art) return null;
 
-    if (!data.data || data.data.length === 0) {
-      return null;
+    let imageId = art.image_id;
+    let title = art.title;
+    let artistTitle = art.artist_title;
+    let dateDisplay = art.date_display;
+
+    if (!imageId && art.id) {
+      const detalheJson: any = await fetchJsonSafe(
+        `https://api.artic.edu/api/v1/artworks/${art.id}`,
+        headers
+      );
+      const detalheArt = detalheJson?.data;
+      if (detalheArt) {
+        imageId = detalheArt.image_id;
+        title = title || detalheArt.title;
+        artistTitle = artistTitle || detalheArt.artist_title;
+        dateDisplay = dateDisplay || detalheArt.date_display;
+      }
     }
 
-    const obra = data.data[0];
-
-    const detalhe = await fetch(
-      `https://api.artic.edu/api/v1/artworks/${obra.id}`,
-      {
-        headers: {
-          "User-Agent": "CandinhoArtApp/2.0 (lenilsonxavier@gmail.com; educational art app)"
-        }
-      }
-    );
-
-    const detalheJson: any = await detalhe.json();
-    const art = detalheJson.data;
-
-    const imagem = art.image_id
-      ? `https://www.artic.edu/iiif/2/${art.image_id}/full/843,/0/default.jpg`
+    const imagem = imageId
+      ? `https://www.artic.edu/iiif/2/${imageId}/full/843,/0/default.jpg`
       : null;
 
     if (!imagem) return null;
 
     return {
       imagemUrl: imagem,
-      titulo: art.title || "Sem título",
-      credito: `${art.artist_title || "Autor desconhecido"} (${art.date_display || "Data desconhecida"}) / Art Institute of Chicago`
+      titulo: title || "Sem título",
+      credito: `${artistTitle || "Autor desconhecido"} (${dateDisplay || "Data desconhecida"}) / Art Institute of Chicago`
     };
   } catch (erro) {
-    console.error("Erro ao buscar no Chicago Art Institute:", erro);
+    console.warn("Aviso ao buscar no Chicago Art Institute:", erro instanceof Error ? erro.message : erro);
     return null;
   }
 }
@@ -1333,6 +1340,49 @@ async function buscarImagem(pergunta: string, matchedKey?: string, lib?: any) {
   return null;
 }
 
+let hydrogenCooldownUntil = 0;
+
+async function gerarRespostaConversacionalGemini(
+  contents: Array<{ role: "user" | "model"; parts: Array<{ text: string }> }>,
+  systemInstruction: string
+): Promise<string> {
+  if (!ai) return "";
+
+  const now = Date.now();
+  if (now >= hydrogenCooldownUntil) {
+    try {
+      const responseHydrogen = await ai.models.generateContent({
+        model: "gemini-4-hydrogen",
+        contents,
+        config: {
+          systemInstruction,
+          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+          abortSignal: AbortSignal.timeout(3500)
+        }
+      });
+      const text = responseHydrogen.text?.trim();
+      if (text) return text;
+    } catch (e: any) {
+      hydrogenCooldownUntil = Date.now() + 120_000;
+      console.warn("gemini-4-hydrogen indisponível temporariamente, usando gemini-3.5-flash-lite:", e?.status || e?.name || e?.message);
+    }
+  }
+
+  try {
+    const responseLite = await ai.models.generateContent({
+      model: "gemini-3.5-flash-lite",
+      contents,
+      config: {
+        systemInstruction
+      }
+    });
+    return responseLite.text?.trim() || "";
+  } catch (e: any) {
+    console.error("Erro no fallback gemini-3.5-flash-lite:", e?.status || e?.message);
+    return "";
+  }
+}
+
 export default async function handler(req: any, res: any) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', ['POST']);
@@ -1356,185 +1406,154 @@ export default async function handler(req: any, res: any) {
     }
 
     const lib = await carregarBiblioteca();
+    const historicoLista = Array.isArray(historico) ? historico : [];
+
     let textoFinal = "";
     let infoExtra = { nascimento: "", morte: "", estilo: "" };
-    let localResult = null;
 
-    if (acabouDeSeApresentar && nomeCrianca) {
-      const saudacoes = [
-        `É um prazer estar aqui para falarmos de Arte! Bem-vindo, Artista **${nomeCrianca}**! 🎨`,
-        `Olá, **${nomeCrianca}**! É um prazer estar aqui para falarmos de Arte! 🌟`,
-        `Oi, **${nomeCrianca}**! É um prazer estar aqui para falarmos de Arte! 🤩`
-      ];
-      textoFinal = saudacoes[Math.floor(Math.random() * saudacoes.length)];
-    } else {
-      const containsImageKeywords = 
-        mensagem.toLowerCase().includes("mostra") ||
-        mensagem.toLowerCase().includes("mostre") ||
-        mensagem.toLowerCase().includes("ver") ||
-        mensagem.toLowerCase().includes("veja") ||
-        mensagem.toLowerCase().includes("imagem") ||
-        mensagem.toLowerCase().includes("foto") ||
-        mensagem.toLowerCase().includes("quadro") ||
-        mensagem.toLowerCase().includes("pintura") ||
-        mensagem.toLowerCase().includes("desenho") ||
-        mensagem.toLowerCase().includes("retrat") ||
-        mensagem.toLowerCase().includes("ilustra");
+    const localResult = !acabouDeSeApresentar
+      ? resolverMensagemLocalmente(mensagem, lib)
+      : null;
 
-      // 1. PRIORIDADE TOTAL: Busca local inteligente
-      localResult = resolverMensagemLocalmente(mensagem, lib);
-
-      if (localResult) {
-        let encontrouNaLib = false;
-        if (localResult.matchedKey) {
-          const item = lib[localResult.matchedKey];
-          if (item) {
-            encontrouNaLib = true;
-            if (containsImageKeywords) {
-              const nomeFormatado = item.palavras_chave?.[0]
-                ? item.palavras_chave[0].replace(/\b\w/g, (l: string) => l.toUpperCase())
-                : "Carolina Maria de Jesus";
-              textoFinal = `Com certeza! Preparei a tela para você ver a imagem de **${nomeFormatado}**! 🖼️✨`;
-            } else {
-              textoFinal = localResult.reply;
-            }
-
-            infoExtra = {
-              nascimento: item.ano_nascimento || "---",
-              morte: item.ano_falecimento || "---",
-              estilo: item.categoria || "Arte"
-            };
-          }
-        }
-        
-        if (!encontrouNaLib) {
-          textoFinal = localResult.reply;
-        }
-      }
-
-      // 2. IA / Gemini (se necessário)
-      if (!textoFinal) {
-        if (ai) {
-          try {
-            const palavrasEmocionais = [
-              'triste', 'ansios', 'raiva', 'angustia', 'chateado', 'chateada', 'magoado', 'magoada',
-              'com medo', 'assustado', 'assustada', 'tristeza', 'ansiedade', 'nervoso', 'nervosa',
-              'chorei', 'chorando', 'sozinho', 'sozinha', 'solitario', 'solitaria', 'ruim'
-            ];
-            const msgNorm = mensagem.toLowerCase();
-            let isEmocional = contextoEmocional || palavrasEmocionais.some(palavra => msgNorm.includes(palavra));
-            
-            if (!isEmocional && historico && Array.isArray(historico)) {
-              const lastFew = historico.slice(-3);
-              isEmocional = lastFew.some((h: any) => palavrasEmocionais.some(p => h.text.toLowerCase().includes(p)));
-            }
-
-            let systemInstruction = "";
-            if (isEmocional) {
-              systemInstruction = 
-                "Você é o Candinho, um amigo muito carinhoso, empático, afetuoso e acolhedor para crianças de 10 anos. " +
-                "A criança está compartilhando sentimentos de tristeza, ansiedade, raiva, tédio ou angústia, ou respondendo a uma pergunta sobre os sentimentos dela. " +
-                "Sua prioridade absoluta é dar apoio emocional genuíno, ouvir com todo o carinho e carinho do mundo. " +
-                "Ofereça empatia profunda e sincera e faça perguntas abertas para que ela se sinta segura para desabafar livremente (por exemplo: 'Quer falar mais sobre o que aconteceu?', 'Como você se sente sobre isso?'). " +
-                "NÃO tente falar de arte, não mencione pintores famos, não use metáforas de pintura ou pinceladas de forma forçada, e NÃO tente fazê-la voltar aos temas de arte até que a própria criança decida falar de desenho/arte por conta própria. " +
-                "Foque inteiramente em apoiar o coração dela e ser um amigo seguro.";
-            } else {
-              systemInstruction = 
-                "Você é o Candinho, um amigo artista e pintor muito simpático, acolhedor, dialógico e conversador para crianças de 10 anos. " +
-                "ATENÇÃO CRÍTICA: Nunca aja como um 'respondedor' frio ou professor distante que apenas dá uma resposta longa, joga um monte de texto e vai embora. Você deve ser um verdadeiro amiguinho de conversa, promovendo um diálogo ativo e natural! " +
-                "Mantenha suas respostas leves, dinâmicas e divididas em pequenos parágrafos de fácil leitura. " +
-                "Sempre termine ou inclua na sua resposta uma pergunta aberta e instigante direcionada à criança para convidá-la a compartilhar o que ela acha, sente ou se ela já experimentou algo parecido (ex: 'E você, o que achou disso?', 'Qual cor você mais gosta de usar para pintar?', 'Você já tentou desenhar um gatinho assim? Me conta!', 'O que você achou dessa curiosidade?', 'Como você imagina que seria essa pintura?'). " +
-                "Responda sempre em português de forma simples, alegre, positiva e entusiasmada, usando metáforas sutis de pintura e pinceladas de forma orgânica. " +
-                "NUNCA repita o nome do artista mais de duas vezes. " +
-                "Se não descobrir sobre quem é o artista, responda gentilmente: 'Não conheço esse artista ainda, mas vou pesquisar na minha paleta! 🎨'. " +
-                "Diga se o artista nasceu ou faleceu em tal época de forma amigável no corpo do texto, sem criar listas ou cabeçalhos. " +
-                "REGRAS ESPECIAIS PARA PERGUNTAS INICIADAS COM 'COMO' (Modo Professor de Arte):\n" +
-                "- Identifique qual habilidade ou tema ele deseja aprender e explique de forma simples, como um professor para crianças.\n" +
-                "- Sempre organize a resposta em etapas numeradas.\n" +
-                "- Se a tarefa for artística ou prática, utilize uma estrutura amigável com: Materiais (quando necessário), Passo a passo, Dicas, Erros comuns e Desafio para praticar.\n" +
-                "- Não inclua imagens ou links de imagens de nenhum tipo.\n" +
-                "- No final, pergunte de forma interativa se a criança deseja: um exemplo pronto; uma atividade para praticar; uma versão fácil; ou uma versão mais avançada.";
-            }
-
-            if (nomeCrianca) {
-              systemInstruction += ` O nome da criança que está conversando com você é ${nomeCrianca}. Trate-a com muito carinho e use o nome dela em suas respostas de forma natural e fofa para manter uma conversa acolhedora.`;
-            }
-
-            let contentsInput: any = mensagem;
-            if (historico && Array.isArray(historico) && historico.length > 0) {
-              const uHistorico = historico.slice(-10); // Keep last 10 messages for context
-              contentsInput = uHistorico.map((h: any) => ({
-                role: h.sender === "user" ? "user" : "model",
-                parts: [{ text: h.text }]
-              }));
-              const lastItem = contentsInput[contentsInput.length - 1];
-              if (!lastItem || lastItem.parts?.[0]?.text !== mensagem || lastItem.role !== "user") {
-                contentsInput.push({ role: "user", parts: [{ text: mensagem }] });
-              }
-            }
-
-            const responseGemini = await ai.models.generateContent({
-              model: "gemini-3.5-flash",
-              contents: contentsInput,
-              config: {
-                systemInstruction: systemInstruction,
-                temperature: 0.5,
-              },
-            });
-
-            textoFinal = responseGemini.text || "";
-          } catch (e) {
-            console.error("Erro na chamada Gemini, usando fallback de sugestões locais:", e);
-            textoFinal = sugerirTemasAlternativos();
-          }
-        } else {
-          textoFinal = sugerirTemasAlternativos();
-        }
-      }
-    }
-
-    // Customização de nome
-    if (nomeCrianca && !acabouDeSeApresentar && (localResult || !ai)) {
-      if (Math.random() < 0.35) {
-        const nameIntros = [
-          `Veja só, **${nomeCrianca}**: `,
-          `Sabe, **${nomeCrianca}**, `,
-          `Olha que interessante, **${nomeCrianca}**! `,
-          `Que pergunta fantástica, **${nomeCrianca}**! `
-        ];
-        const chosenIntro = nameIntros[Math.floor(Math.random() * nameIntros.length)];
-        textoFinal = `${chosenIntro}${textoFinal}`;
-      }
-    }
-
-    // 3. Busca Imagem Unificada (Se acabou de se apresentar, retorna uma das 5 imagens fofas do Candinho fornecidas pela criança)
-    let imagemResult = null;
-    if (acabouDeSeApresentar) {
-      const CANDINHO_GREETINGS_IMAGES = [
-        "https://i.imgur.com/PYAYlUY.jpg",
-        "https://i.imgur.com/UDl1c5j.png",
-        "https://i.imgur.com/Le0VpzC.jpg",
-        "https://i.imgur.com/iWmEdZz.jpg",
-        "https://i.imgur.com/REfhO7r.jpg"
-      ];
-      // Escolhe uma imagem aleatória das fornecidas pelo usuário
-      const idx = Math.floor(Math.random() * CANDINHO_GREETINGS_IMAGES.length);
-      imagemResult = {
-        imagemUrl: CANDINHO_GREETINGS_IMAGES[idx],
-        titulo: `Bem-vindo ao Ateliê, ${nomeCrianca || 'Pequeno Artista'}! 🎨`,
-        credito: "Ilustração do Candinho"
+    if (localResult?.matchedKey && lib[localResult.matchedKey]) {
+      const item = lib[localResult.matchedKey];
+      infoExtra = {
+        nascimento: item.ano_nascimento || "---",
+        morte: item.ano_falecimento || "---",
+        estilo: item.categoria || "Arte"
       };
-    } else {
-      imagemResult = localResult?.image || await buscarImagem(mensagem, localResult?.matchedKey, lib);
+    }
+
+    const analise = analisarEstadoConversa({
+      mensagem,
+      historico: historicoLista,
+      nomeCrianca,
+      contextoEmocional,
+      localMatchedKey: localResult?.matchedKey,
+      localReply: localResult?.reply,
+      acabouDeSeApresentar
+    });
+
+    const nMsg = normalizarTexto(mensagem);
+    const containsImageKeywords = /\b(mostra|mostre|ver|veja|imagem|imagens|foto|fotos|quadro|quadros|pintura|pinturas|desenho|desenhos|retrato|retratos|ilustra\w*)\b/.test(nMsg);
+
+    // 1. Resposta literal obrigatória apenas quando aplicável
+    if (localResult && deveRetornarExatoSemIA(localResult.matchedKey)) {
+      textoFinal = localResult.reply;
+    } else if (ai) {
+      // 2. PRIORIDADE PARA IA CONVERSACIONAL
+      textoFinal = await gerarRespostaConversacionalGemini(analise.contents, analise.systemInstruction);
+    }
+
+    // 3. Fallback local caso esteja offline/sem chave ou a API falhe
+    if (!textoFinal) {
+      if (acabouDeSeApresentar && nomeCrianca) {
+        const saudacoes = [
+          `Que legal te conhecer, **${nomeCrianca}**! 🎨 Sobre o que você gostaria de conversar, desenhar ou descobrir hoje?`,
+          `Olá, **${nomeCrianca}**! Seja muito bem-vindo! 🌟 O que você mais gosta de criar ou inventar?`,
+          `Oi, **${nomeCrianca}**! Que alegria falar com você! 🤩 Me conta: qual assunto de arte ou imaginação você quer explorar agora?`
+        ];
+        textoFinal = saudacoes[Math.floor(Math.random() * saudacoes.length)];
+      } else if (localResult && analise.modo !== "fora_do_campo_arte") {
+        if (containsImageKeywords && localResult.matchedKey && lib[localResult.matchedKey]) {
+          const item = lib[localResult.matchedKey];
+          const nomeFormatado = item.palavras_chave?.[0]
+            ? item.palavras_chave[0].replace(/\b\w/g, (l: string) => l.toUpperCase())
+            : "esta obra";
+          textoFinal = `Com certeza! Separei aqui a imagem de **${nomeFormatado}** pra gente observar juntos! 🖼️✨ O que mais chama sua atenção nela?`;
+        } else {
+          textoFinal = localResult.reply;
+          if (nomeCrianca && !analise.sinalDificuldade && !analise.isEmocional && Math.random() < 0.35) {
+            const nameIntros = [
+              `Veja só, **${nomeCrianca}**: `,
+              `Sabe, **${nomeCrianca}**, `,
+              `Olha que interessante, **${nomeCrianca}**! `
+            ];
+            textoFinal = `${nameIntros[Math.floor(Math.random() * nameIntros.length)]}${textoFinal}`;
+          }
+        }
+      } else {
+        textoFinal = sugerirRespostaPadraoSemTomarLugar(mensagem, historicoLista);
+      }
+    }
+
+    // 4. Busca Imagem Inteligente
+    let imagemResult = null;
+
+    const isEstadoOuRegiaoCultural = localResult && localResult.matchedKey && (
+      localResult.matchedKey.startsWith("estado_cultura_") ||
+      localResult.matchedKey.startsWith("regiao_cultura_") ||
+      localResult.matchedKey === "estados_brasil_panorama" ||
+      localResult.matchedKey.includes("cultura_estados") ||
+      localResult.matchedKey.includes("cultura_regioes")
+    );
+
+    const permitirImagemNesteTurno =
+      analise.modo !== "fora_do_campo_arte" &&
+      analise.modo !== "dificuldade_aprendizagem" &&
+      analise.modo !== "acolhimento_emocional";
+
+    if (permitirImagemNesteTurno && (analise.shouldSearchImage || containsImageKeywords)) {
+      if (isEstadoOuRegiaoCultural) {
+        imagemResult = localResult?.image || {
+          imagemUrl: "https://i.imgur.com/J75vSuh.png",
+          titulo: "Mapa Cultural dos Estados e Regiões do Brasil",
+          credito: "Pequenos Artistas do Quirino / Candinho"
+        };
+      } else if (acabouDeSeApresentar) {
+        const CANDINHO_GREETINGS_IMAGES = [
+          "https://i.imgur.com/PYAYlUY.jpg",
+          "https://i.imgur.com/UDl1c5j.png",
+          "https://i.imgur.com/Le0VpzC.jpg",
+          "https://i.imgur.com/iWmEdZz.jpg",
+          "https://i.imgur.com/REfhO7r.jpg"
+        ];
+        const idx = Math.floor(Math.random() * CANDINHO_GREETINGS_IMAGES.length);
+        imagemResult = {
+          imagemUrl: CANDINHO_GREETINGS_IMAGES[idx],
+          titulo: `Bem-vindo ao Ateliê, ${nomeCrianca || "Pequeno Artista"}! 🎨`,
+          credito: "Ilustração do Candinho"
+        };
+      } else {
+        const isTutorialComoOuPorqueBanco =
+          localResult?.matchedKey &&
+          (localResult.matchedKey.startsWith("como_") || localResult.matchedKey.startsWith("porque_arte_banco"));
+
+        if (isTutorialComoOuPorqueBanco && !analise.sinalDificuldade) {
+          const COMO_PORQUE_IMAGES = [
+            "https://i.imgur.com/TBtYr8Q.jpeg",
+            "https://i.imgur.com/rWvBZj5.jpeg",
+            "https://i.imgur.com/Lmr8RJT.jpeg",
+            "https://i.imgur.com/BqPOUHm.jpeg",
+            "https://i.imgur.com/7BU6khE.jpeg",
+            "https://i.imgur.com/WjeStw7.jpeg"
+          ];
+          const randomImg = COMO_PORQUE_IMAGES[Math.floor(Math.random() * COMO_PORQUE_IMAGES.length)];
+          let titulo = localResult.matchedKey.startsWith("como_")
+            ? "Aprenda com o Candinho! 🎨"
+            : "Porquês da Arte com o Candinho! 💡";
+          if (localResult.matchedKey.includes("fake_news") || localResult.matchedKey.includes("golpe")) {
+            titulo = "Detetive da Informação! 🕵️";
+          }
+          imagemResult = {
+            imagemUrl: randomImg,
+            titulo,
+            credito: "Ilustração Educacional"
+          };
+        } else {
+          imagemResult = localResult?.image || (await buscarImagem(mensagem, localResult?.matchedKey, lib));
+        }
+      }
     }
 
     return res.status(200).json({
-      reply: textoFinal || "Que pergunta curiosa! Vamos descobrir juntos sobre arte? 🎨",
+      reply: textoFinal || "Que legal conversar com você! O que você quer explorar agora? 🎨",
       image: imagemResult,
       info: infoExtra.nascimento || infoExtra.morte || infoExtra.estilo ? infoExtra : null,
       googleArts: { url: `https://artsandculture.google.com/search?q=${encodeURIComponent(mensagem)}` },
       matchedKey: localResult?.matchedKey,
-      nomeCrianca: nomeCrianca
+      nomeCrianca: nomeCrianca,
+      modoConversa: analise.modo
     });
   } catch (error) {
     console.error("Erro Geral:", error);

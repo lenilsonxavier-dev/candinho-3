@@ -757,67 +757,49 @@ export default function App() {
         localStorage.setItem("candinho_nome_crianca", data.nomeCrianca);
       }
 
-      const containsImageKeywords = 
-        queryText.toLowerCase().includes("mostra") ||
-        queryText.toLowerCase().includes("mostre") ||
-        queryText.toLowerCase().includes("ver") ||
-        queryText.toLowerCase().includes("veja") ||
-        queryText.toLowerCase().includes("imagem") ||
-        queryText.toLowerCase().includes("foto") ||
-        queryText.toLowerCase().includes("quadro") ||
-        queryText.toLowerCase().includes("pintura") ||
-        queryText.toLowerCase().includes("desenho") ||
-        queryText.toLowerCase().includes("ilustra") ||
-        queryText.toLowerCase().includes("esboço") ||
-        queryText.toLowerCase().includes("esboco") ||
-        queryText.toLowerCase().includes("arte") ||
-        queryText.toLowerCase().includes("dança") ||
-        queryText.toLowerCase().includes("danca") ||
-        queryText.toLowerCase().includes("samba") ||
-        queryText.toLowerCase().includes("poema") ||
-        queryText.toLowerCase().includes("poesia") ||
-        queryText.toLowerCase().includes("verso") ||
-        queryText.toLowerCase().includes("literatura") ||
-        queryText.toLowerCase().includes("música") ||
-        queryText.toLowerCase().includes("musica") ||
-        queryText.toLowerCase().includes("teatro") ||
-        queryText.toLowerCase().includes("palco") ||
-        queryText.toLowerCase().includes("piada") ||
-        queryText.toLowerCase().includes("charada") ||
-        queryText.toLowerCase().includes("curiosidade") ||
-        queryText.toLowerCase().includes("sabia que");
+      const containsImageKeywords = /\b(mostra|mostre|ver|veja|imagem|imagens|foto|fotos|quadro|quadros|pintura|pinturas|desenho|desenhos|ilustra\w*|esboco|esboço|arte|danca|dança|samba|poema|poesia|verso|literatura|musica|música|teatro|palco|piada|charada|curiosidade|sabia que)\b/i.test(lowerQuery);
 
-      const lowerQuery = queryText.toLowerCase().trim();
-      const isComoOrPorqueQuery = 
-        lowerQuery.startsWith("como") || 
-        lowerQuery.startsWith("por que") || 
-        lowerQuery.startsWith("porque") || 
+      const isComoOrPorqueQuery =
+        lowerQuery.startsWith("como") ||
+        lowerQuery.startsWith("por que") ||
+        lowerQuery.startsWith("porque") ||
         lowerQuery.startsWith("porquê");
 
-      // Auto-display image if the message is for a structured artist (local or backend)
-      const shouldAutoShowImage = containsImageKeywords || isArtistMatched || !!data.matchedKey || isComoOrPorqueQuery;
+      // Online: trust server image decision unless the user explicitly asked to see an image
+      const resolvedOnlineImage = data.image
+        ? {
+            imagemUrl: data.image.imagemUrl,
+            titulo: data.image.titulo || "Obra de arte",
+            credito: data.image.credito || "Wikimedia Commons"
+          }
+        : containsImageKeywords && localResult?.image
+        ? {
+            imagemUrl: localResult.image.imagemUrl,
+            titulo: localResult.image.titulo || "Obra de arte",
+            credito: localResult.image.credito || "Wikimedia Commons"
+          }
+        : null;
+
+      const shouldAutoShowImage = Boolean(resolvedOnlineImage) && (
+        containsImageKeywords ||
+        isArtistMatched ||
+        !!data.matchedKey ||
+        isComoOrPorqueQuery ||
+        Boolean(data.image)
+      );
 
       // Clean local result custom text if child's name was extracted client-side but not server-side
       let replyToShow = data.reply || localResult?.reply || "Ops! Minhas tintas secaram. Pode repetir? 🎨";
-      if (nomeEncontrado && !data.nomeCrianca && localResult) {
+      if (nomeEncontrado && !data.nomeCrianca && !data.reply && localResult) {
         replyToShow = `Que espetáculo de nome, **${nomeEncontrado}**! 🎨 Que alegria gigante ter você aqui comigo na minha paleta de descobertas! ✨\n\n${replyToShow}`;
       }
 
       // 2. Add Candinho response
       const botMessage: Message = {
         id: `bot-${Date.now()}`,
-        // Use backend reply, with local structured reply as a perfect fallback
         text: replyToShow,
         sender: "bot",
-        image: data.image ? {
-          imagemUrl: data.image.imagemUrl,
-          titulo: data.image.titulo || "Obra de arte",
-          credito: data.image.credito || "Wikimedia Commons"
-        } : (localResult?.image ? {
-          imagemUrl: localResult.image.imagemUrl,
-          titulo: localResult.image.titulo || "Obra de arte",
-          credito: localResult.image.credito || "Wikimedia Commons"
-        } : null),
+        image: resolvedOnlineImage,
         timestamp: new Date(),
         isImageRequested: shouldAutoShowImage // Controls lazy-loading under demand
       };
