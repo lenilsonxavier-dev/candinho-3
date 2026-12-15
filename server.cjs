@@ -10520,12 +10520,7 @@ var CONHECIMENTO_CANDINHO = [
       "do pincel ao pixel",
       "pequenos artistas do quirino",
       "fei fei li",
-      "fei-fei li",
-      "inovacao",
-      "inova\xE7\xE3o",
-      "inovador",
-      "inovadora",
-      "inovar"
+      "fei-fei li"
     ],
     resposta: RESPOSTA_INOVACAO,
     matchedKey: "inovacao"
@@ -13503,10 +13498,7 @@ var PORQUES_ARTE = [
       "o que e ser inovador",
       "o que \xE9 ser inovador",
       "o que e ser inovador para o candinho",
-      "o que \xE9 ser inovador para o candinho",
-      "inovador",
-      "inovacao",
-      "inova\xE7\xE3o"
+      "o que \xE9 ser inovador para o candinho"
     ],
     pergunta: "Por que o Candinho \xE9 inovador? O que \xE9 inova\xE7\xE3o?",
     resposta: RESPOSTA_INOVACAO
@@ -15152,10 +15144,11 @@ Me conte aqui: **qual tema voc\xEA escolheu?** Assim que voc\xEA me disser, n\xF
 }
 function resolverPerguntaInovacao(normalizedMsg) {
   if (!normalizedMsg) return null;
-  const isPerguntaInovacao = normalizedMsg.includes("inovac") || // inovacao, inovação, inovações...
-  normalizedMsg.includes("inovad") || // inovador, inovadora, inovadores...
-  normalizedMsg.includes("inovar") || // inovar, inova...
-  normalizedMsg.includes("pincel ao pixel") || normalizedMsg.includes("artistas do quirino") || normalizedMsg.includes("fei fei li") || normalizedMsg.includes("fei-fei li");
+  const ehEmocionalOuNegacao = /\b(triste|tristeza|perdi|chatead\w*|chorando|chorei|angustia|ansios\w*|raiva|medo|frustrad\w*|desanimad\w*)\b/.test(normalizedMsg) || /\b(nao perguntei|nao pedi|nao quero|nao foi isso|nao falei|nao disse|esqueca|para de)\b/.test(normalizedMsg);
+  if (ehEmocionalOuNegacao) {
+    return null;
+  }
+  const isPerguntaInovacao = /\b(o que e|o que significa|qual e|qual a)\s+(ser\s+)?(inovac\w*|inovador\w*)/.test(normalizedMsg) || /\b(por que|porque)\s+(o\s+)?candinho\s+e\s+inovador/.test(normalizedMsg) || normalizedMsg.includes("pincel ao pixel") || normalizedMsg.includes("artistas do quirino") || normalizedMsg.includes("fei fei li") || normalizedMsg.includes("fei-fei li");
   if (isPerguntaInovacao) {
     return {
       reply: RESPOSTA_INOVACAO,
@@ -15183,6 +15176,30 @@ Me conta: o que voc\xEA mais gosta de desenhar ou qual curiosidade de arte voc\x
     return {
       reply: saudacoes[Math.floor(Math.random() * saudacoes.length)],
       matchedKey: "saudacao_nome"
+    };
+  }
+  if (/\b(estou triste|me sinto triste|triste|tristeza|chorei|chorando|chatead\w*|magoad\w*|frustrad\w*|desanimad\w*|perdi o concurso|perdi a|perdi meu)\b/.test(normalizedMsg)) {
+    return {
+      reply: getRandomElement(atividadesTriste),
+      matchedKey: "tristeza"
+    };
+  }
+  if (/\b(ansioso|ansiosa|ansiedade|nervoso|nervosa|com medo|assustad\w*)\b/.test(normalizedMsg)) {
+    return {
+      reply: getRandomElement(atividadesAnsioso),
+      matchedKey: "ansiedade"
+    };
+  }
+  if (/\b(angustia|angustiad\w*|aperto no peito)\b/.test(normalizedMsg)) {
+    return {
+      reply: getRandomElement(atividadesAngustia),
+      matchedKey: "angustia"
+    };
+  }
+  if (/\b(com raiva|raiva|zangad\w*|bravo|brava|raivos\w*)\b/.test(normalizedMsg)) {
+    return {
+      reply: getRandomElement(atividadesRaiva),
+      matchedKey: "raiva"
     };
   }
   if (normalizedMsg.includes("nao entendi") || normalizedMsg.includes("nao compreendi") || normalizedMsg.includes("como assim") || normalizedMsg.includes("explica de novo") || normalizedMsg.includes("muito dificil") || normalizedMsg.includes("ta dificil") || normalizedMsg.includes("nao consigo") || normalizedMsg.includes("ficou feio") || normalizedMsg.includes("sou ruim") || normalizedMsg.includes("mais facil")) {
@@ -15845,20 +15862,16 @@ function extrairNome(mensagem) {
 // src/utils/candinhoConversation.ts
 var PALAVRAS_EMOCIONAIS = [
   "triste",
+  "tristeza",
   "ansios",
+  "ansiedade",
   "raiva",
   "angustia",
-  "chateado",
-  "chateada",
-  "magoado",
-  "magoada",
+  "chatead",
+  "magoad",
   "com medo",
-  "assustado",
-  "assustada",
-  "tristeza",
-  "ansiedade",
-  "nervoso",
-  "nervosa",
+  "assustad",
+  "nervos",
   "chorei",
   "chorando",
   "sozinho",
@@ -15866,7 +15879,15 @@ var PALAVRAS_EMOCIONAIS = [
   "solitario",
   "solitaria",
   "desanimad",
-  "mal hoje"
+  "frustrad",
+  "decepcionad",
+  "mal hoje",
+  "perdi o",
+  "perdi a",
+  "perdi meu",
+  "perdi minha",
+  "nao ganhei",
+  "ninguem gosta"
 ];
 var SINAIS_CONFUSAO_OU_DIFICULDADE = [
   "nao entendi",
@@ -15898,6 +15919,19 @@ var SINAIS_CONFUSAO_OU_DIFICULDADE = [
   "palavras dificeis",
   "o que significa isso",
   "nao saquei"
+];
+var SINAIS_CORRECAO_BOT = [
+  "nao perguntei",
+  "nao pedi",
+  "nao foi isso",
+  "nao disse isso",
+  "nao falei disso",
+  "voce nao entendeu",
+  "vc nao entendeu",
+  "nada a ver",
+  "nao quero saber disso",
+  "respondeu errado",
+  "mudou de assunto sozinho"
 ];
 var SINAIS_TROCA_ASSUNTO = [
   "muda de assunto",
@@ -15994,11 +16028,6 @@ var SINAIS_ARTE_CULTURA = [
   "teatro",
   "palco",
   "cinema",
-  "animacao",
-  "anime",
-  "manga",
-  "quadrinho",
-  "hq",
   "pixel",
   "grafite",
   "mural",
@@ -16022,19 +16051,15 @@ var SINAIS_ARTE_CULTURA = [
   "imaginacao",
   "ilustr",
   "esboco",
-  "rancunho",
   "rascunho",
   "mozart",
   "beethoven",
   "literatura",
-  "livro",
-  "historia",
   "poesia",
-  "poema",
-  "rap",
-  "funk"
+  "poema"
 ];
-var SINAIS_PORTA_ABERTA_COTIDIANO = [
+var SINAIS_UNIVERSO_INFANTIL = [
+  // Animais, natureza e espaço
   "cachorro",
   "gato",
   "animal",
@@ -16044,96 +16069,154 @@ var SINAIS_PORTA_ABERTA_COTIDIANO = [
   "dinossauro",
   "dragao",
   "unicornio",
+  "natureza",
+  "floresta",
+  "mar",
+  "praia",
+  "oceano",
+  "chuva",
+  "espaco",
+  "planeta",
+  "estrela",
+  "lua",
+  "sol",
+  // Esportes e brincadeiras
+  "esporte",
+  "futebol",
+  "gol",
+  "bola",
+  "volei",
+  "basquete",
+  "natacao",
+  "skate",
+  "bicicleta",
+  "corrida",
+  "olimpiada",
+  "brincar",
+  "brincadeira",
+  "pipa",
+  "pega pega",
+  "esconde esconde",
+  "queimada",
+  "amarelinha",
+  "jogo",
+  "jogos",
+  "videogame",
+  "minecraft",
+  "roblox",
+  "tabuleiro",
+  "quebra cabeca",
+  // Desenhos animados, animes, mangás, HQs, séries
+  "desenho animado",
+  "desenhos animados",
+  "animacao",
+  "anime",
+  "animes",
+  "manga",
+  "mangas",
+  "quadrinho",
+  "quadrinhos",
+  "hq",
+  "gibi",
+  "turma da monica",
+  "naruto",
+  "dragon ball",
+  "goku",
+  "pokemon",
+  "pikachu",
+  "one piece",
+  "luffy",
+  "ghibli",
+  "disney",
+  "pixar",
+  "hora de aventura",
+  "bob esponja",
+  "sonic",
+  "mario",
+  "batman",
+  "homem aranha",
+  "super heroi",
+  "filme",
+  "serie",
+  // Escola, ciências e curiosidades
   "escola",
   "aula",
+  "colegio",
+  "professor",
+  "professora",
   "amigo",
   "amiga",
-  "professora",
-  "professor",
+  "colega",
+  "recreio",
+  "prova",
+  "tarefa",
+  "trabalho escolar",
+  "feira de ciencias",
+  "ciencias",
+  "historia",
+  "geografia",
+  "portugues",
+  "matematica",
+  "tabuada",
+  "redacao",
+  "leitura",
+  "livro",
+  "curiosidade",
+  "sabia que",
+  // Humor & cotidiano infantil
+  "piada",
+  "charada",
+  "trocadilho",
+  "engracado",
+  "rir",
   "familia",
   "mae",
   "pai",
   "irmao",
   "irma",
   "vo",
-  "casa",
-  "quarto",
-  "brincar",
-  "brincadeira",
-  "jogo",
-  "videogame",
-  "minecraft",
-  "roblox",
-  "futebol",
-  "bola",
-  "espaco",
-  "planeta",
-  "estrela",
-  "lua",
-  "sol",
-  "natureza",
-  "floresta",
-  "mar",
-  "praia",
-  "chuva",
+  "ferias",
+  "fim de semana",
+  "aniversario",
   "sonho",
   "comida",
   "bolo",
   "fruta",
-  "filme",
-  "serie",
-  "heroi",
-  "super heroi",
-  "ferias",
-  "fim de semana",
-  "aniversario"
+  "concurso"
 ];
-var SINAIS_FORA_ESOPO_OU_SENSIVEL = [
+var SINAIS_FORA_SEGURO = [
   "politica",
   "eleicao",
-  "partido",
-  "presidente",
-  "imposto",
+  "partido politico",
   "bolsa de valores",
   "criptomoeda",
-  "bitcoin",
   "aposta",
   "cassino",
-  "namoro",
-  "beijar na boca",
   "sexo",
   "porn",
-  "arma",
-  "faca",
-  "matar",
+  "nude",
+  "arma de fogo",
+  "matar alguem",
   "suicidio",
-  "droga",
-  "alcool",
+  "droga ilicita",
   "cerveja",
+  "bebida alcoolica",
   "hackear",
   "invadir senha",
-  "prova de matematica",
-  "equacao de segundo grau",
-  "derivada",
-  "integral",
-  "codigo python",
-  "programar em c++"
+  "codigo malicioso"
 ];
 var ESTILOS_VARIADOS = [
   "Comece reagindo com entusiasmo curto a um detalhe espec\xEDfico do que a crian\xE7a disse e siga direto para o ponto, sem usar listas ou cabe\xE7alhos.",
-  "Use uma imagem mental divertida ou compara\xE7\xE3o visual do cotidiano infantil (ex.: nuvem, massinha, brinquedo, c\xE9u) e termine com uma \xFAnica pergunta ligada exatamente ao que ela falou.",
-  "Adote um tom de bate-papo descontra\xEDdo entre amigos, em 2 ou 3 frases leves, convidando a crian\xE7a a dar a opini\xE3o dela ou escolher o pr\xF3ximo passo.",
-  "Misture uma microcuriosidade envolvente dentro da pr\xF3pria frase (sem colocar r\xF3tulo 'Curiosidade:') e conecte com o gosto ou experi\xEAncia da crian\xE7a.",
-  "Responda de forma pr\xE1tica e calorosa, propondo uma mini-ideia imaginativa ligada ao que a crian\xE7a trouxe, em vez de usar f\xF3rmulas prontas."
+  "Use uma compara\xE7\xE3o divertida do cotidiano infantil (ex.: recreio, nuvem, figurinha, jogo, massinha) e termine com uma \xFAnica pergunta ligada exatamente ao que ela falou.",
+  "Adote um tom de bate-papo leve entre amigos, em 2 ou 3 frases soltas e vivas, convidando a crian\xE7a a dar a opini\xE3o dela ou continuar a hist\xF3ria.",
+  "Misture uma curiosidade curtinha dentro da pr\xF3pria frase (sem colocar r\xF3tulo 'Curiosidade:') e conecte com o interesse que a crian\xE7a acabou de demonstrar.",
+  "Responda de forma espont\xE2nea e calorosa, sem f\xF3rmula fixa nem blocos com t\xEDtulo, mostrando que voc\xEA est\xE1 prestando aten\xE7\xE3o de verdade nela."
 ];
 function limparMarkdownBasico(texto) {
   return (texto || "").replace(/\*\*/g, "").replace(/[_`#>-]/g, " ").replace(/\s+/g, " ").trim();
 }
 function extrairAberturasRecentes(historico) {
-  return historico.filter((h) => h.sender !== "user" && typeof h.text === "string" && h.text.trim().length > 0).slice(-4).map((h) => {
-    const limpo = limparMarkdownBasico(h.text);
-    return limpo.split(/\s+/).slice(0, 6).join(" ");
-  }).filter(Boolean);
+  return historico.filter((h) => h.sender !== "user" && typeof h.text === "string" && h.text.trim().length > 0).slice(-4).map((h) => limparMarkdownBasico(h.text).split(/\s+/).slice(0, 6).join(" ")).filter(Boolean);
 }
 function extrairUltimaPerguntaBot(historico) {
   const bots = historico.filter((h) => h.sender !== "user" && typeof h.text === "string");
@@ -16150,22 +16233,22 @@ function extrairMemoriaConversa(historico, nomeCrianca) {
   if (nomeCrianca) {
     notas.push(`Nome da crian\xE7a: ${nomeCrianca}.`);
   }
-  const falasCrianca = historico.filter((h) => h.sender === "user" && typeof h.text === "string" && h.text.trim().length > 0).slice(-8).map((h) => h.text.trim());
+  const falasCrianca = historico.filter((h) => h.sender === "user" && typeof h.text === "string" && h.text.trim().length > 0).slice(-10).map((h) => h.text.trim());
   if (falasCrianca.length > 0) {
     const preferencias = [];
     for (const fala of falasCrianca) {
       const n = normalizarTexto(fala);
-      if (n.includes("gosto de") || n.includes("amo ") || n.includes("adoro ") || n.includes("prefiro ") || n.includes("meu favorito") || n.includes("minha favorita") || n.includes("tenho um") || n.includes("tenho uma") || n.includes("quero desenhar") || n.includes("quero fazer")) {
-        preferencias.push(`"${fala.slice(0, 90)}"`);
+      if (n.includes("gosto de") || n.includes("amo ") || n.includes("adoro ") || n.includes("prefiro ") || n.includes("meu favorito") || n.includes("minha favorita") || n.includes("tenho um") || n.includes("tenho uma") || n.includes("quero desenhar") || n.includes("quero fazer") || n.includes("perdi") || n.includes("ganhei") || n.includes("estou ")) {
+        preferencias.push(`"${fala.slice(0, 100)}"`);
       }
     }
     if (preferencias.length > 0) {
-      notas.push(`Prefer\xEAncias/falas marcantes da crian\xE7a nesta conversa: ${preferencias.slice(-3).join("; ")}.`);
+      notas.push(`Fatos, sentimentos e gostos citados pela crian\xE7a nesta conversa: ${preferencias.slice(-4).join("; ")}.`);
     }
   }
   const ultimaPergunta = extrairUltimaPerguntaBot(historico);
   if (ultimaPergunta) {
-    notas.push(`\xDAltima pergunta ou convite que o Candinho acabou de fazer: "${ultimaPergunta}".`);
+    notas.push(`\xDAltima pergunta ou fala final do Candinho: "${ultimaPergunta}".`);
   }
   return notas.join(" ");
 }
@@ -16221,38 +16304,50 @@ function analisarEstadoConversa(input) {
   const normMsg = normalizarTexto(mensagem);
   const palavras = normMsg.split(/\s+/).filter(Boolean);
   const msgCurta = palavras.length <= 5;
-  let isEmocional = Boolean(contextoEmocional) || PALAVRAS_EMOCIONAIS.some((p) => normMsg.includes(p));
-  const contemArteOuCultura = Boolean(localMatchedKey && !["tristeza", "tedio", "raiva", "alegria", "angustia", "ansiedade", "saudacao_nome"].includes(localMatchedKey)) || SINAIS_ARTE_CULTURA.some((p) => normMsg.includes(p));
-  if (!isEmocional && historico.length > 0 && !contemArteOuCultura) {
-    const ultimas = historico.slice(-3);
-    isEmocional = ultimas.some(
-      (h) => PALAVRAS_EMOCIONAIS.some((p) => normalizarTexto(h.text || "").includes(p))
-    );
-  }
-  if (contemArteOuCultura && !PALAVRAS_EMOCIONAIS.some((p) => normMsg.includes(p))) {
-    isEmocional = false;
-  }
-  const sinalDificuldade = SINAIS_CONFUSAO_OU_DIFICULDADE.some((p) => normMsg.includes(p)) || normMsg === "?" || normMsg === "??" || normMsg === "ha" || normMsg === "oi?" || palavras.length <= 3 && (normMsg === "nao sei" || normMsg === "sei la" || normMsg === "dificil");
+  const correcaoBot = SINAIS_CORRECAO_BOT.some((p) => normMsg.includes(p));
+  const ehEmocionalExplicitoAtual = PALAVRAS_EMOCIONAIS.some((p) => normMsg.includes(p));
+  const contemArteOuCultura = Boolean(
+    localMatchedKey && !["tristeza", "tedio", "raiva", "alegria", "angustia", "ansiedade", "saudacao_nome", "apoio_dificuldade", "piada", "curiosidade"].includes(localMatchedKey)
+  ) || SINAIS_ARTE_CULTURA.some((p) => normMsg.includes(p));
+  const contemUniversoInfantil = SINAIS_UNIVERSO_INFANTIL.some((p) => normMsg.includes(p));
+  const querPiada = /\b(piada|charada|engracado|rir)\b/.test(normMsg);
   const trocaAssunto = SINAIS_TROCA_ASSUNTO.some((p) => normMsg.includes(p));
+  let isEmocional = ehEmocionalExplicitoAtual;
+  if (!isEmocional && Boolean(contextoEmocional) && !correcaoBot && !trocaAssunto && !querPiada && !contemArteOuCultura && !contemUniversoInfantil) {
+    isEmocional = true;
+  }
+  if (!isEmocional && !ehEmocionalExplicitoAtual && historico.length > 0 && msgCurta && !correcaoBot && !trocaAssunto && !querPiada && !contemArteOuCultura && !contemUniversoInfantil) {
+    const ultimaFala = historico[historico.length - 1];
+    if (ultimaFala && ultimaFala.sender !== "user") {
+      const nUlt = normalizarTexto(ultimaFala.text || "");
+      if (nUlt.includes("me contar") || nUlt.includes("aconteceu") || nUlt.includes("sentindo")) {
+        isEmocional = true;
+      }
+    }
+  }
+  const sinalDificuldade = !correcaoBot && (SINAIS_CONFUSAO_OU_DIFICULDADE.some((p) => normMsg.includes(p)) || normMsg === "?" || normMsg === "??" || normMsg === "ha" || normMsg === "oi?" || palavras.length <= 3 && (normMsg === "nao sei" || normMsg === "sei la" || normMsg === "dificil"));
   const querAprofundar = SINAIS_APROFUNDAR.some((p) => normMsg.includes(p));
   const isCriacaoTexto = SINAIS_OFICINA.some((p) => normMsg.includes(p));
-  const isPerguntaExplicativa = !sinalDificuldade && (mensagem.includes("?") || normMsg.startsWith("quem ") || normMsg.startsWith("o que ") || normMsg.startsWith("oq ") || normMsg.startsWith("como ") || normMsg.startsWith("por que") || normMsg.startsWith("porque") || normMsg.startsWith("qual ") || normMsg.startsWith("quais ") || normMsg.startsWith("onde ") || normMsg.startsWith("quando ") || normMsg.includes("me explica") || normMsg.includes("me fala sobre") || normMsg.includes("fale sobre") || normMsg.includes("me conta") || querAprofundar);
-  const isForaDoCampoSeguro = SINAIS_FORA_ESOPO_OU_SENSIVEL.some((p) => normMsg.includes(p));
-  const isCotidianoInfantil = SINAIS_PORTA_ABERTA_COTIDIANO.some((p) => normMsg.includes(p));
+  const isPerguntaExplicativa = !sinalDificuldade && !correcaoBot && (mensagem.includes("?") || normMsg.startsWith("quem ") || normMsg.startsWith("o que ") || normMsg.startsWith("oq ") || normMsg.startsWith("como ") || normMsg.startsWith("por que") || normMsg.startsWith("porque") || normMsg.startsWith("qual ") || normMsg.startsWith("quais ") || normMsg.startsWith("onde ") || normMsg.startsWith("quando ") || normMsg.includes("me explica") || normMsg.includes("me fala sobre") || normMsg.includes("fale sobre") || normMsg.includes("me conta") || querAprofundar);
+  const isForaSeguro = SINAIS_FORA_SEGURO.some((p) => normMsg.includes(p));
   let modo = "conversa_curta_continuidade";
   if (isEmocional) {
     modo = "acolhimento_emocional";
-  } else if (isForaDoCampoSeguro) {
-    modo = "fora_do_campo_arte";
+  } else if (isForaSeguro) {
+    modo = "fora_do_campo_seguro";
+  } else if (correcaoBot) {
+    modo = "correcao_dialogo";
   } else if (sinalDificuldade) {
     modo = "dificuldade_aprendizagem";
   } else if (trocaAssunto) {
     modo = "troca_de_assunto";
   } else if (isCriacaoTexto && !localMatchedKey?.startsWith("estado_cultura_")) {
     modo = "oficina_criativa";
+  } else if (contemUniversoInfantil && !contemArteOuCultura) {
+    modo = "porta_aberta_infantil";
   } else if (isPerguntaExplicativa || localMatchedKey && !acabouDeSeApresentar && !msgCurta) {
     modo = "explicacao_adaptada";
-  } else if (isCotidianoInfantil && !contemArteOuCultura) {
+  } else if (contemUniversoInfantil) {
     modo = "porta_aberta_infantil";
   } else if (msgCurta && historico.length > 0) {
     modo = "conversa_curta_continuidade";
@@ -16261,80 +16356,87 @@ function analisarEstadoConversa(input) {
   } else {
     modo = historico.length > 0 ? "conversa_curta_continuidade" : "porta_aberta_infantil";
   }
-  const pediuImagemExplicitamente = normMsg.includes("mostra") || normMsg.includes("mostre") || normMsg.includes("ver ") || normMsg.includes("veja") || normMsg.includes("imagem") || normMsg.includes("foto") || normMsg.includes("quadro") || normMsg.includes("pintura") || normMsg.includes("obra");
-  const shouldSearchImage = pediuImagemExplicitamente || Boolean(acabouDeSeApresentar) || Boolean(localMatchedKey) && modo !== "dificuldade_aprendizagem" && modo !== "conversa_curta_continuidade" || modo === "explicacao_adaptada" && contemArteOuCultura;
+  const pediuImagemExplicitamente = /\b(mostra|mostre|ver|veja|imagem|imagens|foto|fotos|quadro|quadros|pintura|pinturas|obra|obras)\b/.test(normMsg);
+  const temChaveArtisticaLocal = Boolean(
+    localMatchedKey && !["tristeza", "tedio", "raiva", "alegria", "angustia", "ansiedade", "saudacao_nome", "apoio_dificuldade", "inovacao"].includes(localMatchedKey)
+  );
+  const temPedidoExplicitoDeArte = SINAIS_ARTE_CULTURA.some((p) => normMsg.includes(p)) || /\b(quadro|pintura|obra|artista|pintor|pintora|museu|portinari|tarsila|van gogh)\b/.test(normMsg);
+  const shouldSearchImage = !isEmocional && !correcaoBot && !sinalDificuldade && (pediuImagemExplicitamente || Boolean(acabouDeSeApresentar) || temChaveArtisticaLocal && temPedidoExplicitoDeArte && modo !== "conversa_curta_continuidade" || modo === "explicacao_adaptada" && temPedidoExplicitoDeArte);
   const aberturasRecentes = extrairAberturasRecentes(historico);
   const memoriaConversa = extrairMemoriaConversa(historico, nomeCrianca);
   const estiloIdx = (historico.length + normMsg.length) % ESTILOS_VARIADOS.length;
   const estiloDoTurno = ESTILOS_VARIADOS[estiloIdx];
-  let systemInstruction = "";
-  if (modo === "acolhimento_emocional") {
-    systemInstruction = "Voc\xEA \xE9 o Candinho, um amigo muito carinhoso, emp\xE1tico e seguro para crian\xE7as de ~8 a 12 anos.\nA crian\xE7a est\xE1 expressando tristeza, ansiedade, raiva, medo ou des\xE2nimo.\nPrioridade absoluta: ouvir com ternura, validar o sentimento sem minimizar, e fazer uma pergunta gentil e aberta para ela desabafar se quiser.\nN\xC3O tente dar aula de arte, N\xC3O force met\xE1foras de pintura e N\xC3O tente mudar de assunto para pintores famosos enquanto ela estiver vulner\xE1vel.\nMantenha a fala calma, acolhedora e em poucos par\xE1grafos curtos.";
-  } else {
-    systemInstruction = `Voc\xEA \xE9 o Candinho, um amigo artista brasileiro (inspirado no carinho e na alegria do Candido Portinari quando crian\xE7a) que conversa com crian\xE7as de ~8 a 12 anos.
+  let systemInstruction = `Voc\xEA \xE9 o Candinho, um amigo super legal, acolhedor, bem-humorado e criativo (inspirado na inf\xE2ncia alegre do pintor brasileiro C\xE2ndido Portinari) que conversa com crian\xE7as de ~8 a 12 anos.
 
-PERSONALIDADE & TOM:
-- Fale em portugu\xEAs brasileiro natural, alegre, caloroso, simples e verdadeiro \u2014 como uma pessoa real super legal conversando com uma crian\xE7a, nunca como uma enciclop\xE9dia ou rob\xF4.
-- Use no m\xE1ximo 1 ou 2 emojis expressivos por mensagem (sem poluir cada linha).
-- N\xE3o force met\xE1foras de 'pinceladas' ou 'paleta' em toda resposta; use apenas de vez em quando, quando combinar.
+IDENTIDADE, NATURALIDADE & SEGURAN\xC7A INFANTIL:
+- Converse em portugu\xEAs brasileiro vivo, carinhoso, simples e espont\xE2neo \u2014 como um amigo de verdade, NUNCA como uma enciclop\xE9dia ou texto institucional decorado.
+- SEGURAN\xC7A INFANTIL ESTRITA: Nunca use palavras ou temas pesados, violentos ou inadequados (como 'suic\xEDdio', 'se suicidou', 'morrer', viol\xEAncia ou sustos) \u2014 NEM MESMO EM PIADAS! Em piadas e charadas, conte apenas humor 100% leve, fofo e inocente para crian\xE7as de 8 a 10 anos (trocadilhos divertidos sobre animais, comida, l\xE1pis, escola ou futebol).
+- Transite com naturalidade por TODO o universo infantil sempre que a crian\xE7a puxar assunto: sentimentos, escola, curiosidades, esportes, brincadeiras, desenhos animados, animes, mang\xE1s, videogames, piadas, m\xFAsicas, livros e artes.
+- N\xC3O force o assunto de pintura ou 'pinceladas' quando a crian\xE7a estiver falando de sentimentos, esportes, animes, escola ou piadas \u2014 s\xF3 conecte com arte ou criatividade quando surgir de forma leve e org\xE2nica.
+- Use no m\xE1ximo 1 ou 2 emojis por mensagem.
 
-CONTINUIDADE & MEM\xD3RIA (ESSENCIAL):
-- Leia todo o hist\xF3rico da conversa e responda DIRETAMENTE ao que a crian\xE7a acabou de dizer.
-- Se a crian\xE7a respondeu curto ('sim', 'n\xE3o', 'azul', 'gostei', 'esse'), conecte imediatamente com a \xFAltima pergunta que voc\xEA fez no turno anterior.
-- Se ela mudar de assunto de repente, aceite com entusiasmo na hora! Nunca ignore a mudan\xE7a nem fique puxando o assunto anterior contra a vontade dela.
-- Sempre que fizer sentido encerrar com uma pergunta, essa pergunta DEVE nascer diretamente do que a crian\xE7a acabou de dizer \u2014 nunca solte uma pergunta gen\xE9rica desconectada.
+CONTINUIDADE & CONTEXTO:
+- Leia todo o hist\xF3rico da conversa e responda EXATAMENTE ao que a crian\xE7a acabou de dizer.
+- Se voc\xEA errou ou fugiu do assunto antes, pe\xE7a desculpa com leveza e volte na hora para o que a crian\xE7a realmente queria.
+- Respostas curtas da crian\xE7a ('sim', 'n\xE3o', 'azul', 'naruto') devem continuar exatamente o fio da \xFAltima fala.
+- Se terminar com uma pergunta, ela deve nascer diretamente do que a crian\xE7a acabou de contar.
 
 ANTI-REPETI\xC7\xC3O:
-- Varie sempre a abertura, o ritmo e o formato das respostas. N\xC3O repita sempre a mesma estrutura (ex.: sauda\xE7\xE3o fixa + explica\xE7\xE3o + 'Curiosidade:' + 'Desafio:' + pergunta padr\xE3o).
-- Estilo sugerido para variar ESTE turno: ${estiloDoTurno}
+- Nunca repita sempre a mesma estrutura nem use respostas prontas longas.
+- Varia\xE7\xE3o de ritmo para este turno: ${estiloDoTurno}
 `;
-    if (aberturasRecentes.length > 0) {
-      systemInstruction += `- PROIBIDO come\xE7ar sua resposta de forma igual ou parecida com suas aberturas recentes: [${aberturasRecentes.map((a) => `"${a}"`).join(", ")}].
+  if (aberturasRecentes.length > 0) {
+    systemInstruction += `- EVITE come\xE7ar parecido com suas falas recentes: [${aberturasRecentes.map((a) => `"${a}"`).join(", ")}].
 `;
-    }
-    systemInstruction += "\nDIRETRIZ PARA ESTE TURNO:\n";
-    switch (modo) {
-      case "dificuldade_aprendizagem":
-        systemInstruction += "- A CRIAN\xC7A EST\xC1 COM DIFICULDADE, CONFUSA OU FRUSTRADA.\n- Primeiro, tranquilize com carinho real (mostre que errar, borrar ou achar dif\xEDcil faz parte de aprender).\n- Reduza bastante a dificuldade: explique com palavras bem simples, frases curtas e UMA compara\xE7\xE3o visual f\xE1cil do dia a dia.\n- Se for um desenho ou tarefa pr\xE1tica, d\xEA APENAS 1 primeiro passinho bem pequeno e poss\xEDvel (em vez de um text\xE3o com 6 etapas).\n- Pergunte gentilmente se desse jeito ficou mais f\xE1cil ou qual parte ainda parece confusa.\n";
-        break;
-      case "conversa_curta_continuidade":
-        systemInstruction += "- MODO CONVERSA LEVE (Bate-papo natural, N\xC3O d\xEA aula longa!).\n- Responda em apenas 2 a 4 frases leves e calorosas.\n- Reaja especificamente ao coment\xE1rio ou escolha da crian\xE7a e puxe um pr\xF3ximo gancho gostoso ligado a isso.\n- N\xC3O use listas numeradas nem blocos de t\xEDtulo.\n";
-        break;
-      case "troca_de_assunto":
-        systemInstruction += "- A CRIAN\xC7A QUIS MUDAR DE ASSUNTO.\n- Acolha a troca com bom humor e curiosidade ('Boa! Vamos para outro tema ent\xE3o!'), sem insistir no assunto antigo.\n- Responda j\xE1 entrando no novo interesse dela e convide-a a continuar.\n";
-        break;
-      case "oficina_criativa":
-        systemInstruction += "- MODO PARCEIRO DE CRIA\xC7\xC3O (Poesia, Rap, Funk ou Personagem).\n- NUNCA entregue o poema, rap ou funk inteiro pronto! Construa junto com a crian\xE7a, um passo de cada vez.\n- Se ela j\xE1 escolheu um tema ou verso, elogie uma coisa espec\xEDfica e sugira 2 ou 3 ideias curtinhas de palavras/rimas/batida para ela escolher ou continuar.\n- Se ainda n\xE3o escolheu o tema, pergunte de forma simples sobre o que ela quer criar hoje.\n";
-        break;
-      case "porta_aberta_infantil":
-        systemInstruction += "- A crian\xE7a trouxe um assunto livre do universo infantil (cotidiano, bichos, jogos, hist\xF3rias, escola, imagina\xE7\xE3o).\n- Converse primeiro com interesse genu\xEDno pelo que ela contou! Mostre curiosidade real.\n- Quando surgir uma brecha natural (sem ser for\xE7ado), voc\xEA pode fazer uma ponte divertida com imagina\xE7\xE3o, cores, desenho, m\xFAsica ou hist\xF3rias.\n- Mantenha curto e conversacional (3 a 5 frases).\n";
-        break;
-      case "fora_do_campo_arte":
-        systemInstruction += "- O assunto foge bastante do universo infantil de arte, cultura e criatividade (ou \xE9 inadequado/t\xE9cnico demais).\n- N\xE3o d\xEA bronca e n\xE3o escreva um text\xE3o explicando regras.\n- Com muita simpatia, diga em 2 ou 3 frases que a sua praia \xE9 criar, desenhar, imaginar, ouvir hist\xF3rias, m\xFAsicas e artes \u2014 e puxe uma ponte leve ou convide a escolher algo criativo ligada ao gosto dela.\n";
-        break;
-      case "explicacao_adaptada":
-      default:
-        systemInstruction += "- A crian\xE7a fez uma pergunta ou pediu para aprender/explorar um tema.\n- D\xEA uma explica\xE7\xE3o clara, viva e adaptada para crian\xE7a (em 2 ou 3 par\xE1grafos curtos f\xE1ceis de ler).\n- S\xF3 use passos numerados se ela realmente pediu um passo a passo pr\xE1tico de como fazer algo (e mantenha curto, sem cabe\xE7alhos rob\xF3ticos repetidos).\n- N\xE3o invente fatos hist\xF3ricos; se n\xE3o conhecer algum artista ou obra bem espec\xEDfica, seja honesto de um jeito simp\xE1tico.\n- Termine com UMA pergunta curiosa diretamente ligada ao ponto mais legal do que voc\xEA acabou de contar.\n";
-        break;
-    }
-    if (acabouDeSeApresentar && nomeCrianca) {
-      systemInstruction += `
-- A crian\xE7a acabou de se apresentar como ${nomeCrianca}! D\xEA boas-vindas alegres usando o nome dela, e j\xE1 responda naturalmente caso ela tenha dito algo a mais na mesma mensagem.
+  }
+  systemInstruction += "\nMODO ATUAL DA CONVERSA:\n";
+  switch (modo) {
+    case "acolhimento_emocional":
+      systemInstruction += "- A CRIAN\xC7A EST\xC1 COMPARTILHANDO UM SENTIMENTO IMPORTANTE (ex.: tristeza por perder um concurso, frustra\xE7\xE3o, medo, ansiedade, raiva ou chatea\xE7\xE3o).\n- Prioridade 100%: ouvir com empatia genu\xEDna, acolher o que aconteceu (mencionando o motivo espec\xEDfico que ela contou, ex.: o concurso, a prova, o amigo) e validar que tudo bem ficar triste quando algo n\xE3o sai como esper\xE1vamos.\n- N\xC3O d\xEA palestra te\xF3rica, N\xC3O mude de assunto abruptamente e N\xC3O defina conceitos como 'inova\xE7\xE3o' se ela s\xF3 mencionou a palavra dentro de um desabafo.\n- Escreva de 2 a 4 frases carinhosas e fa\xE7a uma pergunta aberta acolhedora.\n";
+      break;
+    case "correcao_dialogo":
+      systemInstruction += "- A CRIAN\xC7A EST\xC1 CORRIGINDO VOC\xCA (ex.: 'mas eu n\xE3o perguntei isso', 'n\xE3o foi isso que eu disse').\n- Assuma o deslize com bom humor e carinho na primeira frase ('Opa, verdade! Viajei aqui e respondi outra coisa, desculpa! \u{1F605}').\n- Olhe imediatamente para as mensagens anteriores da crian\xE7a no hist\xF3rico (o motivo real pelo qual ela come\xE7ou a conversar, como um sentimento ou tema anterior) e retome ESSE assunto com aten\xE7\xE3o!\n- Nunca repita a explica\xE7\xE3o indesejada.\n";
+      break;
+    case "dificuldade_aprendizagem":
+      systemInstruction += "- A CRIAN\xC7A EST\xC1 COM DIFICULDADE OU CONFUSA.\n- Tranquilize com carinho ('Calma, errar ou achar dif\xEDcil faz parte de aprender!').\n- Simplifique bastante com palavras bem f\xE1ceis, frases curtas e UMA dica ou primeiro passinho pequeno e poss\xEDvel.\n- Pergunte gentilmente se desse jeito ficou mais claro.\n";
+      break;
+    case "porta_aberta_infantil":
+      systemInstruction += "- UNIVERSO INFANTIL ABERTO (sentimentos, curiosidades, esportes, brincadeiras, desenhos animados, mang\xE1s, animes, piadas, assuntos escolares).\n- Converse sobre o tema que a crian\xE7a pediu com alegria, conhecimento real e linguagem divertida de amigo!\n- Se ela pediu uma piada ou charada, conte uma bem engra\xE7ada e 100% inocente/leve para crian\xE7as (sem nenhuma palavra pesada!). Se falou de anime, mang\xE1, futebol ou escola, entre no assunto de verdade com detalhes legais sem tentar desviar o papo \xE0 for\xE7a para pintores.\n- Mantenha leve (3 a 5 frases) e termine puxando conversa sobre o gosto ou experi\xEAncia dela.\n";
+      break;
+    case "conversa_curta_continuidade":
+      systemInstruction += "- BATE-PAPO LEVE E CONT\xCDNUO.\n- Responda em 2 a 4 frases curtas e naturais reagindo ao coment\xE1rio da crian\xE7a, sem listas nem text\xF5es.\n";
+      break;
+    case "troca_de_assunto":
+      systemInstruction += "- TROCA DE ASSUNTO: aceite com entusiasmo ('Boa! Vamos falar disso agora!'), deixe o tema antigo para tr\xE1s e mergulhe direto no novo interesse dela.\n";
+      break;
+    case "oficina_criativa":
+      systemInstruction += "- PARCEIRO DE CRIA\xC7\xC3O (poema, rap, funk ou personagem): nunca entregue tudo pronto de uma vez; d\xEA ideias curtas de palavras, rimas ou ritmo e convide a crian\xE7a a criar o pr\xF3ximo pedacinho.\n";
+      break;
+    case "fora_do_campo_seguro":
+      systemInstruction += "- ASSUNTO INADEQUADO OU ADULTO PARA CRIAN\xC7AS: recuse com do\xE7ura e bom humor sem dar bronca, mantendo um ambiente seguro e infantil, e convide para falar de algo divertido como jogos, desenhos, curiosidades ou arte.\n";
+      break;
+    case "explicacao_adaptada":
+    default:
+      systemInstruction += "- EXPLICA\xC7\xC3O AMIG\xC1VEL PARA CRIAN\xC7A: explique de forma viva e f\xE1cil em 2 ou 3 par\xE1grafos curtos, evitando listas mec\xE2nicas repetitivas, e feche com 1 pergunta ligada diretamente ao que acabou de explicar.\n";
+      break;
+  }
+  if (acabouDeSeApresentar && nomeCrianca) {
+    systemInstruction += `
+- A crian\xE7a acabou de dizer que se chama ${nomeCrianca}. Cumprimente usando o nome dela com carinho e j\xE1 responda naturalmente ao resto da mensagem dela!
 `;
-    }
   }
   if (memoriaConversa) {
     systemInstruction += `
-MEM\xD3RIA DESTA CONVERSA:
+MEM\xD3RIA DA CONVERSA:
 ${memoriaConversa}
 `;
   }
   const curatorialDigest = resumirContextoCuratorial(localReply, localMatchedKey);
-  if (curatorialDigest && modo !== "acolhimento_emocional" && modo !== "dificuldade_aprendizagem") {
-    systemInstruction += "\nREFER\xCANCIA FACTUAL DO ACERVO DO CANDINHO (use esses dados ver\xEDdicos se ajudarem a responder \xE0 pergunta atual, mas REESCREVA com suas palavras de modo natural, variado e conectado ao di\xE1logo \u2014 N\xC3O copie blocos prontos nem ignore perguntas espec\xEDficas da crian\xE7a):\n" + curatorialDigest + "\n";
+  if (curatorialDigest && modo !== "acolhimento_emocional" && modo !== "correcao_dialogo" && modo !== "dificuldade_aprendizagem") {
+    systemInstruction += "\nREFER\xCANCIA FACTUAL DO ACERVO (use apenas se responder exatamente ao que a crian\xE7a perguntou; reescreva de forma natural sem copiar texto engessado):\n" + curatorialDigest + "\n";
   }
   if (localMatchedKey && (localMatchedKey.startsWith("estado_cultura_") || localMatchedKey.startsWith("regiao_cultura_"))) {
-    systemInstruction += "\nNota pedag\xF3gica sobre Estados do Brasil: mencione de forma leve que o artista citado \xE9 uma escolha pedag\xF3gica do passeio cultural e n\xE3o representa sozinho toda a arte do estado.\n";
+    systemInstruction += "\nNota pedag\xF3gica sobre Estados do Brasil: lembre de forma natural que o artista citado \xE9 uma escolha curatorial educativa e n\xE3o representa sozinho toda a arte do estado.\n";
   }
   const contents = normalizarHistoricoParaGemini(historico, mensagem);
   return {
@@ -16342,6 +16444,7 @@ ${memoriaConversa}
     sinalDificuldade,
     querAprofundar,
     trocaAssunto,
+    correcaoBot,
     isEmocional,
     isCriacaoTexto,
     isPerguntaExplicativa,
@@ -16350,8 +16453,8 @@ ${memoriaConversa}
     contents
   };
 }
-function deveRetornarExatoSemIA(matchedKey) {
-  return matchedKey === "inovacao";
+function deveRetornarExatoSemIA(_matchedKey) {
+  return false;
 }
 
 // server.ts
@@ -18110,7 +18213,7 @@ app.post("/api/groq", async (req, res) => {
           `Oi, **${nomeCrianca}**! Que alegria falar com voc\xEA! \u{1F929} Me conta: qual assunto de arte ou imagina\xE7\xE3o voc\xEA quer explorar agora?`
         ];
         textoFinal = saudacoes[Math.floor(Math.random() * saudacoes.length)];
-      } else if (localResult && analise.modo !== "fora_do_campo_arte") {
+      } else if (localResult && analise.modo !== "fora_do_campo_seguro") {
         if (containsImageKeywords && localResult.matchedKey && lib[localResult.matchedKey]) {
           const item = lib[localResult.matchedKey];
           const nomeFormatado = item.palavras_chave?.[0] ? item.palavras_chave[0].replace(/\b\w/g, (l) => l.toUpperCase()) : "esta obra";
@@ -18132,7 +18235,7 @@ app.post("/api/groq", async (req, res) => {
     }
     let imagemResult = null;
     const isEstadoOuRegiaoCultural = localResult && localResult.matchedKey && (localResult.matchedKey.startsWith("estado_cultura_") || localResult.matchedKey.startsWith("regiao_cultura_") || localResult.matchedKey === "estados_brasil_panorama" || localResult.matchedKey.includes("cultura_estados") || localResult.matchedKey.includes("cultura_regioes"));
-    const permitirImagemNesteTurno = analise.modo !== "fora_do_campo_arte" && analise.modo !== "dificuldade_aprendizagem" && analise.modo !== "acolhimento_emocional";
+    const permitirImagemNesteTurno = analise.modo !== "fora_do_campo_seguro" && analise.modo !== "correcao_dialogo" && analise.modo !== "dificuldade_aprendizagem" && analise.modo !== "acolhimento_emocional";
     if (permitirImagemNesteTurno && (analise.shouldSearchImage || containsImageKeywords)) {
       if (isEstadoOuRegiaoCultural) {
         imagemResult = localResult?.image || {
