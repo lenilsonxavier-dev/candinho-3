@@ -15,11 +15,23 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="icon" type="image/x-icon" href="./favicon.ico" />
-    <script type="module" crossorigin src="./assets/index-B9uy4q2H.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CJ84Iey6.css">
+    <script type="module" crossorigin src="./assets/index-BSmH3l_Q.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DHdZjx4X.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="root"></div>
+    <script>
+      window.__candinhoInstallPrompt = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__candinhoInstallPrompt = e;
+        window.dispatchEvent(new CustomEvent('candinho:installpromptready'));
+      });
+      window.addEventListener('appinstalled', function () {
+        window.__candinhoInstallPrompt = null;
+        window.dispatchEvent(new CustomEvent('candinho:appinstalled'));
+      });
+    </script>
   </body>
 </html>
 
