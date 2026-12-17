@@ -15859,6 +15859,1626 @@ function extrairNome(mensagem) {
   return null;
 }
 
+// src/data/bibliotecaObrasCandinho.ts
+var MISSAO_LEITURA_OBRAS = "Ajudar cada crian\xE7a a perceber que a arte n\xE3o \xE9 apenas algo para olhar. \xC9 tamb\xE9m uma forma de conhecer hist\xF3rias, fazer perguntas, imaginar outros mundos e compreender diferentes maneiras de viver.";
+var BIBLIOTECA_OBRAS_CANDINHO = [
+  // =========================================================================
+  // COLEÇÃO 1 | ARTE BRASILEIRA
+  // =========================================================================
+  {
+    id: "br_abaporu",
+    colecao: "Arte Brasileira",
+    titulo: "Abaporu",
+    artista: "Tarsila do Amaral",
+    ano: "1928",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["abaporu", "abapuru", "tarsila abaporu"],
+    buscaImagem: "Abaporu Tarsila do Amaral",
+    imagemUrl: "https://i.imgur.com/y6dYEau.jpg",
+    creditoImagem: "Tarsila do Amaral \u2014 Acervo MALBA",
+    fonte: "MALBA (Museu de Arte Latino-Americana de Buenos Aires)",
+    fallbackArtistKey: "tarsila",
+    observacaoInicial: "Olha s\xF3 o tamanho daquele p\xE9 e daquela m\xE3o perto da cabe\xE7a! O que chamou mais a sua aten\xE7\xE3o primeiro?",
+    oQueVemos: "Uma pessoa sentada no ch\xE3o verde com um p\xE9 e uma m\xE3o gigantes, uma cabecinha bem pequena, um cacto verdinho do lado e um sol amarelo brilhando no c\xE9u azul.",
+    oQueConta: "Tarsila quis brincar com os tamanhos de prop\xF3sito para mostrar que a arte do Brasil n\xE3o precisava copiar as regras de outros pa\xEDses, e sim criar o seu pr\xF3prio jeito livre e cheio de imagina\xE7\xE3o.",
+    curiosidade: "O nome Abaporu vem de palavras ind\xEDgenas que querem dizer 'pessoa que come gente' \u2014 uma brincadeira art\xEDstica sobre misturar ideias do mundo todo e transformar em algo bem brasileiro!",
+    perguntaCandinho: "Por que voc\xEA acha que Tarsila pintou o p\xE9 t\xE3o grande e a cabe\xE7a t\xE3o pequenininha?",
+    atividade: "Desenhe um personagem inventado por voc\xEA deixando uma parte do corpo gigante de prop\xF3sito! Que hist\xF3ria divertida ele viveria?"
+  },
+  {
+    id: "br_operarios",
+    colecao: "Arte Brasileira",
+    titulo: "Oper\xE1rios",
+    artista: "Tarsila do Amaral",
+    ano: "1933",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["operarios", "quadro operarios", "tarsila operarios"],
+    buscaImagem: "Oper\xE1rios Tarsila do Amaral 1933",
+    imagemUrl: "https://upload.wikimedia.org/wikipedia/pt/1/16/Operarios.jpg",
+    creditoImagem: "Tarsila do Amaral (1933) \u2014 Acervo Art\xEDstico-Cultural dos Pal\xE1cios de SP",
+    fonte: "Acervo Art\xEDstico-Cultural dos Pal\xE1cios de SP / Wikimedia",
+    observacaoInicial: "Quantos rostinhos juntos! Tente escolher um rosto que parece mais diferente dos outros para observar primeiro.",
+    oQueVemos: "Um mont\xE3o de pessoas bem juntinhas, uma do lado da outra, com rostos, idades, cabelos e cores de pele diferentes, com f\xE1bricas e chamin\xE9s l\xE1 atr\xE1s.",
+    oQueConta: "A pintura mostra a for\xE7a de muitos trabalhadores que vieram de v\xE1rios lugares e ajudaram a construir as cidades grandes do Brasil.",
+    curiosidade: "Tem mais de 50 rostos no quadro! Todos juntos parecem um quebra-cabe\xE7a humano em que cada pessoa \xE9 \xFAnica, mas todas fazem parte do mesmo lugar.",
+    perguntaCandinho: "Como seria uma cidade se todo mundo tivesse exatamente a mesma cara e pensasse igual?",
+    atividade: "Desenhe v\xE1rios rostos bem diferentes lado a lado, como um mural de amigos mostrando como cada pessoa tem seu jeitinho especial!"
+  },
+  {
+    id: "br_retirantes",
+    colecao: "Arte Brasileira",
+    titulo: "Retirantes",
+    artista: "Candido Portinari",
+    ano: "1944",
+    tecnica: "Tinta a \xF3leo sobre tela (190 \xD7 180 cm)",
+    palavrasChave: ["retirantes", "os retirantes", "portinari retirantes"],
+    buscaImagem: "Os Retirantes Candido Portinari 1944",
+    imagemUrl: "/assets/aistudio/image_c53aa1af.png",
+    creditoImagem: "Candido Portinari (1944) \u2014 Acervo do MASP",
+    fonte: "Acervo do MASP (Museu de Arte de S\xE3o Paulo)",
+    fonteUrl: "https://masp.org.br/acervo/obra/retirantes",
+    observacaoInicial: "Olhe para as cores da terra e para os rostos dessa fam\xEDlia. Que sentimento essa pintura passa para voc\xEA?",
+    oQueVemos: "Uma fam\xEDlia inteira caminhando por uma terra bem seca, com ch\xE3o cor de barro, crian\xE7as com chap\xE9u de palha e aves voando l\xE1 no alto.",
+    oQueConta: "Portinari pintou fam\xEDlias que precisavam andar muito longe procurando \xE1gua, comida e uma vida melhor. Ele queria que todo mundo olhasse com carinho e respeito para essas pessoas.",
+    curiosidade: "A tela verdadeira no MASP \xE9 enorme, quase do tamanho de uma porta bem larga (190 \xD7 180 cm)! Portinari gostava muito de pintar gente trabalhadora para mostrar que todas as fam\xEDlias merecem estar nos museus.",
+    perguntaCandinho: "De que jeitos uma cidade ou os vizinhos podem ajudar fam\xEDlias que est\xE3o passando por um momento dif\xEDcil?",
+    atividade: "Fa\xE7a um desenho que mostre cuidado, amizade e pessoas ajudando umas \xE0s outras!"
+  },
+  {
+    id: "br_a_boba",
+    colecao: "Arte Brasileira",
+    titulo: "A Boba",
+    artista: "Anita Malfatti",
+    ano: "1915\u20131916",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["a boba", "boba anita", "anita malfatti"],
+    buscaImagem: "A Boba Anita Malfatti",
+    imagemUrl: "/assets/aistudio/image_9a0b50f3.png",
+    creditoImagem: "Anita Malfatti (1915\u20131916) \u2014 WikiArt / MAC USP",
+    fonte: "WikiArt / Acervo MAC USP",
+    fonteUrl: "https://www.wikiart.org/pt/anita-malfatti/a-boba-1916",
+    observacaoInicial: "Repare nas cores fortes da camisa amarela, do rosto colorido e do fundo azul e verde! Essa pintura parece uma foto ou parece outra coisa?",
+    oQueVemos: "Uma mo\xE7a sentada de lado numa cadeira arredondada, pintada com amarelo vibrante, azul, verde e laranja, com pinceladas fortes e bem soltas.",
+    oQueConta: "Anita mostrou no Brasil um jeito novo de pintar, usando cores vibrantes para mostrar sentimentos e personalidade, e n\xE3o apenas copiar o mundo como uma c\xE2mera.",
+    curiosidade: "Na \xE9poca em que Anita mostrou seus quadros coloridos, muita gente estranhou porque s\xF3 estava acostumada com pinturas bem certinhas \u2014 mas logo ela inspirou v\xE1rios artistas brasileiros!",
+    perguntaCandinho: "Voc\xEA acha que uma pintura precisa parecer uma foto para ser bonita ou contar uma hist\xF3ria legal?",
+    atividade: "Fa\xE7a um desenho do seu pr\xF3prio rosto usando cores bem fortes que mostrem como voc\xEA est\xE1 se sentindo hoje!"
+  },
+  {
+    id: "br_primeira_missa",
+    colecao: "Arte Brasileira",
+    titulo: "A Primeira Missa no Brasil",
+    artista: "Victor Meirelles",
+    ano: "1861",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["primeira missa", "primeira missa no brasil", "victor meirelles"],
+    buscaImagem: "Primeira Missa no Brasil Victor Meirelles",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Meirelles-primeiramissa2.jpg/960px-Meirelles-primeiramissa2.jpg",
+    creditoImagem: "Victor Meirelles (1861) \u2014 MNBA / Wikimedia Commons",
+    fonte: "Museu Nacional de Belas Artes / Wikimedia Commons",
+    observacaoInicial: "Quem est\xE1 bem no meio recebendo toda a luz e quem est\xE1 l\xE1 nas pontas ou nas \xE1rvores? Vamos investigar!",
+    oQueVemos: "Muita gente reunida ao redor de uma grande cruz de madeira na praia, com padres, portugueses e povos ind\xEDgenas observando da mata e das \xE1rvores.",
+    oQueConta: "O quadro conta a hist\xF3ria da primeira missa celebrada pelos portugueses quando chegaram ao Brasil, do jeito que os pintores daquela \xE9poca imaginavam a cena.",
+    curiosidade: "Uma pintura antiga nem sempre mostra todos os lados de uma hist\xF3ria: aqui vemos o ponto de vista dos portugueses, mas os povos ind\xEDgenas j\xE1 viviam aqui e tinham suas pr\xF3prias hist\xF3rias e culturas!",
+    perguntaCandinho: "Se um artista ind\xEDgena daquela \xE9poca tivesse pintado esse mesmo dia, o que voc\xEA acha que mudaria no quadro?",
+    atividade: "Escolha uma hist\xF3ria conhecida e desenhe ela olhando pelo ponto de vista de outro personagem da cena!"
+  },
+  {
+    id: "br_o_violeiro",
+    colecao: "Arte Brasileira",
+    titulo: "O Violeiro",
+    artista: "Almeida J\xFAnior",
+    ano: "1899",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["o violeiro", "violeiro", "almeida junior violeiro"],
+    buscaImagem: "O Violeiro Almeida Junior",
+    imagemUrl: "https://i.imgur.com/S65idlX.jpeg",
+    creditoImagem: "Almeida J\xFAnior (1899) \u2014 Pinacoteca de S\xE3o Paulo",
+    fonte: "Pinacoteca de S\xE3o Paulo",
+    observacaoInicial: "Se essa pintura tivesse som, o que voc\xEA estaria escutando agora?",
+    oQueVemos: "Um homem tocando viola sentado perto da janela de uma casa simples no campo, enquanto uma mulher escuta pertinho dele.",
+    oQueConta: "Almeida J\xFAnior adorava pintar o dia a dia das pessoas do interior do Brasil, mostrando a m\xFAsica, o descanso e a beleza da vida simples.",
+    curiosidade: "Olha a luz entrando pela janela: ela ilumina a viola e os rostos como se fosse um holofote natural de teatro!",
+    perguntaCandinho: "Que m\xFAsica ou cantiga voc\xEA imagina que o violeiro est\xE1 tocando nessa cena?",
+    atividade: "Desenhe algu\xE9m tocando um instrumento ou cantando uma m\xFAsica que voc\xEA e sua fam\xEDlia gostam!"
+  },
+  {
+    id: "br_samba",
+    colecao: "Arte Brasileira",
+    titulo: "Samba",
+    artista: "Di Cavalcanti",
+    ano: "1925",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["samba di cavalcanti", "quadro samba", "di cavalcanti"],
+    buscaImagem: "Samba Di Cavalcanti pintura",
+    imagemUrl: "https://upload.wikimedia.org/wikipedia/pt/6/6b/83-Di-Cavalcanti-%E2%80%93Samba---1.jpg",
+    creditoImagem: "Di Cavalcanti (1925) \u2014 IEB-USP / Wikimedia",
+    fonte: "IEB-USP / Wikimedia",
+    observacaoInicial: "Olhe para as m\xE3os, os p\xE9s e as cores quentes! D\xE1 para sentir a m\xFAsica s\xF3 de olhar?",
+    oQueVemos: "Pessoas juntas em roda com cores alegres e quentes, corpos em movimento, gestos animados e clima de m\xFAsica popular brasileira.",
+    oQueConta: "Di Cavalcanti quis mostrar a alegria das festas de rua, dos encontros entre amigos, da dan\xE7a e da cultura popular do Brasil.",
+    curiosidade: "Ele ajudou a organizar a famosa Semana de Arte Moderna de 1922, uma grande festa de ideias novas para a arte brasileira!",
+    perguntaCandinho: "Como a gente consegue fazer um desenho parado parecer que est\xE1 dan\xE7ando?",
+    atividade: "Desenhe uma cena de dan\xE7a usando linhas bem onduladas e cores alegres que mostrem movimento!"
+  },
+  {
+    id: "br_natureza_morta_estevao",
+    colecao: "Arte Brasileira",
+    titulo: "Natureza-morta",
+    artista: "Est\xEAv\xE3o Silva",
+    ano: "S\xE9culo XIX",
+    tecnica: "Pintura a \xF3leo",
+    palavrasChave: ["estevao silva", "natureza morta estevao", "frutas estevao silva"],
+    buscaImagem: "Estevao Silva natureza morta frutas",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Estev%C3%A3o_Silva_-_Still_Life_-_Google_Art_Project_%28648068%29.jpg/960px-Estev%C3%A3o_Silva_-_Still_Life_-_Google_Art_Project_%28648068%29.jpg",
+    creditoImagem: "Est\xEAv\xE3o Silva \u2014 Google Arts & Culture / Wikimedia Commons",
+    fonte: "Google Arts & Culture / Wikimedia Commons",
+    observacaoInicial: "Olhe bem de perto para as frutas! Alguma delas parece at\xE9 que d\xE1 para pegar com a m\xE3o?",
+    oQueVemos: "Frutas brasileiras como abacaxis, cajus, melancias ou flores arrumadas com cuidado sobre uma mesa, com brilho e sombra bem caprichados.",
+    oQueConta: "Est\xEAv\xE3o Silva observava os brilhos e as sombras com tanta aten\xE7\xE3o que as frutas simples do dia a dia pareciam joias preciosas na tela.",
+    curiosidade: "Est\xEAv\xE3o Silva foi um grande pintor negro brasileiro que venceu muitas dificuldades da sua \xE9poca com seu talento incr\xEDvel para pintar frutas e flores!",
+    perguntaCandinho: "Como voc\xEA acha que um pintor faz uma fruta desenhada parecer redondinha e suculenta?",
+    atividade: "Coloque duas ou tr\xEAs frutas na mesa e tente desenhar observando onde bate a luz e onde fica a sombra!"
+  },
+  {
+    id: "br_autorretrato_timotheo",
+    colecao: "Arte Brasileira",
+    titulo: "Autorretrato",
+    artista: "Arthur Tim\xF3theo da Costa",
+    ano: "1908",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["arthur timotheo", "timotheo da costa", "autorretrato arthur"],
+    buscaImagem: "Arthur Timotheo da Costa Autorretrato",
+    imagemUrl: "/assets/aistudio/image_23d6d82c.png",
+    creditoImagem: "Arthur Tim\xF3theo da Costa (1908) \u2014 Pinacoteca de SP / Wikimedia Commons",
+    fonte: "Wikimedia Commons / Pinacoteca de S\xE3o Paulo",
+    fonteUrl: "https://commons.wikimedia.org/wiki/File:Arthur_Tim%C3%B3teo_da_Costa_-_Self-Portrait_-_Google_Art_Project.jpg",
+    observacaoInicial: "Repare no olhar tranquilo dele e nos pinc\xE9is na m\xE3o direita ali no cantinho! O que o rosto dele parece estar dizendo?",
+    oQueVemos: "O pr\xF3prio artista olhando firme e sereno para quem v\xEA o quadro, usando colarinho branco, la\xE7o escuro e segurando sua paleta cheia de pinc\xE9is de pintura.",
+    oQueConta: "Um autorretrato \xE9 quando o artista se olha no espelho para mostrar quem ele \xE9, do que gosta e como quer ser lembrado.",
+    curiosidade: "Arthur Tim\xF3theo da Costa foi um artista negro brasileiro muito talentoso que se destacou nas escolas de arte mesmo numa \xE9poca cheia de injusti\xE7as.",
+    perguntaCandinho: "Se voc\xEA pintasse o seu rosto sem escrever nenhuma palavra, que objetos do seu dia a dia voc\xEA seguraria na m\xE3o para contar quem voc\xEA \xE9?",
+    atividade: "Fa\xE7a um autorretrato seu segurando ou cercado por 3 coisas que voc\xEA ama muito (um livro, uma bola, um pincel, um bichinho)!"
+  },
+  {
+    id: "br_mulher_tobias",
+    colecao: "Arte Brasileira",
+    titulo: "Mulher",
+    artista: "Benedito Jos\xE9 Tobias",
+    ano: "Entre 1934 e 1963",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["benedito jose tobias", "benedito tobias", "obra mulher benedito"],
+    buscaImagem: "Benedito Jose Tobias pintura retrato",
+    imagemUrl: "/assets/aistudio/image_7efb3a9f.png",
+    creditoImagem: "Benedito Jos\xE9 Tobias \u2014 Acervo do MASP",
+    fonte: "Acervo do MASP (Museu de Arte de S\xE3o Paulo)",
+    fonteUrl: "https://masp.org.br/acervo/obra/mulher-1",
+    observacaoInicial: "Olhe com calma para o olhar firme dessa mulher, para o turbante clarinho e para o brinco colorido! Que hist\xF3ria voc\xEA imagina para ela?",
+    oQueVemos: "O retrato de uma mulher negra com turbante branco, blusa clarinha, brinco de argola com cores alegres e um olhar calmo e cheio de dignidade.",
+    oQueConta: "Quando olhamos um retrato feito com tanto cuidado nas luzes, na pele e nas roupas, sentimos o respeito do artista pela pessoa retratada.",
+    curiosidade: "Benedito Jos\xE9 Tobias foi um pintor negro brasileiro muito importante cuja hist\xF3ria e pinturas hoje est\xE3o no acervo de grandes museus como o MASP!",
+    perguntaCandinho: "Que detalhes num retrato \u2014 como o olhar, o len\xE7o ou o brinco \u2014 ajudam a gente a imaginar a personalidade de quem est\xE1 ali?",
+    atividade: "Invente o retrato de um personagem novo usando um adere\xE7o bem bonito (como um chap\xE9u, len\xE7o ou \xF3culos coloridos) e conte a hist\xF3ria dele!"
+  },
+  // =========================================================================
+  // COLEÇÃO 2 | ARTE BRASILEIRA CONTEMPORÂNEA
+  // =========================================================================
+  {
+    id: "brc_parede_memoria",
+    colecao: "Arte Brasileira Contempor\xE2nea",
+    titulo: "Parede da Mem\xF3ria",
+    artista: "Rosana Paulino",
+    ano: "1994\u20132015",
+    tecnica: "Fotografia, impress\xE3o sobre tecido e costura",
+    palavrasChave: ["parede da memoria", "rosana paulino"],
+    buscaImagem: "Parede da Memoria Rosana Paulino",
+    imagemUrl: "/assets/aistudio/image_474f258d.png",
+    creditoImagem: "Rosana Paulino \u2014 Pinacoteca de S\xE3o Paulo",
+    fonte: "Pinacoteca de S\xE3o Paulo (acervo.pinacoteca.org.br)",
+    fonteUrl: "https://acervo.pinacoteca.org.br",
+    observacaoInicial: "Olhe quantas almofadinhas pequenininhas com retratos costurados lado a lado! Parece um \xE1lbum de fam\xEDlia gigante, n\xE9?",
+    oQueVemos: "Dezenas de pequenos quadradinhos de tecido estampados com retratos antigos de fam\xEDlia, todos bordados com linhas nas bordas e arrumados numa grande parede.",
+    oQueConta: "Rosana Paulino usou fotos e costura para guardar mem\xF3rias de fam\xEDlias e homenagear a hist\xF3ria das mulheres negras no Brasil.",
+    curiosidade: "Na arte, linha e agulha n\xE3o servem s\xF3 para costurar roupa: tamb\xE9m servem para 'costurar' lembran\xE7as e contar hist\xF3rias!",
+    perguntaCandinho: "Que lembran\xE7as importantes da sua fam\xEDlia ou dos seus amigos voc\xEA gostaria de guardar numa parede de mem\xF3rias?",
+    atividade: "Fa\xE7a uma grade com 4 ou 6 quadradinhos no papel e desenhe em cada um uma lembran\xE7a especial sua!"
+  },
+  {
+    id: "brc_liberata",
+    colecao: "Arte Brasileira Contempor\xE2nea",
+    titulo: "Liberata",
+    artista: "Dalton Paula",
+    ano: "2020",
+    tecnica: "Tinta a \xF3leo, l\xE1pis e folha de ouro sobre duas telas unidas",
+    palavrasChave: ["liberata", "dalton paula"],
+    buscaImagem: "Liberata Dalton Paula pintura",
+    imagemUrl: "/assets/obras/liberata_dalton_paula.jpg",
+    creditoImagem: "Dalton Paula (2020) \u2014 Acervo MoMA",
+    fonte: "MoMA / Portf\xF3lio oficial de Dalton Paula",
+    fonteUrl: "https://www.moma.org/collection/works/415342",
+    observacaoInicial: "Olhe bem para os fios dourados brilhando nas tran\xE7as e para o olhar calmo e forte dela em frente a esse fundo verde-\xE1gua!",
+    oQueVemos: "Um retrato pintado sobre duas telas unidas bem no meio, mostrando Liberata com uma blusa clara listrada, tran\xE7as com brilhos de folha de ouro e express\xE3o serena.",
+    oQueConta: "Dalton Paula pinta retratos de pessoas negras reais da hist\xF3ria do Brasil \u2014 como Liberata, que lutou pela sua liberdade \u2014 para que elas nunca sejam esquecidas.",
+    curiosidade: "O artista usou folha de ouro de verdade nos detalhes do cabelo para mostrar o quanto a hist\xF3ria dessas pessoas \xE9 preciosa!",
+    perguntaCandinho: "Por que voc\xEA acha que o pintor colocou brilhos dourados nas tran\xE7as de Liberata?",
+    atividade: "Escolha uma pessoa importante da sua fam\xEDlia, da sua escola ou da hist\xF3ria do Brasil e fa\xE7a um retrato bonito dela com detalhes dourados ou amarelos!"
+  },
+  {
+    id: "brc_reantropofagia",
+    colecao: "Arte Brasileira Contempor\xE2nea",
+    titulo: "ReAntropofagia",
+    artista: "Denilson Baniwa",
+    ano: "2019",
+    tecnica: "Tinta acr\xEDlica sobre tela",
+    palavrasChave: ["reantropofagia", "denilson baniwa", "baniwa"],
+    buscaImagem: "ReAntropofagia Denilson Baniwa",
+    imagemUrl: "/assets/aistudio/image_82ef2f79.png",
+    creditoImagem: "Denilson Baniwa (2019) \u2014 Google Arts & Culture",
+    fonte: "Google Arts & Culture / Denilson Baniwa",
+    fonteUrl: "https://artsandculture.google.com/search?q=ReAntropofagia%20Denilson%20Baniwa",
+    observacaoInicial: "Olha os \xF3culos redondos, a cesta tran\xE7ada, as folhas de mandioca e o livro escrito 'Macuna\xEDma'! O que tudo isso est\xE1 fazendo junto?",
+    oQueVemos: "Uma pintura cheia de elementos brasileiros: uma cesta tran\xE7ada com um rosto de \xF3culos sorrindo ao lado do livro Macuna\xEDma, ra\xEDzes de mandioca, sementes de urucum e desenhos coloridos.",
+    oQueConta: "Denilson Baniwa mostra que os povos ind\xEDgenas t\xEAm voz pr\xF3pria, sabedoria e criatividade para contar sua pr\xF3pria hist\xF3ria na arte brasileira de hoje.",
+    curiosidade: "Muitos artistas ind\xEDgenas de hoje misturam elementos tradicionais da floresta com pintura moderna, fotografia e arte digital!",
+    perguntaCandinho: "Quem voc\xEA acha que conta melhor a hist\xF3ria de um lugar ou de um povo: quem vive nela ou quem s\xF3 ouviu falar?",
+    atividade: "Desenhe uma cesta cheia de coisas que representam a sua cultura e o lugar onde voc\xEA mora (frutas, livros, brinquedos ou folhas)!"
+  },
+  {
+    id: "brc_impedimento",
+    colecao: "Arte Brasileira Contempor\xE2nea",
+    titulo: "Impedimento",
+    artista: "Jaime Lauriano",
+    ano: "2014",
+    tecnica: "Tinta acr\xEDlica, colagem e miniaturas sobre tela",
+    palavrasChave: ["impedimento", "jaime lauriano"],
+    buscaImagem: "Impedimento Jaime Lauriano",
+    imagemUrl: "/assets/aistudio/image_4a636505.png",
+    creditoImagem: "Jaime Lauriano (2014) \u2014 Google Arts & Culture",
+    fonte: "Google Arts & Culture / Jaime Lauriano",
+    fonteUrl: "https://artsandculture.google.com/search?q=Impedimento%20Jaime%20Lauriano",
+    observacaoInicial: "Olha l\xE1 em cima da moldura tem at\xE9 bonequinhos em p\xE9! E o que est\xE1 escrito na faixa branca que os jogadores de futebol est\xE3o segurando?",
+    oQueVemos: "Uma tela bem vermelha com tr\xEAs jogadores de futebol segurando uma faixa escrita 'Ganhar ou perder, mas sempre com democracia', flores pintadas embaixo, a palavra 'Ax\xE9' e miniaturas em cima da moldura.",
+    oQueConta: "Jaime Lauriano mistura futebol, flores e palavras para fazer a gente pensar sobre jogo limpo, respeito, justi\xE7a e conviv\xEAncia entre todas as pessoas.",
+    curiosidade: "Na arte de hoje, at\xE9 a parte de cima da moldura pode ganhar personagens pequenininhos para contar mais um peda\xE7o da hist\xF3ria!",
+    perguntaCandinho: "O que quer dizer jogar ou brincar com respeito mesmo quando a gente ganha ou perde?",
+    atividade: "Crie um cartaz colorido de futebol ou brincadeira com uma frase bem legal sobre respeito e amizade entre todo mundo!"
+  },
+  {
+    id: "brc_canto_ogum",
+    colecao: "Arte Brasileira Contempor\xE2nea",
+    titulo: "Canto para Ogum",
+    artista: "Sidney Amaral",
+    ano: "c. 2013",
+    tecnica: "Aquarela e grafite sobre papel",
+    palavrasChave: ["canto para ogum", "sidney amaral"],
+    buscaImagem: "Sidney Amaral Canto para Ogum",
+    imagemUrl: "/assets/aistudio/image_d7bac57d.png",
+    creditoImagem: "Sidney Amaral \u2014 Acervo art\xEDstico",
+    fonte: "Acervo Sidney Amaral / Almeida & Dale",
+    fonteUrl: "https://almeidaedale.com.br/artistas/sidney-amaral/",
+    observacaoInicial: "Olhe para as folhas enormes de bananeira atr\xE1s dele que quase parecem asas, para a fogueira brilhante e para aquele planeta gigante no c\xE9u escuro!",
+    oQueVemos: "Um desenho muito caprichado mostrando um homem de bermuda branca perto de uma fogueira luminosa, com folhas de bananeira, um cacto e um planeta redondo no c\xE9u noturno.",
+    oQueConta: "Sidney Amaral uniu plantas do Brasil, c\xE9u estrelado e s\xEDmbolos da cultura afro-brasileira para conversar com muito carinho sobre identidade, for\xE7a e hist\xF3rias de vida.",
+    curiosidade: "Cada detalhe parece feito a l\xE1pis bem fininho misturado com tinta suave, deixando a fogueira e as folhas quase saltarem do papel!",
+    perguntaCandinho: "Qual detalhe dessa cena \u2014 a fogueira, as folhas que parecem asas ou o planeta no c\xE9u \u2014 voc\xEA acha mais m\xE1gico?",
+    atividade: "Desenhe uma cena noturna ao redor de uma fogueira ou lanterna, colocando plantas que parecem asas ou formas m\xE1gicas!"
+  },
+  {
+    id: "brc_o_magico",
+    colecao: "Arte Brasileira Contempor\xE2nea",
+    titulo: "O M\xE1gico",
+    artista: "Beatriz Milhazes",
+    ano: "2001",
+    tecnica: "Tinta acr\xEDlica sobre tela",
+    palavrasChave: ["o magico", "beatriz milhazes", "milhazes"],
+    buscaImagem: "O Magico Beatriz Milhazes 2001",
+    imagemUrl: "/assets/aistudio/image_4f0e2689.png",
+    creditoImagem: "Beatriz Milhazes (2001) \u2014 Refer\xEAncia visual: Portal FUNDARTE",
+    fonte: "Portal FUNDARTE / Beatriz Milhazes",
+    fonteUrl: "https://www.fundarte.rs.gov.br",
+    observacaoInicial: "Uau, que festa de c\xEDrculos, flores e espirais num fundo laranja bem quentinho! Qual parte colorida pulou primeiro aos seus olhos?",
+    oQueVemos: "Muitos c\xEDrculos conc\xEAntricos vermelhos e brancos, flores azuis, amarelas e coloridas, pontinhos e curvas onduladas saindo de um vaso azul sobre um fundo laranja vibrante.",
+    oQueConta: "Beatriz Milhazes adora combinar cores vibrantes e formas que lembram festas, rendas, jardins, flores e m\xFAsica em movimento!",
+    curiosidade: "Ela costuma pintar os desenhos primeiro em pl\xE1sticos transparentes e depois passar como adesivos para a tela, por isso tudo fica t\xE3o certinho e cheio de camadas!",
+    perguntaCandinho: "O que acontece quando voc\xEA coloca um c\xEDrculo colorido bem em cima de outro na sua pintura?",
+    atividade: "Use tampinhas ou moedas para contornar v\xE1rios c\xEDrculos no papel e pinte cada pedacinho com flores, listras e cores alegres!"
+  },
+  {
+    id: "brc_azulejoes",
+    colecao: "Arte Brasileira Contempor\xE2nea",
+    titulo: "Azulej\xF5es (com volutas)",
+    artista: "Adriana Varej\xE3o",
+    ano: "2000",
+    tecnica: "\xD3leo sobre tela e gesso",
+    palavrasChave: ["azulejoes", "adriana varejao", "azulejos adriana"],
+    buscaImagem: "Adriana Varejao Azulejoes",
+    imagemUrl: "/assets/aistudio/image_4763502e.png",
+    creditoImagem: "Adriana Varej\xE3o (2000) \u2014 Google Arts & Culture",
+    fonte: "Google Arts & Culture / Adriana Varej\xE3o",
+    fonteUrl: "https://artsandculture.google.com/search?q=Azulej%C3%B5es%20Adriana%20Varej%C3%A3o",
+    observacaoInicial: "Uau, olha o tamanho dessa parede coberta de azulejos gigantes azuis e brancos cheios de ondas! Voc\xEA j\xE1 viu paredes decoradas assim?",
+    oQueVemos: "Uma parede inteira de uma galeria coberta por dezenas de quadrados grandes pintados em azul e branco que parecem azulejos antigos cheios de curvas e ondas.",
+    oQueConta: "Adriana Varej\xE3o olha para os azulejos que vieram de outras terras e chegaram ao Brasil h\xE1 muito tempo para contar hist\xF3rias escondidas nas paredes.",
+    curiosidade: "Os azulejos viajaram por v\xE1rias culturas \u2014 \xE1rabes, portuguesas e brasileiras \u2014 antes de aparecerem em tantas casas e pr\xE9dios pelo Brasil!",
+    perguntaCandinho: "Se a parede da sua escola ou da sua casa pudesse falar, que hist\xF3rias ela contaria?",
+    atividade: "Desenhe um quadrado grande no papel e invente o desenho de um azulejo azul e branco cheio de ondas e curvas!"
+  },
+  {
+    id: "brc_projeto_cocacola",
+    colecao: "Arte Brasileira Contempor\xE2nea",
+    titulo: "Inser\xE7\xF5es em circuitos ideol\xF3gicos: Projeto Coca-Cola",
+    artista: "Cildo Meireles",
+    ano: "1970",
+    tecnica: "Impress\xE3o serigr\xE1fica sobre garrafas de vidro retorn\xE1veis",
+    palavrasChave: ["cildo meireles", "projeto coca cola", "insercoes em circuitos"],
+    buscaImagem: "Cildo Meireles Projeto Coca Cola",
+    imagemUrl: "/assets/obras/projeto_cocacola_inhotim.jpg",
+    creditoImagem: "Cildo Meireles (1970) \u2014 Instituto Inhotim / Google Arts & Culture",
+    fonte: "Instituto Inhotim (Google Arts & Culture) / MACBA",
+    fonteUrl: "https://artsandculture.google.com/asset/inser%C3%A7%C3%B5es-em-circuitos-ideol%C3%B3gicos-projeto-coca-cola/8QFtzKFoty9-Gw",
+    observacaoInicial: "Sabia que at\xE9 uma garrafinha de vidro retorn\xE1vel j\xE1 virou obra de arte para levar recados escritos por toda a cidade?",
+    oQueVemos: "Garrafas de vidro retorn\xE1veis enfileiradas numa vitrine com frases brancas gravadas no vidro pelo artista, que antes viajavam das lojas de volta para a f\xE1brica.",
+    oQueConta: "Cildo Meireles mostrou que uma obra de arte n\xE3o precisa ficar parada na parede: uma boa ideia pode viajar de m\xE3o em m\xE3o por todo canto!",
+    curiosidade: "Quando a garrafa estava vazia as letras quase sumiam no vidro transparente, mas quando enchiam de bebida escura os recados brancos apareciam direitinho!",
+    perguntaCandinho: "Se voc\xEA pudesse escrever uma mensagem positiva para viajar numa garrafa ou caixa recicl\xE1vel, o que escreveria?",
+    atividade: "Crie uma embalagem ou cartaz com um recado bem criativo sobre cuidar da natureza e dos animais!"
+  },
+  {
+    id: "brc_marat_sebastiao",
+    colecao: "Arte Brasileira Contempor\xE2nea",
+    titulo: "Marat (Sebasti\xE3o)",
+    artista: "Vik Muniz",
+    ano: "2008",
+    tecnica: "Fotografia de montagem com materiais recicl\xE1veis",
+    palavrasChave: ["vik muniz", "marat sebastiao", "lixo extraordinario"],
+    buscaImagem: "Vik Muniz Marat Sebastiao Pictures of Garbage",
+    imagemUrl: "/assets/aistudio/image_633211be.png",
+    creditoImagem: "Vik Muniz (2008) \u2014 S\xE9rie Imagens de Lixo",
+    fonte: "Vik Muniz / S\xE9rie Pictures of Garbage",
+    fonteUrl: "https://artsandculture.google.com/search?q=Marat%20Sebasti%C3%A3o%20Vik%20Muniz",
+    observacaoInicial: "De longe parece uma pintura antiga, mas olha bem de pertinho... Quantos tampinhas, pneus, cestos e objetos diferentes formam essa imagem?!",
+    oQueVemos: "Um retrato gigante criado no ch\xE3o usando objetos recicl\xE1veis variados, latinhas, tampas e tecidos para formar a figura de um trabalhador descansando.",
+    oQueConta: "Vik Muniz trabalhou junto com catadores de materiais recicl\xE1veis no Rio de Janeiro para mostrar o valor imenso do trabalho deles e transformar sucata em arte.",
+    curiosidade: "Depois que a foto gigante foi tirada l\xE1 de cima, todas as pe\xE7as usadas voltaram direitinho para a reciclagem!",
+    perguntaCandinho: "O que muda na nossa cabe\xE7a quando objetos que pareciam lixo formam uma obra de arte t\xE3o impressionante?",
+    atividade: "Junte tampinhas, pedacinhos de papel\xE3o ou embalagens bem limpas e monte um rosto ou animal no ch\xE3o ou numa folha!"
+  },
+  {
+    id: "brc_leviathan_thot",
+    colecao: "Arte Brasileira Contempor\xE2nea",
+    titulo: "Leviathan Thot",
+    artista: "Ernesto Neto",
+    ano: "2006",
+    tecnica: "Escultura gigante / instala\xE7\xE3o com tecido el\xE1stico",
+    palavrasChave: ["ernesto neto", "leviathan thot"],
+    buscaImagem: "Ernesto Neto Leviathan Thot",
+    imagemUrl: "/assets/aistudio/image_ea289e66.png",
+    creditoImagem: "Ernesto Neto (2006) \u2014 Instala\xE7\xE3o no Panth\xE9on, Paris",
+    fonte: "Ernesto Neto / Registro da instala\xE7\xE3o (Panth\xE9on, Paris)",
+    fonteUrl: "https://artsandculture.google.com/search?q=Leviathan%20Thot%20Ernesto%20Neto",
+    observacaoInicial: "Olha as pessoinhas l\xE1 no cantinho esquerdo embaixo \u2014 d\xE1 para ver como essa escultura branca pendurada no teto \xE9 GIGANTE?!",
+    oQueVemos: "Uma escultura enorme de tecido branco esticado descendo do teto alt\xEDssimo de um pr\xE9dio hist\xF3rico, formando grandes gotas e teias macias pelo espa\xE7o.",
+    oQueConta: "Ernesto Neto cria esculturas gigantes para que as pessoas sintam a arte com o corpo inteiro, caminhando embaixo e olhando para cima maravilhadas.",
+    curiosidade: "Muitas obras parecidas dele carregam dentro dessas 'gotas' de tecido temperos cheirosos e coloridos, como a\xE7afr\xE3o e cravo!",
+    perguntaCandinho: "Como voc\xEA se sentiria caminhando dentro ou embaixo de uma escultura gigante que parece uma nuvem ou cabana m\xE1gica?",
+    atividade: "Com ajuda de um adulto, crie uma mini tenda ou escultura pendurada usando barbante, tecidos leves ou fitas de papel!"
+  },
+  {
+    id: "brc_os_gemeos",
+    colecao: "Arte Brasileira Contempor\xE2nea",
+    titulo: "Murais dos Os G\xEAmeos",
+    artista: "Ot\xE1vio e Gustavo Pandolfo (Os G\xEAmeos)",
+    ano: "Anos 1990\u2013atualidade",
+    tecnica: "Grafite e pintura em muros",
+    palavrasChave: ["os gemeos", "murais os gemeos", "otavio e gustavo pandolfo"],
+    buscaImagem: "Os Gemeos mural grafite",
+    imagemUrl: "https://i.imgur.com/jDf8dcd.jpeg",
+    creditoImagem: "Os G\xEAmeos \u2014 Acervo de Arte Urbana",
+    fonte: "Acervo de Arte Urbana / Os G\xEAmeos",
+    fallbackArtistKey: "os_gemeos",
+    observacaoInicial: "Olha esses personagens amarelos enormes nos muros da cidade! O que o jeit\xE3o dos olhos deles faz voc\xEA imaginar?",
+    oQueVemos: "Personagens gigantes de pele amarela, roupas cheias de estampas coloridas e olhares sonhadores pintados em muros e pr\xE9dios inteiros.",
+    oQueConta: "Os irm\xE3os g\xEAmeos levam sonhos, m\xFAsica, humor e imagina\xE7\xE3o direto para as ruas, transformando paredes cinzentas em hist\xF3rias gigantes.",
+    curiosidade: "O grafite permite que todo mundo que passa pela rua \u2014 indo para a escola ou passeando \u2014 veja arte de gra\xE7a sem nem entrar num museu!",
+    perguntaCandinho: "Se voc\xEA pudesse pintar um mural gigante no muro da sua escola, que personagem ou cena voc\xEA colocaria l\xE1?",
+    atividade: "Desenhe uma parede de tijolos no papel e crie seu pr\xF3prio grafite colorido para alegrar o bairro!"
+  },
+  {
+    id: "brc_etnias",
+    colecao: "Arte Brasileira Contempor\xE2nea",
+    titulo: "Etnias",
+    artista: "Eduardo Kobra",
+    ano: "2016",
+    tecnica: "Muralismo / spray e tinta acr\xEDlica",
+    palavrasChave: ["etnias", "eduardo kobra", "mural etnias", "kobra"],
+    buscaImagem: "Etnias Eduardo Kobra mural",
+    imagemUrl: "/assets/aistudio/image_568c3f89.png",
+    creditoImagem: "Eduardo Kobra (2016) \u2014 Boulevard Ol\xEDmpico, RJ / Wikimedia Commons",
+    fonte: "Wikimedia Commons (Boulevard Ol\xEDmpico, Rio de Janeiro)",
+    fonteUrl: "https://commons.wikimedia.org/wiki/File:Mural_Etnias_-_Eduardo_Kobra.jpg",
+    observacaoInicial: "Quantas cores vibrantes e listras geom\xE9tricas formam esses rostos gigantes na rua inteira! O que eles parecem transmitir?",
+    oQueVemos: "Rostos gigantes de pessoas de povos ind\xEDgenas de diferentes continentes do mundo pintados num muro comprido de pr\xE9dio, cheios de tri\xE2ngulos, quadrados e cores vibrantes.",
+    oQueConta: "Kobra pintou esse mural para celebrar a uni\xE3o, o respeito e a amizade entre todos os povos diferentes da Terra.",
+    curiosidade: "Esse mural no Rio de Janeiro \xE9 t\xE3o gigantesco que entrou para o livro dos recordes como um dos maiores grafites do mundo!",
+    perguntaCandinho: "O que a gente aprende de bonito quando convive com pessoas de jeitos e culturas diferentes?",
+    atividade: "Desenhe um rosto bem grande e pinte usando pedacinhos geom\xE9tricos coloridos (tri\xE2ngulos, listras e quadradinhos) no estilo do Kobra!"
+  },
+  {
+    id: "brc_mantos_tupinamba",
+    colecao: "Arte Brasileira Contempor\xE2nea",
+    titulo: "Mantos Tupinamb\xE1",
+    artista: "Glic\xE9ria Tupinamb\xE1",
+    ano: "Atualidade",
+    tecnica: "Arte ind\xEDgena contempor\xE2nea e tecelagem com penas e fibras",
+    palavrasChave: ["mantos tupinamba", "manto tupinamba", "gliceria tupinamba"],
+    buscaImagem: "Gliceria Tupinamba Manto Tupinamba",
+    imagemUrl: "/assets/aistudio/image_736a2651.png",
+    creditoImagem: "Glic\xE9ria Tupinamb\xE1 \u2014 Registro cultural dos Mantos Tupinamb\xE1",
+    fonte: "Registros culturais dos Mantos Tupinamb\xE1 / Glic\xE9ria Tupinamb\xE1",
+    fonteUrl: "https://artsandculture.google.com/search?q=Manto%20Tupinamb%C3%A1%20Glic%C3%A9ria",
+    observacaoInicial: "Olha quantas penas naturais, cores de terra e uma rede tran\xE7ada feita \xE0 m\xE3o nesse manto sagrado no meio das \xE1rvores!",
+    oQueVemos: "Um manto grandioso recoberto de penas marrom-claras, pretas e douradas com uma rede tran\xE7ada na parte da cabe\xE7a, sendo vestido ao ar livre.",
+    oQueConta: "Os mantos guardam a mem\xF3ria, a for\xE7a e a identidade do povo Tupinamb\xE1 \u2014 mostrando que sua cultura segue viva e forte hoje.",
+    curiosidade: "Durante muito tempo, mantos Tupinamb\xE1 antigos foram levados para museus distantes fora do Brasil; por isso a luta de Glic\xE9ria Tupinamb\xE1 para que esses saberes continuem vivos no territ\xF3rio \xE9 t\xE3o especial!",
+    perguntaCandinho: "Por que objetos feitos \xE0 m\xE3o por um povo ou por uma fam\xEDlia s\xE3o t\xE3o preciosos para guardar hist\xF3rias?",
+    atividade: "Crie uma estampa simples inspirada em coisas da natureza do lugar onde voc\xEA mora (como folhas, sementes, rios ou estrelas)!"
+  },
+  {
+    id: "brc_ave_preta_mistica",
+    colecao: "Arte Brasileira Contempor\xE2nea",
+    titulo: "Ave preta m\xEDstica / Mystical Black Bird",
+    artista: "Tad\xE1sk\xEDa",
+    ano: "2022",
+    tecnica: "Bordado e linhas sobre tecido cru",
+    palavrasChave: ["ave preta mistica", "tadaskia", "mystical bird"],
+    buscaImagem: "Tadaskia ave preta mistica",
+    imagemUrl: "/assets/aistudio/image_fd17296c.png",
+    creditoImagem: "Tad\xE1sk\xEDa (2022) \u2014 Studio Museum in Harlem",
+    fonte: "Studio Museum in Harlem",
+    fonteUrl: "https://www.studiomuseum.org",
+    observacaoInicial: "Olhe bem de pertinho: cada pedacinho colorido dessa ave fant\xE1stica foi bordado com linhas pretas, verdes, azuis, vermelhas e amarelas no pano cru!",
+    oQueVemos: "Uma ave cheia de curvas e movimento bordada sobre tecido claro, com asas pretas, faixas verde, azul e vermelha que lembram penas ou chamas e tr\xEAs bolinhas douradas no alto.",
+    oQueConta: "Tad\xE1sk\xEDa mostra que com linha, agulha e imagina\xE7\xE3o a gente pode inventar criaturas m\xE1gicas cheias de cor, ritmo e liberdade.",
+    curiosidade: "Como os pontos do bordado seguem dire\xE7\xF5es diferentes em cada cor, a ave parece estar batendo as asas de verdade!",
+    perguntaCandinho: "Se voc\xEA pudesse inventar uma ave m\xE1gica usando apenas curvas coloridas, que poderes divertidos ela teria?",
+    atividade: "Desenhe uma ave ou criatura fant\xE1stica usando tra\xE7os curtos coloridos que imitam fios de linha e d\xEA um nome m\xE1gico para ela!"
+  },
+  {
+    id: "brc_uyra",
+    colecao: "Arte Brasileira Contempor\xE2nea",
+    titulo: "Fotoperformances e obras de U\xFDra",
+    artista: "U\xFDra",
+    ano: "Atualidade",
+    tecnica: "Fotografia e arte com o corpo na natureza",
+    palavrasChave: ["uyra", "u\xFDra", "fotoperformance uyra"],
+    buscaImagem: "Uyra Sodoma arte natureza amazonia",
+    imagemUrl: "/assets/aistudio/image_9f50ca53.png",
+    creditoImagem: "U\xFDra \u2014 Fotoperformance e arte na natureza",
+    fonte: "Registros e portf\xF3lio de U\xFDra",
+    fonteUrl: "https://artsandculture.google.com/search?q=Uyra%20arte",
+    observacaoInicial: "Uau, olha o chap\xE9u enorme feito de folhas verdes de palmeira, as flores cor-de-rosa e a pintura com pontinhos no rosto! Que parte da floresta U\xFDra parece ser?",
+    oQueVemos: "Um retrato bem de perto em que U\xFDra usa folhas verdes de palmeira sobre a cabe\xE7a, flores rosadas, pintura verde, branca e vermelha no rosto e um colar feito de sementes vermelhas.",
+    oQueConta: "A obra lembra que n\xF3s tamb\xE9m somos parte da natureza e que proteger as \xE1rvores, os rios e todos os seres vivos \xE9 cuidar da nossa casa!",
+    curiosidade: "Na arte chamada 'performance', o pr\xF3prio corpo do artista vira a obra, como se ele estivesse encenando uma pintura viva no meio da floresta!",
+    perguntaCandinho: "Se voc\xEA pudesse criar uma fantasia usando apenas folhas ca\xEDdas, flores e sementes do jardim, como ela seria?",
+    atividade: "Invente uma pose inspirada numa \xE1rvore ou bicho da natureza e depois desenhe essa cena bem colorida!"
+  },
+  {
+    id: "brc_sensacao_existencia",
+    colecao: "Arte Brasileira Contempor\xE2nea",
+    titulo: "Sensa\xE7\xE3o de exist\xEAncia",
+    artista: "Aislan Pankararu",
+    ano: "2024",
+    tecnica: "Tinta acr\xEDlica e argila sobre tela de linho cru",
+    palavrasChave: ["aislan pankararu", "sensacao de existencia", "pankararu", "arte indigena pankararu"],
+    buscaImagem: "Aislan Pankararu Sensacao de existencia",
+    imagemUrl: "/assets/aistudio/image_5d350da3.png",
+    creditoImagem: "Aislan Pankararu (2024) \u2014 Acervo do Estado de S\xE3o Paulo",
+    fonte: "Acervo do Estado de S\xE3o Paulo (acervo.sp.gov.br)",
+    fonteUrl: "https://www.acervo.sp.gov.br/ObrasAudioteca/AislanPankararu",
+    observacaoInicial: "Olha quantos c\xEDrculos grandes e pequenos juntos, cheios de pontinhos brancos e tons de terra! Parecem mandalas, sementes ou c\xE9lulas vistas bem de pertinho, n\xE9?",
+    oQueVemos: "V\xE1rios c\xEDrculos de tamanhos diferentes se encontrando por toda a tela, desenhados com pontinhos, risquinhos e tramas em branco e tons claros de argila e marrom.",
+    oQueConta: "Aislan Pankararu se inspirou nos desenhos tradicionais da pintura corporal do seu povo Pankararu e tamb\xE9m nas c\xE9lulas que formam o corpo humano, mostrando como tudo na vida est\xE1 ligado.",
+    curiosidade: "Sabia que o artista veio do sert\xE3o de Pernambuco e tamb\xE9m se formou em medicina?! Al\xE9m de tinta acr\xEDlica, ele usou argila natural sobre uma tela de linho cru.",
+    perguntaCandinho: "Olhando bem de perto para esses c\xEDrculos e pontinhos, eles te lembram mais estrelas, gotinhas ou cestos tran\xE7ados?",
+    atividade: "Usando l\xE1pis branco ou tinta clarinha num papel marrom ou pardo, crie um desenho cheio de c\xEDrculos com pontinhos e tra\xE7os repetidos!"
+  },
+  {
+    id: "brc_ponte_impossivel",
+    colecao: "Arte Brasileira Contempor\xE2nea",
+    titulo: "A Ponte imposs\xEDvel",
+    artista: "Sandra Cinto",
+    ano: "1998",
+    tecnica: "Instala\xE7\xE3o em madeira, metal e fibra",
+    palavrasChave: ["ponte impossivel", "a ponte impossivel", "sandra cinto"],
+    buscaImagem: "Sandra Cinto Ponte impossivel",
+    imagemUrl: "/assets/aistudio/image_e71f23c3.png",
+    creditoImagem: "Sandra Cinto (1998) \u2014 Acervo MAM Rio",
+    fonte: "MAM Rio (Museu de Arte Moderna do Rio de Janeiro)",
+    fonteUrl: "https://mam.rio",
+    observacaoInicial: "Olha l\xE1 no alto da parede! Tem uma ponte toda branquinha ligando duas montanhas que saem da parede! Para onde ser\xE1 que ela leva?",
+    oQueVemos: "Uma instala\xE7\xE3o bem clara com uma passarela branca comprida e delicada esticada no alto, ligando dois picos esculpidos presos \xE0s paredes da sala.",
+    oQueConta: "Uma ponte na arte pode significar encontro, viagem, travessia ou uma liga\xE7\xE3o m\xE1gica entre dois mundos diferentes!",
+    curiosidade: "Quando entramos numa sala onde a obra est\xE1 instalada l\xE1 no alto ou nos cantos das paredes, o pr\xF3prio quarto inteiro vira parte da imagina\xE7\xE3o!",
+    perguntaCandinho: "Se voc\xEA constru\xEDsse uma ponte m\xE1gica saindo do canto do seu quarto, para que lugar incr\xEDvel ela levaria?",
+    atividade: "Desenhe dois mundos bem diferentes (um de doces e outro de estrelas, por exemplo) ligados por uma ponte inventada!"
+  },
+  {
+    id: "brc_casa_campo_belo",
+    colecao: "Arte Brasileira Contempor\xE2nea",
+    titulo: "Casa Campo Belo",
+    artista: "Ana Elisa Egreja",
+    ano: "2025",
+    tecnica: "\xD3leo sobre tela",
+    palavrasChave: ["casa campo belo", "ana elisa egreja"],
+    buscaImagem: "Ana Elisa Egreja pintura casa",
+    imagemUrl: "/assets/obras/casa_campo_belo_ana_elisa_egreja.jpg",
+    creditoImagem: "Ana Elisa Egreja (2025) \u2014 Galeria Almeida & Dale",
+    fonte: "Galeria Almeida & Dale",
+    fonteUrl: "https://almeidaedale.com.br/artistas/ana-elisa-egreja/",
+    observacaoInicial: "Gente! Um bando de gar\xE7as brancas est\xE1 voando e caminhando dentro da sala pela porta aberta?! Quantas aves voc\xEA consegue contar na cena?",
+    oQueVemos: "A entrada de uma casa com escada, piso de madeira geom\xE9trico e paredes amarelo-douradas pintadas com flores, por onde v\xE1rias gar\xE7as brancas grandes est\xE3o entrando e batendo asas!",
+    oQueConta: "Ana Elisa Egreja mistura cenas bem reais de dentro de uma casa com surpresas fant\xE1sticas da natureza, fazendo a gente imaginar hist\xF3rias m\xE1gicas no dia a dia.",
+    curiosidade: "Olhe at\xE9 no cantinho esquerdo embaixo: at\xE9 no ch\xE3o parece ter \xE1gua espelhando uma gar\xE7a! \xC9 como se a natureza e a casa tivessem virado amigas.",
+    perguntaCandinho: "Se um animal da natureza aparecesse de visita dentro da sua sala hoje como nessa pintura, qual bicho seria e o que ele faria?",
+    atividade: "Desenhe o seu cantinho favorito da casa colocando um animal bem inesperado visitando o lugar (como gar\xE7as, borboletas ou um tucano)!"
+  },
+  {
+    id: "brc_nina_pandolfo",
+    colecao: "Arte Brasileira Contempor\xE2nea",
+    titulo: "Pinturas de Nina Pandolfo",
+    artista: "Nina Pandolfo",
+    ano: "Atualidade",
+    tecnica: "Pintura e arte urbana",
+    palavrasChave: ["nina pandolfo", "pinturas de nina pandolfo"],
+    buscaImagem: "Nina Pandolfo pintura mural",
+    imagemUrl: "/assets/aistudio/image_00c13c0f.png",
+    creditoImagem: "Nina Pandolfo \u2014 Acervo da artista",
+    fonte: "Portf\xF3lio e registros de Nina Pandolfo",
+    fonteUrl: "https://artsandculture.google.com/search?q=Nina%20Pandolfo",
+    observacaoInicial: "Repara nesses olhos grandes e brilhantes e em quantas borboletas laranjas est\xE3o voando perto do cabelo dela! O que essa personagem est\xE1 sonhando?",
+    oQueVemos: "Uma menina de cabelos alaranjados cheios de fios desenhados, sardinhas no rosto e olhos enormes azul-violeta cercada por dezenas de borboletas laranjas sobre um fundo verde.",
+    oQueConta: "Nina Pandolfo cria um universo encantado onde a inf\xE2ncia, a imagina\xE7\xE3o e a delicadeza ganham espa\xE7o tanto em telas quanto nos muros da cidade.",
+    curiosidade: "Criar um personagem que aparece em v\xE1rios desenhos diferentes ajuda cada artista a deixar sua 'marca registrada'!",
+    perguntaCandinho: "Se voc\xEA tivesse um mont\xE3o de borboletas voando ao redor dos seus pensamentos hoje, sobre que coisas legais elas estariam voando?",
+    atividade: "Crie um personagem seu com olhos bem expressivos e desenhe v\xE1rios bichinhos ou estrelas voando ao redor dele!"
+  },
+  {
+    id: "brc_ona_irin",
+    colecao: "Arte Brasileira Contempor\xE2nea",
+    titulo: "\xD2n\xE0 Irin: caminho de ferro",
+    artista: "N\xE1dia Taquary",
+    ano: "Atualidade",
+    tecnica: "Escultura e instala\xE7\xE3o afro-brasileira",
+    palavrasChave: ["ona irin", "\xF2n\xE0 irin", "caminho de ferro", "nadia taquary"],
+    buscaImagem: "Nadia Taquary Ona Irin escultura",
+    imagemUrl: "/assets/aistudio/image_ce522298.png",
+    creditoImagem: "N\xE1dia Taquary \u2014 Exposi\xE7\xE3o no MUNCAB",
+    fonte: "MUNCAB (Museu Nacional da Cultura Afro-Brasileira) / N\xE1dia Taquary",
+    fonteUrl: "https://museuafrobrasileiro.com.br",
+    observacaoInicial: "Olha quantos trilhos de ferro e pedrinhas no ch\xE3o, e essas esculturas brilhantes com cabelos e enfeites dourados cheios de contas!",
+    oQueVemos: "Uma instala\xE7\xE3o com v\xE1rios trilhos de ferro paralelos entre pedras, onde esculturas escuras e brilhantes decoradas com mi\xE7angas claras e douradas parecem caminhar e se multiplicar nos espelhos.",
+    oQueConta: "N\xE1dia Taquary mostra como objetos, metais, contas e s\xEDmbolos afro-brasileiros carregam sabedoria, mem\xF3ria dos antepassados e muita beleza.",
+    curiosidade: "Na l\xEDngua iorub\xE1, '\xD2n\xE0 Irin' quer dizer 'caminho de ferro' \u2014 e os espelhos da exposi\xE7\xE3o fazem os caminhos parecerem infinitos!",
+    perguntaCandinho: "Por que voc\xEA acha que a artista escolheu colocar pedras e trilhos de trem no ch\xE3o junto com esculturas t\xE3o brilhantes?",
+    atividade: "Desenhe ou monte um caminho especial cheio de pedrinhas, trilhos ou estrelas que leve at\xE9 um tesouro de lembran\xE7as da sua fam\xEDlia!"
+  },
+  // =========================================================================
+  // COLEÇÃO 3 | ARTE UNIVERSAL
+  // =========================================================================
+  {
+    id: "uni_mona_lisa",
+    colecao: "Arte Universal",
+    titulo: "Mona Lisa",
+    artista: "Leonardo da Vinci",
+    ano: "1503\u20131517",
+    tecnica: "Tinta a \xF3leo sobre madeira",
+    palavrasChave: ["mona lisa", "monalisa", "gioconda", "leonardo mona lisa"],
+    buscaImagem: "Mona Lisa Leonardo da Vinci",
+    imagemUrl: "https://i.imgur.com/4gNICnX.jpeg",
+    creditoImagem: "Leonardo da Vinci",
+    fallbackArtistKey: "leonardo_da_vinci",
+    observacaoInicial: "Olhe bem para o rostinho dela! Voc\xEA acha que ela est\xE1 sorrindo feliz, meio s\xE9ria ou guardando um segredo?",
+    oQueVemos: "Uma mulher sentada com as m\xE3os cruzadas com calma, um sorriso bem suave e misterioso, e uma paisagem de rios e montanhas l\xE1 atr\xE1s.",
+    oQueConta: "Leonardo da Vinci observou a luz e as sombras t\xE3o de pertinho que conseguiu fazer a transi\xE7\xE3o das cores parecer suave como fuma\xE7a!",
+    curiosidade: "O sorriso da Mona Lisa parece mudar de verdade dependendo se voc\xEA olha direto para a boca ou para os olhos dela!",
+    perguntaCandinho: "Que segredo divertido voc\xEA imagina que a Mona Lisa est\xE1 guardando atr\xE1s desse sorriso?",
+    atividade: "Desenhe um retrato de algu\xE9m com uma express\xE3o misteriosa para seus amigos tentarem adivinhar o que a pessoa est\xE1 sentindo!"
+  },
+  {
+    id: "uni_noite_estrelada",
+    colecao: "Arte Universal",
+    titulo: "A Noite Estrelada",
+    artista: "Vincent van Gogh",
+    ano: "1889",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["noite estrelada", "a noite estrelada", "starry night", "van gogh noite"],
+    buscaImagem: "The Starry Night Vincent van Gogh",
+    imagemUrl: "https://i.imgur.com/V0qviLK.jpg",
+    creditoImagem: "Vincent van Gogh",
+    fallbackArtistKey: "vincent_van_gogh",
+    observacaoInicial: "Olhe para esses redemoinhos no c\xE9u azul! Parece que o vento est\xE1 girando de verdade l\xE1 em cima, n\xE9?",
+    oQueVemos: "Um c\xE9u noturno cheio de ondas e espirais azuis, estrelas amarelas brilhando forte, uma lua enorme e uma vila calminha l\xE1 embaixo.",
+    oQueConta: "Van Gogh usava pinceladas bem grossas e cheias de movimento para mostrar n\xE3o s\xF3 o que ele via pela janela, mas o que sentia no cora\xE7\xE3o.",
+    curiosidade: "Mesmo sendo uma pintura parada, o jeito que as linhas fazem voltas engana nossos olhos e faz o c\xE9u parecer dan\xE7ando!",
+    perguntaCandinho: "Se esse c\xE9u girando tivesse uma m\xFAsica, seria uma m\xFAsica calminha ou bem agitada?",
+    atividade: "Pinte um c\xE9u noturno m\xE1gico usando bastante espirais, tracinhos curtos e pontinhos amarelos brilhantes!"
+  },
+  {
+    id: "uni_o_beijo",
+    colecao: "Arte Universal",
+    titulo: "O Beijo",
+    artista: "Gustav Klimt",
+    ano: "1907\u20131908",
+    tecnica: "Tinta a \xF3leo e folha de ouro sobre tela",
+    palavrasChave: ["o beijo", "klimt o beijo", "gustav klimt"],
+    buscaImagem: "The Kiss Gustav Klimt",
+    imagemUrl: "https://i.imgur.com/O4bN5yR.jpeg",
+    creditoImagem: "Gustav Klimt",
+    fallbackArtistKey: "gustav_klimt",
+    observacaoInicial: "Quanta cor dourada brilhante! Repare nos desenhos diferentes nas roupas: de um lado quadradinhos, do outro c\xEDrculos!",
+    oQueVemos: "Duas figuras abra\xE7adas com carinho, envolvidas por mantos dourados cheios de desenhos geom\xE9tricos e florzinhas no ch\xE3o.",
+    oQueConta: "Klimt misturou pintura com pedacinhos de ouro verdadeiro para mostrar como o carinho, o abra\xE7o e o afeto s\xE3o coisas preciosas.",
+    curiosidade: "Olha o detalhe: uma roupa tem estampas de ret\xE2ngulos e a outra tem c\xEDrculos e espirais \u2014 tudo combinando junto!",
+    perguntaCandinho: "Que desenhos ou estampas voc\xEA inventaria numa roupa para mostrar amizade e carinho?",
+    atividade: "Desenhe duas pessoas se abra\xE7ando (pode ser sua fam\xEDlia ou amigos!) e decore a roupa delas com formas geom\xE9tricas douradas e coloridas!"
+  },
+  {
+    id: "uni_persistencia_memoria",
+    colecao: "Arte Universal",
+    titulo: "A Persist\xEAncia da Mem\xF3ria",
+    artista: "Salvador Dal\xED",
+    ano: "1931",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["persistencia da memoria", "relogios derretendo", "salvador dali relogios"],
+    buscaImagem: "The Persistence of Memory Salvador Dali",
+    imagemUrl: "https://i.imgur.com/9HjrQgD.jpeg",
+    creditoImagem: "Salvador Dal\xED",
+    fallbackArtistKey: "salvador_dali",
+    observacaoInicial: "Rel\xF3gios derretendo como se fossem queijo quente ou massinha mole?! O que est\xE1 acontecendo nesse quadro?!",
+    oQueVemos: "V\xE1rios rel\xF3gios moles pendurados num galho seco, numa mesa e no ch\xE3o de uma praia silenciosa ao p\xF4r do sol.",
+    oQueConta: "Dal\xED adorava pintar cenas que parecem sonhos malucos, onde coisas duras do dia a dia ficam moles e tudo vira fantasia!",
+    curiosidade: "Esse estilo cheio de imagina\xE7\xE3o de sonho se chama Surrealismo \u2014 e voc\xEA sabia que o quadro verdadeiro \xE9 pequenininho, quase do tamanho de uma folha de caderno?",
+    perguntaCandinho: "Se os objetos do seu quarto come\xE7assem a derreter ou mudar de forma num sonho hoje \xE0 noite, o que aconteceria?",
+    atividade: "Desenhe 3 objetos comuns (como uma colher, um t\xEAnis ou um livro) numa cena imposs\xEDvel de sonho!"
+  },
+  {
+    id: "uni_o_grito",
+    colecao: "Arte Universal",
+    titulo: "O Grito",
+    artista: "Edvard Munch",
+    ano: "1893",
+    tecnica: "Pintura e pastel",
+    palavrasChave: ["o grito", "grito munch", "edvard munch"],
+    buscaImagem: "The Scream Edvard Munch 1893",
+    imagemUrl: "https://i.imgur.com/Rm1sgLg.jpeg",
+    creditoImagem: "Edvard Munch",
+    fallbackArtistKey: "o_grito",
+    observacaoInicial: "Olha as m\xE3os no rosto e aquele c\xE9u laranja todo ondulado! Que emo\xE7\xE3o voc\xEA acha que essa pintura mostra?",
+    oQueVemos: "Uma figura numa ponte levando as m\xE3os ao rosto com boca bem aberta, enquanto linhas onduladas fortes atravessam o c\xE9u laranja e a \xE1gua.",
+    oQueConta: "Munch quis mostrar como a gente se sente por dentro quando leva um susto enorme ou est\xE1 muito preocupado \u2014 at\xE9 o c\xE9u parece tremer junto!",
+    curiosidade: "O pintor reparou que quando colocava linhas onduladas e cores bem fortes, a pintura contava a emo\xE7\xE3o sem precisar escrever nenhuma palavra.",
+    perguntaCandinho: "Se voc\xEA desenhasse s\xF3 linhas para mostrar alegria, calma ou susto, como cada linha ficaria?",
+    atividade: "Divida uma folha em 3 partes e fa\xE7a linhas e cores diferentes para mostrar: 1) alegria, 2) calma e 3) surpresa!"
+  },
+  {
+    id: "uni_guernica",
+    colecao: "Arte Universal",
+    titulo: "Guernica",
+    artista: "Pablo Picasso",
+    ano: "1937",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["guernica", "picasso guernica"],
+    buscaImagem: "Guernica Pablo Picasso 1937",
+    imagemUrl: "https://upload.wikimedia.org/wikipedia/en/7/74/PicassoGuernica.jpg",
+    creditoImagem: "Pablo Picasso (1937)",
+    observacaoInicial: "Repare que esse quadro gigante quase n\xE3o tem cores \u2014 \xE9 todo em preto, branco e cinza! Por que ser\xE1 que Picasso escolheu essas cores?",
+    oQueVemos: "Um painel gigante cheio de formas geom\xE9tricas misturadas, animais e pessoas em preto, branco e cinza, com uma l\xE2mpada brilhando l\xE1 no alto.",
+    oQueConta: "Picasso pintou essa obra enorme para mostrar como a guerra deixa todo mundo assustado e como precisamos defender a paz e proteger as pessoas.",
+    curiosidade: "Sem usar vermelho ou cores alegres, s\xF3 com preto, branco e cinza, o quadro ficou t\xE3o impactante quanto uma p\xE1gina de jornal!",
+    perguntaCandinho: "Como a arte e os desenhos podem ajudar as pessoas a lembrar da import\xE2ncia da paz e de cuidar umas das outras?",
+    atividade: "Crie um desenho bem bonito que represente a paz, a amizade e todo mundo se ajudando!"
+  },
+  {
+    id: "uni_duas_fridas",
+    colecao: "Arte Universal",
+    titulo: "As Duas Fridas",
+    artista: "Frida Kahlo",
+    ano: "1939",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["as duas fridas", "duas fridas", "frida kahlo duas fridas"],
+    buscaImagem: "The Two Fridas Las dos Fridas Frida Kahlo",
+    imagemUrl: "https://upload.wikimedia.org/wikipedia/en/f/f9/The_Two_Fridas.jpg",
+    creditoImagem: "Frida Kahlo (1939)",
+    observacaoInicial: "Tem duas Fridas sentadas de m\xE3os dadas! Olha para os vestidos diferentes e para a linha que liga as duas...",
+    oQueVemos: "Duas vers\xF5es da pr\xF3pria artista sentadas lado a lado de m\xE3os dadas, cada uma com uma roupa diferente e os cora\xE7\xF5es ligados como se fossem um s\xF3.",
+    oQueConta: "Frida mostrou que dentro de uma mesma pessoa moram v\xE1rios jeitos, lembran\xE7as e sentimentos diferentes que andam juntos.",
+    curiosidade: "Ela se olhava muito no espelho para fazer autorretratos que contassem seus sonhos, suas ra\xEDzes mexicanas e suas emo\xE7\xF5es!",
+    perguntaCandinho: "Voc\xEA tamb\xE9m sente que tem v\xE1rios lados legais dentro de voc\xEA (por exemplo: um lado bagunceiro e outro calmo)?",
+    atividade: "Divida uma folha ao meio e fa\xE7a dois retratos seus de m\xE3os dadas: um mostrando algo que voc\xEA ama e outro mostrando outro talento seu!"
+  },
+  {
+    id: "uni_a_danca",
+    colecao: "Arte Universal",
+    titulo: "A Dan\xE7a",
+    artista: "Henri Matisse",
+    ano: "1909\u20131910",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["a danca", "danca matisse", "henri matisse a danca"],
+    buscaImagem: "The Dance Henri Matisse 1910",
+    imagemUrl: "https://i.imgur.com/HuQoofw.jpeg",
+    creditoImagem: "Henri Matisse",
+    fallbackArtistKey: "matisse",
+    observacaoInicial: "Olha quantas poucas cores Matisse usou: s\xF3 azul, verde e laranja! E mesmo assim parece uma roda bem animada, n\xE9?",
+    oQueVemos: "Cinco pessoas de m\xE3os dadas girando numa grande roda alegre sobre um morro verde e um c\xE9u azul bem vivo.",
+    oQueConta: "Matisse deixou de lado detalhes pequenininhos para mostrar a energia pura de dan\xE7ar junto em roda!",
+    curiosidade: "Mesmo usando s\xF3 tr\xEAs cores principais e desenhos bem simples, nossos olhos sentem o ritmo e o giro da roda na hora!",
+    perguntaCandinho: "Se voc\xEA entrasse nessa roda de m\xE3os dadas, que passo de dan\xE7a inventaria agora?",
+    atividade: "Escolha s\xF3 3 cores de l\xE1pis ou tinta e desenhe pessoas brincando ou dan\xE7ando em movimento!"
+  },
+  {
+    id: "uni_traicao_imagens",
+    colecao: "Arte Universal",
+    titulo: "A Trai\xE7\xE3o das Imagens",
+    artista: "Ren\xE9 Magritte",
+    ano: "1928\u20131929",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["traicao das imagens", "isto nao e um cachimbo", "magritte cachimbo"],
+    buscaImagem: "The Treachery of Images Rene Magritte",
+    imagemUrl: "https://i.imgur.com/6k2E9xw.png",
+    creditoImagem: "Ren\xE9 Magritte",
+    fallbackArtistKey: "magritte",
+    observacaoInicial: "Esse quadro mostra o desenho de um cachimbo, mas est\xE1 escrito embaixo: 'Isto n\xE3o \xE9 um cachimbo'! U\xE9, por que ser\xE1?!",
+    oQueVemos: "Um cachimbo pintado bem certinho no meio da tela, com uma frase em franc\xEAs escrita embaixo que diz que aquilo n\xE3o \xE9 um cachimbo.",
+    oQueConta: "Magritte fez uma charada super inteligente: o que est\xE1 na tela N\xC3O \xE9 um cachimbo de verdade que d\xE1 para pegar na m\xE3o \u2014 \xE9 s\xF3 a PINTURA de um cachimbo!",
+    curiosidade: "\xC9 igual desenhar um sorvete no papel: parece gostoso, mas voc\xEA n\xE3o consegue lamber a folha!",
+    perguntaCandinho: "Uma foto ou desenho de uma ma\xE7\xE3 mata a sua fome? Por qu\xEA?",
+    atividade: "Desenhe uma comida deliciosa ou um brinquedo legal e escreva embaixo: 'Isto n\xE3o \xE9 um(a) _____!' para desafiar sua fam\xEDlia!"
+  },
+  {
+    id: "uni_gotico_americano",
+    colecao: "Arte Universal",
+    titulo: "G\xF3tico Americano",
+    artista: "Grant Wood",
+    ano: "1930",
+    tecnica: "Tinta a \xF3leo sobre madeira",
+    palavrasChave: ["gotico americano", "american gothic", "grant wood"],
+    buscaImagem: "American Gothic Grant Wood 1930",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Grant_Wood_-_American_Gothic_%281930%29.jpg/960px-Grant_Wood_-_American_Gothic_%281930%29.jpg",
+    creditoImagem: "Grant Wood (1930)",
+    observacaoInicial: "Olha para a cara s\xE9ria desses dois na frente da casinha branca! O que ser\xE1 que eles est\xE3o pensando?",
+    oQueVemos: "Um homem segurando um forcado de fazenda e uma mulher de avental lado a lado com o rosto bem s\xE9rio em frente a uma casa de janela pontuda.",
+    oQueConta: "O pintor mostrou a vida simples e trabalhadora das pessoas do campo nos Estados Unidos, mas com um jeit\xE3o t\xE3o marcante que virou famosa no mundo todo.",
+    curiosidade: "Sabia que os modelos que posaram para o quadro eram o dentista e a irm\xE3 do pintor? E esse quadro j\xE1 inspirou milhares de par\xF3dias com personagens de desenhos!",
+    perguntaCandinho: "Se voc\xEA pudesse inventar uma fala bem engra\xE7ada para esses dois personagens s\xE9rios, o que eles diriam?",
+    atividade: "Desenhe duas pessoas lado a lado na frente da sua casa ou escola, mas com a express\xE3o divertida que voc\xEA escolher!"
+  },
+  {
+    id: "uni_ponte_lirios",
+    colecao: "Arte Universal",
+    titulo: "Ponte sobre uma lagoa de l\xEDrios de \xE1gua",
+    artista: "Claude Monet",
+    ano: "1899",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: [
+      "ponte sobre uma lagoa",
+      "lirios de agua",
+      "ninfeias",
+      "ponte japonesa monet",
+      "a ponte sobre a lagoa dos nenufares",
+      "lagoa dos nenufares"
+    ],
+    buscaImagem: "Bridge over a Pond of Water Lilies Claude Monet 1899",
+    imagemUrl: "https://i.imgur.com/M2ox2Sa.jpeg",
+    creditoImagem: "Claude Monet",
+    fallbackArtistKey: "claude_monet",
+    observacaoInicial: "Olhe para as pinceladas na \xE1gua e nas flores! Voc\xEA consegue saber onde termina a planta e onde come\xE7a o reflexo na \xE1gua?",
+    oQueVemos: "Uma ponte verde arqueada passando por cima de um lago cheio de folhas e flores coloridas flutuando na \xE1gua brilhante.",
+    oQueConta: "Monet cuidou pessoalmente desse jardim inteiro na casa dele s\xF3 para poder observar como a luz do sol mudava as cores da \xE1gua o dia todo!",
+    curiosidade: "Ele pintava o mesmo lago em v\xE1rios hor\xE1rios \u2014 de manh\xE3, ao meio-dia e no fim da tarde \u2014 porque a luz mudava todas as cores!",
+    perguntaCandinho: "Como voc\xEA acha que mudam as cores da \xE1gua de um lago ou piscina de manh\xE3zinha e no p\xF4r do sol?",
+    atividade: "Desenhe a mesma \xE1rvore ou o mesmo lago duas vezes lado a lado: uma de dia bem ensolarado e outra no entardecer!"
+  },
+  {
+    id: "uni_moca_brinco_perola",
+    colecao: "Arte Universal",
+    titulo: "Mo\xE7a com Brinco de P\xE9rola",
+    artista: "Johannes Vermeer",
+    ano: "Por volta de 1665",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["moca com brinco de perola", "brinco de perola", "vermeer"],
+    buscaImagem: "Girl with a Pearl Earring Johannes Vermeer",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/960px-1665_Girl_with_a_Pearl_Earring.jpg",
+    creditoImagem: "Johannes Vermeer (c. 1665)",
+    observacaoInicial: "Olha como ela virou a cabe\xE7a bem na hora de olhar para n\xF3s! Qual detalhe brilha mais nessa pintura?",
+    oQueVemos: "Uma jovem usando um pano azul e amarelo na cabe\xE7a olhando por cima do ombro com o fundo bem escuro, fazendo o rosto e um brinco claro brilharem.",
+    oQueConta: "Vermeer era um mestre em pintar a luz: deixando tudo ao redor escurinho, nossos olhos correm direto para o rosto e para o brilho do brinco.",
+    curiosidade: "Esse quadro ficou t\xE3o famoso pelo olhar misterioso que muita gente chama ele de 'A Mona Lisa do Norte'!",
+    perguntaCandinho: "Para qual detalhe da pintura seu olho correu primeiro? Por que voc\xEA acha que isso aconteceu?",
+    atividade: "Fa\xE7a um retrato sobre um papel ou fundo escuro destacando apenas UM detalhe bem brilhante (um chap\xE9u, um \xF3culos ou uma estrela)!"
+  },
+  {
+    id: "uni_ultima_ceia",
+    colecao: "Arte Universal",
+    titulo: "A \xDAltima Ceia",
+    artista: "Leonardo da Vinci",
+    ano: "1495\u20131498",
+    tecnica: "Pintura na parede",
+    palavrasChave: ["ultima ceia", "a ultima ceia", "leonardo ultima ceia"],
+    buscaImagem: "The Last Supper Leonardo da Vinci",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg/960px-The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
+    creditoImagem: "Leonardo da Vinci (1495\u20131498)",
+    observacaoInicial: "Todo mundo est\xE1 conversando e fazendo gestos diferentes \xE0 mesa! Repare nas m\xE3os de cada pessoa.",
+    oQueVemos: "Jesus bem no centro de uma mesa comprida com doze amigos divididos em grupinhos, todos gesticulando e conversando com surpresa.",
+    oQueConta: "Leonardo organizou todas as linhas das paredes e janelas para puxar o nosso olhar at\xE9 o centro da cena, mostrando emo\xE7\xF5es pelas m\xE3os e rostos.",
+    curiosidade: "Esse quadro n\xE3o \xE9 uma tela pendurada: foi pintado direto na parede gigante de um refeit\xF3rio de mosteiro na It\xE1lia!",
+    perguntaCandinho: "Sem nenhuma palavra escrita, como a gente descobre quem est\xE1 surpreso ou conversando s\xF3 olhando as m\xE3os das pessoas?",
+    atividade: "Desenhe uma mesa cheia de amigos ou bichinhos onde cada um est\xE1 fazendo um gesto diferente!"
+  },
+  {
+    id: "uni_nascimento_venus",
+    colecao: "Arte Universal",
+    titulo: "O Nascimento de V\xEAnus",
+    artista: "Sandro Botticelli",
+    ano: "Por volta de 1482\u20131485",
+    tecnica: "Tinta sobre tela",
+    palavrasChave: ["nascimento de venus", "o nascimento de venus", "botticelli"],
+    buscaImagem: "The Birth of Venus Sandro Botticelli",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/960px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+    creditoImagem: "Sandro Botticelli",
+    observacaoInicial: "Uma concha gigante navegando no mar e flores voando pelo ar! Parece uma cena de hist\xF3ria m\xE1gica, n\xE9?",
+    oQueVemos: "Uma personagem de cabelos longos e dourados em cima de uma concha gigante no mar, com personagens soprando o vento suave de um lado e flores caindo.",
+    oQueConta: "Botticelli ilustrou uma antiga hist\xF3ria da mitologia grega sobre o nascimento de V\xEAnus, usando muita fantasia, ondas e flores voando no vento.",
+    curiosidade: "Olhe para as ondas do mar no quadro: elas parecem pequenos 'V' desenhados na \xE1gua, quase como ilustra\xE7\xF5es de livro infantil!",
+    perguntaCandinho: "Que detalhes da paisagem (como a concha, o vento e as flores) fazem essa cena parecer m\xE1gica?",
+    atividade: "Invente um personagem fant\xE1stico da natureza (como o guardi\xE3o da chuva ou das estrelas) e desenhe o lugar m\xE1gico onde ele aparece!"
+  },
+  {
+    id: "uni_criacao_adao",
+    colecao: "Arte Universal",
+    titulo: "A Cria\xE7\xE3o de Ad\xE3o",
+    artista: "Michelangelo",
+    ano: "1508\u20131512",
+    tecnica: "Pintura no teto (afresco)",
+    palavrasChave: ["criacao de adao", "a criacao de adao", "michelangelo capela sistina"],
+    buscaImagem: "The Creation of Adam Michelangelo Sistine Chapel",
+    imagemUrl: "https://i.imgur.com/5pUkwMB.jpeg",
+    creditoImagem: "Michelangelo Buonarroti",
+    fallbackArtistKey: "michelangelo",
+    observacaoInicial: "Olha bem para o meio da imagem: os dois dedos est\xE3o quase, quase se encostando! D\xE1 at\xE9 um suspense, n\xE9?",
+    oQueVemos: "Duas figuras estendendo os bra\xE7os uma para a outra no c\xE9u, deixando s\xF3 um espacinho bem pequeno antes de as pontas dos dedos se tocarem.",
+    oQueConta: "Michelangelo pintou essa cena famosa no teto alt\xEDssimo da Capela Sistina para representar, na tradi\xE7\xE3o crist\xE3, o momento da cria\xE7\xE3o da vida.",
+    curiosidade: "Aquele pequeno espa\xE7o vazio entre os dedos virou um dos detalhes mais famosos do mundo inteiro porque deixa a imagem cheia de expectativa!",
+    perguntaCandinho: "Por que voc\xEA acha que deixar os dedos quase se tocando cria tanta emo\xE7\xE3o na cena?",
+    atividade: "Desenhe duas m\xE3os quase se encostando (de amigos, de um humano e um rob\xF4 ou de dois bichinhos) e conte o que acontece quando elas se tocarem!"
+  },
+  {
+    id: "uni_as_meninas",
+    colecao: "Arte Universal",
+    titulo: "As Meninas",
+    artista: "Diego Vel\xE1zquez",
+    ano: "1656",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["as meninas", "las meninas", "velazquez"],
+    buscaImagem: "Las Meninas Diego Velazquez",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg/960px-Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg",
+    creditoImagem: "Diego Vel\xE1zquez (1656)",
+    observacaoInicial: "Olha l\xE1 no canto esquerdo: o pr\xF3prio pintor se colocou dentro do quadro segurando o pincel! E pra quem ser\xE1 que eles est\xE3o olhando?",
+    oQueVemos: "Uma princesinha rodeada de damas, um cachorrinho cochilando no ch\xE3o, o pintor com uma tela enorme \xE0 esquerda e um espelho brilhante l\xE1 no fundo.",
+    oQueConta: "Vel\xE1zquez fez um truque genial: parece que n\xF3s, que estamos olhando o quadro, estamos bem na frente deles enquanto o pintor nos retrata!",
+    curiosidade: "Tem at\xE9 um espelho pequenininho l\xE1 na parede do fundo refletindo os pais da princesa, como um segredo escondido na pintura!",
+    perguntaCandinho: "Quem voc\xEA imagina que est\xE1 parado bem aqui na frente da tela olhando para essa turma toda?",
+    atividade: "Fa\xE7a um desenho onde voc\xEA aparece l\xE1 dentro segurando o seu l\xE1pis enquanto desenha seus amigos ou sua fam\xEDlia!"
+  },
+  {
+    id: "uni_ronda_noturna",
+    colecao: "Arte Universal",
+    titulo: "A Ronda Noturna",
+    artista: "Rembrandt",
+    ano: "1642",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["a ronda noturna", "ronda noturna", "rembrandt"],
+    buscaImagem: "The Night Watch Rembrandt",
+    imagemUrl: "https://i.imgur.com/pvqxSJq.jpeg",
+    creditoImagem: "Rembrandt van Rijn",
+    fallbackArtistKey: "rembrandt",
+    observacaoInicial: "Quanta gente se mexendo ao mesmo tempo! Repare onde a luz bate mais forte no meio de tanta sombra.",
+    oQueVemos: "Um grande grupo de pessoas caminhando e se preparando junto, com \xE1reas bem escuras e focos de luz iluminando alguns personagens em destaque.",
+    oQueConta: "Em vez de pintar todo mundo paradinho em fila como foto de escola, Rembrandt pintou cada pessoa fazendo uma a\xE7\xE3o diferente, cheia de vida!",
+    curiosidade: "Apesar do nome 'Ronda Noturna', a cena nem era de noite! Com os s\xE9culos a tinta escureceu e todo mundo apelidou ela assim.",
+    perguntaCandinho: "Como a luz no quadro ajuda nossos olhos a escolher quem olhar primeiro num grupo grande?",
+    atividade: "Desenhe uma turma junta (no recreio ou numa aventura) e fa\xE7a uma lanterna ou raio de sol iluminando s\xF3 um personagem!"
+  },
+  {
+    id: "uni_tres_de_maio",
+    colecao: "Arte Universal",
+    titulo: "Os Fuzilamentos de Tr\xEAs de Maio",
+    artista: "Francisco de Goya",
+    ano: "1814",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["tres de maio", "fuzilamentos de tres de maio", "goya"],
+    buscaImagem: "The Third of May 1808 Francisco Goya",
+    imagemUrl: "https://i.imgur.com/8WlovoC.jpeg",
+    creditoImagem: "Francisco de Goya",
+    fallbackArtistKey: "goya",
+    observacaoInicial: "Olha para a camisa branca super iluminada no meio da noite escura! Por que o pintor jogou tanta luz nesse personagem?",
+    oQueVemos: "Uma cena hist\xF3rica noturna com uma lanterna grande no ch\xE3o iluminando pessoas comuns com coragem diante de um momento dif\xEDcil de guerra.",
+    oQueConta: "Goya quis mostrar ao mundo que a guerra traz muita tristeza para pessoas comuns e que devemos sempre valorizar a paz, a justi\xE7a e o cuidado com a vida.",
+    curiosidade: "Diferente de quadros antigos que mostravam guerras como se fossem bonitas, Goya usou a pintura para pedir paz e prote\xE7\xE3o \xE0s pessoas.",
+    perguntaCandinho: "Como um desenho ou pintura pode ajudar todo mundo a lembrar da import\xE2ncia da paz e do respeito?",
+    atividade: "Crie uma imagem bem bonita mostrando paz, acolhimento e cuidado entre as pessoas!"
+  },
+  {
+    id: "uni_girassois",
+    colecao: "Arte Universal",
+    titulo: "Doze Girass\xF3is numa Jarra",
+    artista: "Vincent van Gogh",
+    ano: "1888",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["girassois", "doze girassois", "girassois van gogh", "serie girassois", "girassois de van gogh"],
+    buscaImagem: "Sunflowers Vincent van Gogh 1888",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Vincent_Willem_van_Gogh_127.jpg/960px-Vincent_Willem_van_Gogh_127.jpg",
+    creditoImagem: "Vincent van Gogh (1888)",
+    observacaoInicial: "Quantos tons de amarelo diferentes numa mesma pintura! Alguns girass\xF3is est\xE3o bem abertos e outros est\xE3o descansando...",
+    oQueVemos: "Um vaso simples cheio de girass\xF3is em v\xE1rios jeitos \u2014 uns bem amarelos e abertos, outros mais fechadinhos \u2014 sobre um fundo clarinho.",
+    oQueConta: "Van Gogh amava a cor amarela porque ela lembrava sol, amizade e calor! Ele pintou girass\xF3is para decorar o quarto e receber seu amigo artista.",
+    curiosidade: "Ele pintou v\xE1rias vers\xF5es de vasos de girass\xF3is para testar quantos tons de amarelo conseguia misturar sem deixar tudo igual!",
+    perguntaCandinho: "Se voc\xEA pintasse uma flor super alegre ou uma flor com sono, que cores escolheria para cada uma?",
+    atividade: "Desenhe 3 flores iguais e pinte cada uma com cores diferentes para passar 3 sentimentos diferentes!"
+  },
+  {
+    id: "uni_jardim_delicias",
+    colecao: "Arte Universal",
+    titulo: "O Jardim das Del\xEDcias Terrenas",
+    artista: "Hieronymus Bosch",
+    ano: "Por volta de 1500",
+    tecnica: "Pintura em tr\xEAs pain\xE9is",
+    palavrasChave: ["jardim das delicias", "bosch", "hieronymus bosch"],
+    buscaImagem: "The Garden of Earthly Delights Hieronymus Bosch",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/The_Garden_of_earthly_delights.jpg/960px-The_Garden_of_earthly_delights.jpg",
+    creditoImagem: "Hieronymus Bosch",
+    observacaoInicial: "Uau, tem tanta coisa escondida nesse quadro que parece um jogo gigante de 'Onde Est\xE1?'! O que voc\xEA achou mais curioso?",
+    oQueVemos: "Tr\xEAs pain\xE9is enormes cheios de frutas gigantes, p\xE1ssaros enormes, peixes voadores, fontes m\xE1gicas e centenas de personagens pequenininhos.",
+    oQueConta: "Bosch inventou um jardim gigantesco cheio de imagina\xE7\xE3o e s\xEDmbolos curiosos para fazer as pessoas pensarem sobre o mundo e suas escolhas.",
+    curiosidade: "Voc\xEA pode ficar horas olhando essa obra e sempre vai descobrir uma criatura ou frutinha diferente que n\xE3o tinha visto antes!",
+    perguntaCandinho: "Se voc\xEA pudesse entrar nesse jardim cheio de frutas gigantes e bichos m\xE1gicos, o que procuraria primeiro?",
+    atividade: "Invente um jardim maluco bem grand\xE3o com frutas gigantes, bichos reais e criaturas inventadas por voc\xEA!"
+  },
+  {
+    id: "uni_morte_marat",
+    colecao: "Arte Universal",
+    titulo: "A Morte de Marat",
+    artista: "Jacques-Louis David",
+    ano: "1793",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["morte de marat", "marat david", "jacques louis david"],
+    buscaImagem: "The Death of Marat Jacques Louis David",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Death_of_Marat_by_David.jpg/960px-Death_of_Marat_by_David.jpg",
+    creditoImagem: "Jacques-Louis David (1793)",
+    observacaoInicial: "Repare como quase n\xE3o tem bagun\xE7a na cena \u2014 s\xF3 alguns objetos bem escolhidos, como a carta e a pena de escrever! Por que ser\xE1?",
+    oQueVemos: "Uma figura hist\xF3rica descansando apoiada perto de uma mesa de madeira simples com uma carta na m\xE3o e um tinteiro, iluminada por uma luz suave.",
+    oQueConta: "David mostrou que n\xE3o precisa encher a tela de coisas para contar uma hist\xF3ria forte da Fran\xE7a antiga: poucos objetos bem iluminados j\xE1 dizem muito!",
+    curiosidade: "Os objetos que aparecem pertinho de algu\xE9m num quadro funcionam como pistas de um detetive contando o que aquela pessoa fazia!",
+    perguntaCandinho: "Se uma pintura mostrasse apenas a sua mesa favorita com 3 objetos seus, que objetos contariam a sua hist\xF3ria?",
+    atividade: "Escolha 3 objetos (como um caderno, uma bola e uma fruta) e fa\xE7a um desenho deles contando uma pequena hist\xF3ria sem precisar desenhar pessoas!"
+  },
+  {
+    id: "uni_composicao_5",
+    colecao: "Arte Universal",
+    titulo: "Composi\xE7\xE3o n\xBA 5",
+    artista: "Jackson Pollock",
+    ano: "1948",
+    tecnica: "Tinta escorrida sobre painel",
+    palavrasChave: ["composicao 5", "composicao n\xBA 5", "jackson pollock", "pollock"],
+    buscaImagem: "Jackson Pollock No 5 1948 painting",
+    imagemUrl: "https://upload.wikimedia.org/wikipedia/en/4/4a/No._5%2C_1948.jpg",
+    creditoImagem: "Jackson Pollock (1948)",
+    observacaoInicial: "N\xE3o tem casa, nem \xE1rvore, nem pessoa desenhada \u2014 s\xF3 linhas, pingos e caminhos de tinta! O que esses pingos te lembram?",
+    oQueVemos: "Camadas e mais camadas de respingos, fios e gotas de tinta amarela, marrom, preta e branca entrela\xE7adas como uma grande teia.",
+    oQueConta: "Na arte abstrata, o pintor n\xE3o precisa desenhar nada que a gente reconhe\xE7a; o movimento do corpo, as cores e a energia j\xE1 s\xE3o a pr\xF3pria arte!",
+    curiosidade: "Pollock n\xE3o usava cavalete! Ele colocava a tela gigante no ch\xE3o e ia andando, dan\xE7ando e pingando tinta em volta dela toda!",
+    perguntaCandinho: "Voc\xEA acha que uma pintura sempre precisa mostrar algo que a gente consiga dar nome (tipo um carro ou cachorro), ou pode ser s\xF3 cores e movimento?",
+    atividade: "Fa\xE7a um desenho abstrato super livre s\xF3 com linhas, pontinhos e caminhos coloridos mostrando como seu bra\xE7o se mexeu!"
+  },
+  // =========================================================================
+  // AMPLIAÇÃO — GRANDES MESTRES DA ARTE MUNDIAL (28 NOVAS OBRAS)
+  // =========================================================================
+  {
+    id: "uni_dama_arminho",
+    colecao: "Arte Universal",
+    titulo: "Dama com Arminho",
+    artista: "Leonardo da Vinci",
+    ano: "c. 1489\u20131491",
+    tecnica: "Tinta a \xF3leo sobre madeira",
+    palavrasChave: ["dama com arminho", "dama e o arminho", "arminho leonardo"],
+    buscaImagem: "Lady with an Ermine Leonardo da Vinci",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Lady_with_an_Ermine_-_Leonardo_da_Vinci_%28adjusted_levels%29.jpg/960px-Lady_with_an_Ermine_-_Leonardo_da_Vinci_%28adjusted_levels%29.jpg",
+    creditoImagem: "Leonardo da Vinci",
+    observacaoInicial: "Olha essa mo\xE7a segurando um bichinho branquinho bem fofinho! Pra onde ser\xE1 que os dois est\xE3o olhando juntos?",
+    oQueVemos: "Uma jovem segurando um arminho branco nos bra\xE7os, com a cabe\xE7a virada de ladinho como se tivesse acabado de ouvir um barulho curioso.",
+    oQueConta: "Leonardo observava com muita aten\xE7\xE3o como os bichinhos e as pessoas se mexem \u2014 at\xE9 as patinhas e o pelo do animal parecem macios e vivos!",
+    curiosidade: "O arminho \xE9 um parente pequeno e branquinho da doninha, e Leonardo desenhou at\xE9 os musculozinhos da m\xE3o da mo\xE7a acariciando o bicho!",
+    perguntaCandinho: "O que voc\xEA imagina que chamou a aten\xE7\xE3o da mo\xE7a e do arminho fora do quadro?",
+    atividade: "Desenhe voc\xEA segurando seu bichinho de estima\xE7\xE3o (ou um bichinho inventado!) olhando juntos para alguma surpresa!"
+  },
+  {
+    id: "uni_homem_vitruviano",
+    colecao: "Arte Universal",
+    titulo: "Homem Vitruviano",
+    artista: "Leonardo da Vinci",
+    ano: "c. 1490",
+    tecnica: "Desenho com tinta sobre papel",
+    palavrasChave: ["homem vitruviano", "vitruviano", "leonardo vitruviano"],
+    buscaImagem: "Vitruvian Man Leonardo da Vinci",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Da_Vinci_Vitruve_Luc_Viatour.jpg/960px-Da_Vinci_Vitruve_Luc_Viatour.jpg",
+    creditoImagem: "Leonardo da Vinci",
+    observacaoInicial: "U\xE9, esse desenho parece mostrar um boneco mexendo os bra\xE7os e as pernas bem r\xE1pido dentro de formas geom\xE9tricas! Quantas formas voc\xEA enxerga?",
+    oQueVemos: "Um desenho bem caprichado em papel clarinho mostrando uma pessoa com os bra\xE7os e pernas em duas posi\xE7\xF5es ao mesmo tempo, dentro de um c\xEDrculo e de um quadrado.",
+    oQueConta: "Leonardo gostava de misturar arte e matem\xE1tica para descobrir como as medidas do corpo humano combinam com figuras geom\xE9tricas!",
+    curiosidade: "Ele at\xE9 escrevia anota\xE7\xF5es secretas em volta do desenho de tr\xE1s para frente, como um c\xF3digo que s\xF3 dava para ler usando um espelho!",
+    perguntaCandinho: "Se voc\xEA abrir bem os bra\xE7os como uma estrela, consegue encostar as pontas dos dedos num c\xEDrculo imagin\xE1rio ao seu redor?",
+    atividade: "Desenhe um c\xEDrculo e um quadrado juntos no papel e crie um rob\xF4 ou super-her\xF3i encaixado bem certinho dentro deles!"
+  },
+  {
+    id: "uni_virgem_santa_ana",
+    colecao: "Arte Universal",
+    titulo: "A Virgem e o Menino com Santa Ana",
+    artista: "Leonardo da Vinci",
+    ano: "c. 1503\u20131519",
+    tecnica: "Tinta a \xF3leo sobre madeira",
+    palavrasChave: ["virgem e o menino com santa ana", "santa ana leonardo", "menino com santa ana"],
+    buscaImagem: "The Virgin and Child with Saint Anne Leonardo da Vinci",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Sainte_Anne_Leonard.jpg/960px-Sainte_Anne_Leonard.jpg",
+    creditoImagem: "Leonardo da Vinci",
+    observacaoInicial: "Olha os olhares e os abra\xE7os nessa cena em fam\xEDlia! Todo mundo est\xE1 pertinho e ligado pelo carinho.",
+    oQueVemos: "Uma av\xF3 (Santa Ana), uma m\xE3e (Maria) e o menino Jesus brincando com um cordeirinho branco fofo diante de montanhas azuladas l\xE1 longe.",
+    oQueConta: "Leonardo organizou os tr\xEAs personagens como um grande tri\xE2ngulo cheio de gestos doces para mostrar o cuidado e o amor entre gera\xE7\xF5es de uma fam\xEDlia.",
+    curiosidade: "Repare l\xE1 atr\xE1s: as montanhas ficam cada vez mais azuladas e clarinhas conforme v\xE3o ficando distantes \u2014 um truque de pintura para mostrar que a paisagem \xE9 imensa!",
+    perguntaCandinho: "Como os abra\xE7os e os olhares desse quadro ajudam a sentir o carinho entre eles sem precisar falar nada?",
+    atividade: "Desenhe tr\xEAs pessoas queridas (ou amigos) brincando com um bichinho em frente a montanhas bem longe!"
+  },
+  {
+    id: "uni_david_michelangelo",
+    colecao: "Arte Universal",
+    titulo: "David (m\xE1rmore)",
+    artista: "Michelangelo",
+    ano: "1501\u20131504",
+    tecnica: "Escultura em m\xE1rmore",
+    palavrasChave: ["david michelangelo", "david de michelangelo", "david do michelangelo", "davi michelangelo", "davi de michelangelo", "david marmore", "david de marmore", "estatua david"],
+    buscaImagem: "David Michelangelo sculpture",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/%27David%27_by_Michelangelo_Fir_JBU004.jpg/960px-%27David%27_by_Michelangelo_Fir_JBU004.jpg",
+    creditoImagem: "Michelangelo Buonarroti",
+    observacaoInicial: "Olha o tamanho dessa est\xE1tua de pedra branca e o olhar super concentrado dele! O que voc\xEA acha que ele est\xE1 pensando?",
+    oQueVemos: "Uma escultura enorme de m\xE1rmore branco mostrando o jovem David em p\xE9, olhando firme para o lado como quem vai tomar uma atitude corajosa.",
+    oQueConta: "Michelangelo esculpiu um bloco gigante de pedra branca at\xE9 tirar tudo o que sobrava e revelar um personagem cheio de foco, equil\xEDbrio e coragem.",
+    curiosidade: "A est\xE1tua \xE9 gigante de verdade: tem mais de 5 metros de altura \u2014 quase t\xE3o alta quanto uma girafa adulta!",
+    perguntaCandinho: "Quais detalhes do rosto e das m\xE3os mostram que David est\xE1 bem concentrado antes do grande desafio dele?",
+    atividade: "Com massinha ou argila, tente modelar um personagem em uma pose bem corajosa e equilibrada!"
+  },
+  {
+    id: "uni_pieta_michelangelo",
+    colecao: "Arte Universal",
+    titulo: "Piet\xE0",
+    artista: "Michelangelo",
+    ano: "c. 1498\u20131499",
+    tecnica: "Escultura em m\xE1rmore",
+    palavrasChave: ["pieta", "piet\xE0", "pieta michelangelo"],
+    buscaImagem: "Pieta Michelangelo Vatican",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Pieta_de_Michelangelo_-_Vaticano.jpg/960px-Pieta_de_Michelangelo_-_Vaticano.jpg",
+    creditoImagem: "Michelangelo Buonarroti",
+    observacaoInicial: "Olhe para as dobras da roupa nessa pedra branca... parece at\xE9 tecido macio de verdade, n\xE3o parece?",
+    oQueVemos: "Uma escultura de m\xE1rmore super polido em que Maria acolhe Jesus nos bra\xE7os com muita do\xE7ura, cercada por dobras suaves de pano.",
+    oQueConta: "Michelangelo mostrou que mesmo uma pedra fria e dura pode virar uma cena cheia de abra\xE7o, ternura, cuidado e sentimento.",
+    curiosidade: "Ele tinha apenas cerca de 24 anos quando terminou essa escultura, e poliu tanto o m\xE1rmore que ele chega a brilhar com a luz!",
+    perguntaCandinho: "Como voc\xEA acha que um escultor faz uma pedra bem dura parecer um len\xE7ol cheio de dobras macias?",
+    atividade: "Coloque um pano amassado em cima da mesa e tente desenhar as sombras das dobras dele com l\xE1pis!"
+  },
+  {
+    id: "uni_juizo_final_michelangelo",
+    colecao: "Arte Universal",
+    titulo: "O Ju\xEDzo Final",
+    artista: "Michelangelo",
+    ano: "1536\u20131541",
+    tecnica: "Pintura na parede (afresco)",
+    palavrasChave: ["juizo final", "o juizo final", "michelangelo juizo final"],
+    buscaImagem: "The Last Judgment Michelangelo Sistine Chapel",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Last_Judgement_%28Michelangelo%29.jpg/960px-Last_Judgement_%28Michelangelo%29.jpg",
+    creditoImagem: "Michelangelo Buonarroti",
+    observacaoInicial: "Uau, quantos personagens num pared\xE3o azul gigante! Como seus olhos escolhem por onde come\xE7ar a passear pela pintura?",
+    oQueVemos: "Centenas de figuras flutuando e se movimentando em grupos sobre um fundo azul intenso em uma parede enorme da Capela Sistina.",
+    oQueConta: "Michelangelo organizou dezenas de personagens em poses diferentes como se toda a parede estivesse girando em movimento.",
+    curiosidade: "Para pintar lugares t\xE3o altos por anos seguidos, Michelangelo subia em andaimes alt\xEDssimos e pintava com tintas preparadas direto no reboco \xFAmido da parede!",
+    perguntaCandinho: "Se voc\xEA pintasse uma parede inteira da sua escola com muitos personagens, o que eles estariam fazendo juntos?",
+    atividade: "Desenhe uma grande cena num papel azul cheio de personagens voadores ou flutuando entre nuvens!"
+  },
+  {
+    id: "uni_moises_michelangelo",
+    colecao: "Arte Universal",
+    titulo: "Mois\xE9s",
+    artista: "Michelangelo",
+    ano: "c. 1513\u20131515",
+    tecnica: "Escultura em m\xE1rmore",
+    palavrasChave: ["moises michelangelo", "moises de michelangelo", "moises do michelangelo", "estatua moises", "moises marmore"],
+    buscaImagem: "Moses Michelangelo Rome",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Michelangelo%27s_Moses_%28Rome%29.jpg/960px-Michelangelo%27s_Moses_%28Rome%29.jpg",
+    creditoImagem: "Michelangelo Buonarroti",
+    observacaoInicial: "Repara na barba comprida, nas m\xE3os e na postura desse personagem sentado! Parece que ele est\xE1 prestes a levantar!",
+    oQueVemos: "Uma escultura grandiosa em m\xE1rmore de Mois\xE9s sentado com uma longa barba ondulada, segurando t\xE1buas de pedra e olhando firme para o lado.",
+    oQueConta: "Michelangelo trabalhava cada detalhe dos bra\xE7os e das dobras do manto para dar a impress\xE3o de for\xE7a, sabedoria e movimento at\xE9 quando a est\xE1tua est\xE1 sentada.",
+    curiosidade: "Conta uma hist\xF3ria antiga que, ao terminar o Mois\xE9s t\xE3o perfeito, o pr\xF3prio Michelangelo bateu o martelo de leve no joelho da est\xE1tua e brincou: 'Por que voc\xEA n\xE3o fala?!'",
+    perguntaCandinho: "Que parte dessa escultura faz ela parecer t\xE3o cheia de energia mesmo estando sentada?",
+    atividade: "Sente-se numa cadeira fazendo uma pose de est\xE1tua s\xE1bia e pe\xE7a para algu\xE9m tentar adivinhar o que seu personagem est\xE1 pensando!"
+  },
+  {
+    id: "uni_escola_atenas",
+    colecao: "Arte Universal",
+    titulo: "A Escola de Atenas",
+    artista: "Rafael Sanzio",
+    ano: "c. 1509\u20131511",
+    tecnica: "Pintura na parede (afresco)",
+    palavrasChave: ["escola de atenas", "a escola de atenas", "rafael escola de atenas"],
+    buscaImagem: "The School of Athens Raphael",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/960px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
+    creditoImagem: "Rafael Sanzio",
+    observacaoInicial: "Que pal\xE1cio enorme cheio de arcos e gente estudando junto! Olhe bem l\xE1 no meio: tem duas pessoas conversando enquanto uma aponta para o alto e a outra para o ch\xE3o!",
+    oQueVemos: "Um grande sal\xE3o cheio de fil\xF3sofos, cientistas e artistas antigos conversando, lendo livros, desenhando e medindo o mundo em grupinhos.",
+    oQueConta: "Rafael juntou pensadores famosos da Antiguidade numa grande reuni\xE3o imagin\xE1ria para celebrar a alegria de aprender, perguntar e descobrir ideias novas!",
+    curiosidade: "Rafael at\xE9 desenhou a si mesmo escondidinho l\xE1 na direita usando uma boina escura, espiando quem olha o quadro!",
+    perguntaCandinho: "Se voc\xEA pudesse montar uma reuni\xE3o m\xE1gica na escola convidando 3 pessoas ou personagens super s\xE1bios para conversar, quem voc\xEA chamaria?",
+    atividade: "Desenhe um sal\xE3o gigante com v\xE1rios arcos e coloque seus amigos conversando, lendo, desenhando e inventando coisas juntos!"
+  },
+  {
+    id: "uni_madona_sistina",
+    colecao: "Arte Universal",
+    titulo: "Madona Sistina",
+    artista: "Rafael Sanzio",
+    ano: "c. 1512\u20131513",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["madona sistina", "rafael madona sistina", "anjinhos rafael"],
+    buscaImagem: "Sistine Madonna Raphael",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/RAFAEL_-_Madonna_Sixtina_%28Gem%C3%A4ldegalerie_Alter_Meister%2C_Dresden%2C_1513-14._%C3%93leo_sobre_lienzo%2C_265_x_196_cm%29.jpg/960px-RAFAEL_-_Madonna_Sixtina_%28Gem%C3%A4ldegalerie_Alter_Meister%2C_Dresden%2C_1513-14._%C3%93leo_sobre_lienzo%2C_265_x_196_cm%29.jpg",
+    creditoImagem: "Rafael Sanzio",
+    observacaoInicial: "Olha l\xE1 embaixo na pontinha do quadro! Dois anjinhos apoiaram o queixo na m\xE3o olhando para cima com cara de curiosos!",
+    oQueVemos: "Cortinas verdes abertas dos dois lados como um palco de teatro revelando Maria com o menino Jesus nas nuvens, cercados por personagens e dois anjinhos l\xE1 embaixo.",
+    oQueConta: "Rafael usou cortinas pintadas nos cantos para fazer quem olha o quadro sentir que acabou de abrir uma janela m\xE1gica para o c\xE9u.",
+    curiosidade: "Os dois anjinhos pensativos l\xE1 de baixo ficaram t\xE3o populares que muita gente conhece eles em cadernos, cart\xF5es e camisetas at\xE9 sem saber de onde vieram!",
+    perguntaCandinho: "Qual pedacinho desse quadro chamou seu olhar primeiro: as cortinas, o centro ou os anjinhos l\xE1 embaixo?",
+    atividade: "Desenhe duas cortinas abertas nas laterais do seu papel e coloque l\xE1 no meio a cena mais incr\xEDvel que voc\xEA imaginar!"
+  },
+  {
+    id: "uni_madona_pintassilgo",
+    colecao: "Arte Universal",
+    titulo: "Madona do Pintassilgo",
+    artista: "Rafael Sanzio",
+    ano: "c. 1505\u20131506",
+    tecnica: "Tinta a \xF3leo sobre madeira",
+    palavrasChave: ["madona do pintassilgo", "pintassilgo rafael", "madonna del cardellino"],
+    buscaImagem: "Madonna del Cardellino Raphael",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Raffaello_Sanzio_-_Madonna_del_Cardellino_-_Google_Art_Project.jpg/960px-Raffaello_Sanzio_-_Madonna_del_Cardellino_-_Google_Art_Project.jpg",
+    creditoImagem: "Rafael Sanzio",
+    observacaoInicial: "Olhe bem para as m\xE3os das crian\xE7as no meio da paisagem! Tem um passarinho bem pequenininho escondido ali!",
+    oQueVemos: "Maria sentada num campo tranquilo lendo um livro, enquanto duas crian\xE7as brincam juntas segurando com delicadeza um pequeno passarinho pintassilgo.",
+    oQueConta: "Rafael gostava de pintar cenas ao ar livre cheias de calma e harmonia, colocando pequenos animais e gestos suaves para ajudar a contar hist\xF3rias.",
+    curiosidade: "Antigamente essa pintura sofreu um acidente e quebrou em v\xE1rios peda\xE7os, mas restauradores cuidadosos colaram e recuperaram tudo como um quebra-cabe\xE7a gigante!",
+    perguntaCandinho: "Como um bichinho bem pequeno num desenho consegue virar o segredo principal da cena?",
+    atividade: "Fa\xE7a um desenho de um passeio ao ar livre e esconda um passarinho ou joaninha bem fofinha no meio da cena para algu\xE9m procurar!"
+  },
+  {
+    id: "uni_madona_prado",
+    colecao: "Arte Universal",
+    titulo: "Madona no Prado",
+    artista: "Rafael Sanzio",
+    ano: "c. 1505\u20131506",
+    tecnica: "Tinta a \xF3leo sobre madeira",
+    palavrasChave: ["madona no prado", "madonna del prato", "madonna of the meadow"],
+    buscaImagem: "Madonna of the Meadow Raphael",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Raphael_-_Madonna_in_the_Meadow_-_Google_Art_Project.jpg/960px-Raphael_-_Madonna_in_the_Meadow_-_Google_Art_Project.jpg",
+    creditoImagem: "Rafael Sanzio",
+    observacaoInicial: "Repara no manto vermelho e azul e no jeitinho calmo do campo atr\xE1s! Essa pintura passa uma sensa\xE7\xE3o de paz, n\xE9?",
+    oQueVemos: "Maria sentada sobre a grama verdinha observando duas crian\xE7as brincarem juntinhas, com um lago calmo e montanhas suaves ao fundo.",
+    oQueConta: "Rafael organizou os tr\xEAs personagens formando um tri\xE2ngulo bem equilibrado, o que deixa a pintura super tranquila e gostosa de olhar.",
+    curiosidade: "Pintores do Renascimento adoravam organizar cenas em forma de tri\xE2ngulo ou pir\xE2mide porque nossos olhos acham essa forma muito est\xE1vel e harmoniosa!",
+    perguntaCandinho: "Quais cores e elementos da natureza nessa pintura fazem o lugar parecer bem calmo e tranquilo?",
+    atividade: "Desenhe uma cena tranquila no parque ou campo organizando os personagens em forma de tri\xE2ngulo!"
+  },
+  {
+    id: "uni_baldassare_castiglione",
+    colecao: "Arte Universal",
+    titulo: "Retrato de Baldassare Castiglione",
+    artista: "Rafael Sanzio",
+    ano: "c. 1514\u20131515",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["baldassare castiglione", "retrato castiglione", "castiglione rafael"],
+    buscaImagem: "Portrait of Baldassare Castiglione Raphael",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Baldassare_Castiglione%2C_by_Raffaello_Sanzio%2C_from_C2RMF_retouched.jpg/960px-Baldassare_Castiglione%2C_by_Raffaello_Sanzio%2C_from_C2RMF_retouched.jpg",
+    creditoImagem: "Rafael Sanzio",
+    observacaoInicial: "Olha para os olhos claros e para o chap\xE9u fofinho desse senhor! Parece que ele est\xE1 prestes a conversar com a gente com educa\xE7\xE3o, n\xE9?",
+    oQueVemos: "Um retrato bem pr\xF3ximo de um homem vestindo casaco cinza macio e chap\xE9u escuro, olhando diretamente com calma e simpatia para quem observa o quadro.",
+    oQueConta: "Sem precisar de objetos ou castelos atr\xE1s, Rafael usou s\xF3 o olhar tranquilo e os tons suaves da roupa para mostrar a personalidade gentil do amigo dele.",
+    curiosidade: "Baldassare era muito amigo do pintor Rafael e escreveu um livro famoso contando hist\xF3rias daquela \xE9poca!",
+    perguntaCandinho: "O que o jeitinho do olhar e o meio sorriso desse homem fazem voc\xEA imaginar sobre como ele era?",
+    atividade: "Fa\xE7a um retrato de algu\xE9m que voc\xEA admira usando cores suaves e mostrando pelo olhar como essa pessoa \xE9 gentil!"
+  },
+  {
+    id: "uni_david_donatello",
+    colecao: "Arte Universal",
+    titulo: "David (bronze)",
+    artista: "Donatello",
+    ano: "c. 1440",
+    tecnica: "Escultura em bronze",
+    palavrasChave: ["david donatello", "david de donatello", "david do donatello", "davi donatello", "davi de donatello", "david bronze", "david de bronze", "donatello david"],
+    buscaImagem: "David Donatello bronze sculpture",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Donatello%2C_David%2C_bronze%2C_1435-40%2C_Florence%2C_Bargello%2C_detail.jpg/960px-Donatello%2C_David%2C_bronze%2C_1435-40%2C_Florence%2C_Bargello%2C_detail.jpg",
+    creditoImagem: "Donatello",
+    observacaoInicial: "Olha esse chap\xE9u de palha ou metal enfeitado com folhas em cima da cabe\xE7a dessa est\xE1tua de bronze brilhante!",
+    oQueVemos: "Uma est\xE1tua de bronze escuro e brilhante do jovem pastor David usando um chap\xE9u cheio de folhas e botinhas, apoiado tranquilo depois de vencer um gigante.",
+    oQueConta: "Diferente do David de m\xE1rmore que est\xE1 se preparando antes da luta, Donatello esculpiu um David mais jovem e sereno depois que tudo j\xE1 deu certo!",
+    curiosidade: "Essa foi uma das primeiras grandes esculturas feitas em bronze para ficar em p\xE9 sozinha e poder ser admirada por todos os lados!",
+    perguntaCandinho: "Como a pose tranquila de m\xE3o na cintura ajuda a mostrar que o personagem est\xE1 confiante?",
+    atividade: "Desenhe um chap\xE9u bem estiloso e criativo para um personagem heroico inventado por voc\xEA!"
+  },
+  {
+    id: "uni_sao_jorge_donatello",
+    colecao: "Arte Universal",
+    titulo: "S\xE3o Jorge",
+    artista: "Donatello",
+    ano: "c. 1415\u20131417",
+    tecnica: "Escultura em m\xE1rmore",
+    palavrasChave: ["sao jorge donatello", "sao jorge de donatello", "sao jorge do donatello", "estatua sao jorge", "saint george donatello"],
+    buscaImagem: "Saint George Donatello",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/St._Georg%2C_Donatello%2C_1416-17%2C_Bargello_Florenz-01.jpg/960px-St._Georg%2C_Donatello%2C_1416-17%2C_Bargello_Florenz-01.jpg",
+    creditoImagem: "Donatello",
+    observacaoInicial: "Repare no escudo grande na frente e nos olhos bem atentos desse cavaleiro de pedra! Parece at\xE9 que ele vai dar um passo!",
+    oQueVemos: "Uma est\xE1tua de m\xE1rmore de S\xE3o Jorge vestindo armadura, segurando um escudo grande apoiado no ch\xE3o e olhando firme para a frente.",
+    oQueConta: "Donatello quis fazer uma est\xE1tua que n\xE3o parecesse durona feito boneco parado, e sim alerta como um guardi\xE3o pronto para proteger os amigos.",
+    curiosidade: "Na base embaixo da est\xE1tua, Donatello ainda esculpiu uma cena pequenininha em pedra contando a hist\xF3ria famosa de S\xE3o Jorge enfrentando um drag\xE3o!",
+    perguntaCandinho: "O que faz essa est\xE1tua parada parecer que est\xE1 alerta e pronta para se mexer?",
+    atividade: "Desenhe um escudo super criativo decorado com s\xEDmbolos que representem coragem, amizade e prote\xE7\xE3o!"
+  },
+  {
+    id: "uni_gattamelata_donatello",
+    colecao: "Arte Universal",
+    titulo: "Monumento equestre a Gattamelata",
+    artista: "Donatello",
+    ano: "c. 1447\u20131453",
+    tecnica: "Escultura em bronze",
+    palavrasChave: ["gattamelata", "monumento equestre", "cavalo donatello"],
+    buscaImagem: "Equestrian statue of Gattamelata Donatello",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Statue_of_Gattamelata_by_Donatello_-_Padua_2016_%282%29.jpg/960px-Statue_of_Gattamelata_by_Donatello_-_Padua_2016_%282%29.jpg",
+    creditoImagem: "Donatello",
+    observacaoInicial: "Olha essa est\xE1tua enorme de bronze bem no meio de uma pra\xE7a aberta! Repare na pata do cavalo apoiada numa bolinha!",
+    oQueVemos: "Uma grande escultura de bronze mostrando um comandante montado em um cavalo forte, com uma das patas dianteiras apoiada sobre uma esfera.",
+    oQueConta: "Donatello criou essa escultura gigantesca para ficar ao ar livre numa pra\xE7a da It\xE1lia, inspirada nas antigas est\xE1tuas romanas a cavalo.",
+    curiosidade: "Sabe por que o cavalo tem uma bola debaixo da pata levantada? Ela ajuda a equilibrar o peso gigante do bronze para a est\xE1tua ficar bem firme!",
+    perguntaCandinho: "O que muda quando a gente v\xEA uma escultura gigante numa pra\xE7a da cidade em vez de dentro de um museu?",
+    atividade: "Desenhe uma est\xE1tua divertida que voc\xEA gostaria de colocar no meio da pra\xE7a do seu bairro!"
+  },
+  {
+    id: "uni_madalena_donatello",
+    colecao: "Arte Universal",
+    titulo: "Madalena Penitente",
+    artista: "Donatello",
+    ano: "c. 1453\u20131455",
+    tecnica: "Escultura em madeira",
+    palavrasChave: ["madalena penitente", "donatello madalena", "penitent magdalene"],
+    buscaImagem: "Penitent Magdalene Donatello",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Donatello%2C_maria_maddalena_02.JPG/960px-Donatello%2C_maria_maddalena_02.JPG",
+    creditoImagem: "Donatello",
+    observacaoInicial: "Essa escultura n\xE3o \xE9 de m\xE1rmore liso nem de bronze brilhante \u2014 ela foi talhada em madeira! Veja a textura cheia de linhas!",
+    oQueVemos: "Uma escultura feita de madeira entalhada mostrando uma figura com cabelos muito compridos, textura marcada e express\xE3o cheia de sentimento.",
+    oQueConta: "Donatello mostrou que a arte n\xE3o precisa deixar tudo lisinho e igual: usar madeira entalhada ajuda a passar verdade, humildade e emo\xE7\xE3o profunda.",
+    curiosidade: "Quando a madeira recebe luz de lado, cada risquinho feito pelo cinzel cria sombras que deixam o rosto ainda mais expressivo!",
+    perguntaCandinho: "Qual voc\xEA acha mais legal: fazer uma obra bem lisinha ou cheia de texturas que parecem tronco de \xE1rvore?",
+    atividade: "Pegue uma folha de papel, coloque por cima de uma folha de \xE1rvore ou madeira e passe o giz de cera deitado para capturar a textura!"
+  },
+  {
+    id: "uni_banquete_herodes_donatello",
+    colecao: "Arte Universal",
+    titulo: "O Banquete de Herodes",
+    artista: "Donatello",
+    ano: "c. 1423\u20131427",
+    tecnica: "Relevo em bronze",
+    palavrasChave: ["banquete de herodes", "o banquete de herodes", "donatello relevo"],
+    buscaImagem: "The Feast of Herod Donatello",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Baptismal_font_of_the_Siena_Baptistry_la-test_battista_presenta.jpg/960px-Baptismal_font_of_the_Siena_Baptistry_la-test_battista_presenta.jpg",
+    creditoImagem: "Donatello",
+    observacaoInicial: "Parece uma plaquinha de metal, mas olha quanta profundidade tem l\xE1 dentro \u2014 tem at\xE9 salas l\xE1 atr\xE1s com gente tocando m\xFAsica!",
+    oQueVemos: "Uma placa esculpida em relevo de bronze com v\xE1rios arcos enfileirados que v\xE3o ficando menores l\xE1 no fundo, mostrando personagens na frente e m\xFAsicos l\xE1 longe.",
+    oQueConta: "Donatello inventou um jeito esperto de dar sensa\xE7\xE3o de espa\xE7o longe dentro de um relevo bem rasinho no metal, como se a placa virasse um corredor fundo!",
+    curiosidade: "Na frente os relevos saltam mais para fora da placa e l\xE1 atr\xE1s s\xE3o quase risquinhos fininhos \u2014 assim o c\xE9rebro enxerga profundidade como numa pintura!",
+    perguntaCandinho: "Como voc\xEA consegue fazer uma coisa num desenho parecer bem pertinho e outra l\xE1 bem longe?",
+    atividade: "Desenhe uma rua ou corredor de portas diminuindo de tamanho l\xE1 para o fundo, com algu\xE9m bem grande na frente e algu\xE9m pequenininho atr\xE1s!"
+  },
+  {
+    id: "uni_impressao_nascer_sol",
+    colecao: "Arte Universal",
+    titulo: "Impress\xE3o, Nascer do Sol",
+    artista: "Claude Monet",
+    ano: "1872",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["impressao nascer do sol", "nascer do sol monet", "impression sunrise"],
+    buscaImagem: "Impression Sunrise Claude Monet",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/960px-Monet_-_Impression%2C_Sunrise.jpg",
+    creditoImagem: "Claude Monet (1872)",
+    observacaoInicial: "Olha essa bolinha laranja brilhando no meio da n\xE9voa azulzinha da manh\xE3! E repara nos tracinhos na \xE1gua...",
+    oQueVemos: "Um porto calmo de manh\xE3zinha cheio de n\xE9voa azul-acinzentada, barquinhos escuros desenhados com poucos tra\xE7os e um sol laranja refletido na \xE1gua.",
+    oQueConta: "Monet pintou r\xE1pido ao ar livre para guardar a sensa\xE7\xE3o daquele minutinho m\xE1gico do amanhecer antes da luz mudar!",
+    curiosidade: "Foi por causa do t\xEDtulo desse quadro ('Impress\xE3o, Nascer do Sol') que esse jeito livre de pintar ganhou o nome famoso de Impressionismo!",
+    perguntaCandinho: "Se voc\xEA fechar os olhos e tentar lembrar do p\xF4r do sol ou do amanhecer, que duas cores v\xEAm mais r\xE1pido \xE0 sua cabe\xE7a?",
+    atividade: "Pinte um amanhecer usando pinceladas curtinhas ou risquinhos de giz sem fazer contornos pretos!"
+  },
+  {
+    id: "uni_nenufares_monet",
+    colecao: "Arte Universal",
+    titulo: "Nen\xFAfares (s\xE9rie)",
+    artista: "Claude Monet",
+    ano: "1890\u20131920",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["nenufares monet", "nenufares de monet", "nenufares do monet", "serie nenufares", "water lilies monet"],
+    buscaImagem: "Water Lilies Claude Monet",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Reflections_of_Clouds_on_the_Water-Lily_Pond.jpg/960px-Reflections_of_Clouds_on_the_Water-Lily_Pond.jpg",
+    creditoImagem: "Claude Monet",
+    observacaoInicial: "Onde termina a \xE1gua do lago e onde come\xE7a o reflexo das nuvens e das flores?! Parece um tapete m\xE1gico flutuante!",
+    oQueVemos: "Um lago gigante cheio de folhas redondas e flores aqu\xE1ticas coloridas misturadas com reflexos do c\xE9u, das nuvens e das \xE1rvores.",
+    oQueConta: "Monet pintou dezenas de quadros enormes do jardim aqu\xE1tico dele para mostrar que at\xE9 um pedacinho de lago pode ter um universo inteiro de cores.",
+    curiosidade: "Algumas telas de Nen\xFAfares s\xE3o t\xE3o enormes que cobrem paredes inteiras curvadas em museus, para a gente se sentir mergulhado dentro do lago!",
+    perguntaCandinho: "Que cores escondidas voc\xEA j\xE1 reparou dentro de uma po\xE7a d'\xE1gua ou piscina quando bate sol e nuvem?",
+    atividade: "Fa\xE7a um desenho bem colorido s\xF3 com flores flutuantes e manchas de reflexos de nuvens na \xE1gua!"
+  },
+  {
+    id: "uni_montes_feno_monet",
+    colecao: "Arte Universal",
+    titulo: "Montes de Feno (s\xE9rie)",
+    artista: "Claude Monet",
+    ano: "1890\u20131891",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["montes de feno", "montes de feno monet", "haystacks monet"],
+    buscaImagem: "Haystacks Claude Monet",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Claude_Monet_-_Stacks_of_Wheat_%28End_of_Summer%29_-_1985.1103_-_Art_Institute_of_Chicago.jpg/960px-Claude_Monet_-_Stacks_of_Wheat_%28End_of_Summer%29_-_1985.1103_-_Art_Institute_of_Chicago.jpg",
+    creditoImagem: "Claude Monet (Art Institute of Chicago)",
+    observacaoInicial: "Sabia que Monet pintou o MESMO montinho de palha mais de vinte vezes?! Por que ser\xE1 que cada quadro ficou de uma cor totalmente diferente?",
+    oQueVemos: "Grandes montes dourados e rosados de feno em um campo aberto, banhados por sombras azuladas e luz quente do sol.",
+    oQueConta: "O pintor queria provar que nada tem uma cor s\xF3 parada: de manh\xE3 o feno parecia dourado, \xE0 tarde ficava alaranjado e no frio ganhava tons de azul e roxo!",
+    curiosidade: "Ele carregava v\xE1rios quadros diferentes ao mesmo tempo para o campo e trocava de tela r\xE1pido toda vez que o sol andava no c\xE9u!",
+    perguntaCandinho: "Voc\xEA j\xE1 reparou que a parede branca do seu quarto muda de cor quando acende a luz ou fecha a cortina?",
+    atividade: "Escolha um brinquedo simples e desenhe ele duas vezes: uma vez com cores quentes de sol e outra com cores frias de noite!"
+  },
+  {
+    id: "uni_catedral_rouen_monet",
+    colecao: "Arte Universal",
+    titulo: "Catedral de Rouen (s\xE9rie)",
+    artista: "Claude Monet",
+    ano: "1892\u20131894",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["catedral de rouen", "catedral monet", "rouen cathedral monet"],
+    buscaImagem: "Rouen Cathedral Claude Monet",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/RouenCathedral_Monet_1894.jpg/960px-RouenCathedral_Monet_1894.jpg",
+    creditoImagem: "Claude Monet (1894)",
+    observacaoInicial: "A parede dessa igreja parece feita de algod\xE3o doce colorido ou pedrinhas brilhantes de tinta! O que a luz do dia fez na pedra?",
+    oQueVemos: "A fachada alt\xEDssima e cheia de torres e janelas da Catedral de Rouen pintada com pinceladas grossas em tons de azul, amarelo, creme e sombra.",
+    oQueConta: "Monet olhou para a mesma parede de pedra gigante de manh\xE3, ao meio-dia e no p\xF4r do sol para mostrar como a luz transforma at\xE9 um pr\xE9dio bem pesado!",
+    curiosidade: "Ele pintou mais de 30 vers\xF5es diferentes da mesma fachada da catedral da janela de um quartinho bem em frente!",
+    perguntaCandinho: "Se voc\xEA pintasse a frente da sua escola de manh\xE3 bem cedinho e depois no fim da tarde, qual cor usaria mais em cada hora?",
+    atividade: "Desenhe a frente de uma casa ou escola bem grandona usando s\xF3 pontinhos e risquinhos coloridos no lugar de linhas retas!"
+  },
+  {
+    id: "uni_quarto_arles_vangogh",
+    colecao: "Arte Universal",
+    titulo: "O Quarto em Arles",
+    artista: "Vincent van Gogh",
+    ano: "1888",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["quarto em arles", "o quarto em arles", "quarto van gogh"],
+    buscaImagem: "Bedroom in Arles Vincent van Gogh",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg/960px-Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg",
+    creditoImagem: "Vincent van Gogh (1888)",
+    observacaoInicial: "Olha esse quartinho bem colorido! Tem cama amarela, paredes azuis, cadeiras e quadros na parede... O que voc\xEA acha mais aconchegante nele?",
+    oQueVemos: "Um quarto simples visto de frente com cama de madeira amarela e cobertor vermelho vivo, paredes azul-claras, duas cadeiras, janela e quadrinhos pendurados.",
+    oQueConta: "Van Gogh pintou seu pr\xF3prio quarto na Casa Amarela usando cores fortes e alegres porque queria que o quadro passasse descanso e acolhimento.",
+    curiosidade: "Ele gostou tanto dessa pintura que pintou tr\xEAs vers\xF5es diferentes do mesmo quarto! E repare nas linhas da parede: elas parecem um pouquinho tortinhas de prop\xF3sito!",
+    perguntaCandinho: "Se voc\xEA pintasse o seu quarto com cores bem fortes para mostrar como se sente nele, que cores escolheria?",
+    atividade: "Desenhe o seu quarto (ou um quarto dos sonhos!) com as suas cores favoritas e dois quadros inventados na parede!"
+  },
+  {
+    id: "uni_comedores_batatas_vangogh",
+    colecao: "Arte Universal",
+    titulo: "Os Comedores de Batatas",
+    artista: "Vincent van Gogh",
+    ano: "1885",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["comedores de batatas", "os comedores de batatas", "van gogh batatas"],
+    buscaImagem: "The Potato Eaters Vincent van Gogh",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/De_aardappeleters_-_s0005V1962_-_Van_Gogh_Museum.jpg/960px-De_aardappeleters_-_s0005V1962_-_Van_Gogh_Museum.jpg",
+    creditoImagem: "Vincent van Gogh (1885)",
+    observacaoInicial: "Uau, esse quadro do Van Gogh quase n\xE3o tem amarelo nem azul claro \u2014 \xE9 todo escurinho, iluminado s\xF3 por uma l\xE2mpada em cima da mesa!",
+    oQueVemos: "Cinco pessoas de uma fam\xEDlia trabalhadora sentadas bem juntinhas ao redor de uma mesa simples dividindo batatas quentes e caf\xE9 sob a luz de um lampi\xE3o.",
+    oQueConta: "Antes de fazer pinturas super coloridas, Van Gogh pintou com tons de terra para mostrar o valor de quem trabalha duro no campo e compartilha a comida em fam\xEDlia.",
+    curiosidade: "Ele fez dezenas de desenhos s\xF3 das m\xE3os e dos rostos antes de pintar o quadro final, porque queria mostrar carinho e respeito por cada trabalhador!",
+    perguntaCandinho: "Onde est\xE1 a luz mais forte dessa cena e o que ela ilumina bem no meio da fam\xEDlia?",
+    atividade: "Desenhe sua fam\xEDlia ou amigos reunidos \xE0 mesa iluminados por uma \xFAnica lumin\xE1ria bem quentinha no meio!"
+  },
+  {
+    id: "uni_campo_trigo_corvos_vangogh",
+    colecao: "Arte Universal",
+    titulo: "Campo de Trigo com Corvos",
+    artista: "Vincent van Gogh",
+    ano: "1890",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["campo de trigo com corvos", "campo de trigo van gogh", "corvos van gogh"],
+    buscaImagem: "Wheatfield with Crows Vincent van Gogh",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Korenveld_met_kraaien_-_s0149V1962_-_Van_Gogh_Museum.jpg/960px-Korenveld_met_kraaien_-_s0149V1962_-_Van_Gogh_Museum.jpg",
+    creditoImagem: "Vincent van Gogh (1890)",
+    observacaoInicial: "Olha esses tr\xEAs caminhos de terra atravessando o campo amarelo gigante e os passarinhos pretos voando sobre o azul forte!",
+    oQueVemos: "Um mar de trigo amarelo balan\xE7ando ao vento com tr\xEAs caminhos vermelhos e verdes que se separam, p\xE1ssaros escuros voando e um c\xE9u azul bem fundo.",
+    oQueConta: "As pinceladas curtas e cheias de energia fazem nossos olhos passearem r\xE1pido pelos caminhos e sentirem o vento passando pelo campo todo.",
+    curiosidade: "Voc\xEA pode ouvir o som do vento s\xF3 de olhar? Cada tracinho de amarelo parece uma plantinha de trigo se mexendo junto!",
+    perguntaCandinho: "Para qual dos tr\xEAs caminhos do quadro voc\xEA iria caminhar primeiro e o que imagina encontrar depois da curva?",
+    atividade: "Desenhe um campo bem grand\xE3o cheio de tracinhos coloridos balan\xE7ando com o vento e passarinhos voando no c\xE9u!"
+  },
+  {
+    id: "uni_demoiselles_avignon",
+    colecao: "Arte Universal",
+    titulo: "Les Demoiselles d\u2019Avignon",
+    artista: "Pablo Picasso",
+    ano: "1907",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["demoiselles d avignon", "les demoiselles", "picasso avignon"],
+    buscaImagem: "Les Demoiselles d Avignon Pablo Picasso",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4c/Les_Demoiselles_d%27Avignon.jpg/960px-Les_Demoiselles_d%27Avignon.jpg",
+    creditoImagem: "Pablo Picasso (1907)",
+    observacaoInicial: "Olha os rostos e os \xE2ngulos bem pontudos! Parece que Picasso montou as pessoas usando pedacinhos geom\xE9tricos e m\xE1scaras diferentes!",
+    oQueVemos: "Cinco personagens desenhados com formas angulosas, tri\xE2ngulos, losangos e rostos estilizados inspirados em esculturas antigas e m\xE1scaras africanas.",
+    oQueConta: "Picasso mostrou que uma pintura n\xE3o precisa imitar uma fotografia certinha: podemos desmontar e remontar formas para criar um jeito novo de olhar!",
+    curiosidade: "Essa obra mudou tanto a arte que ajudou a come\xE7ar o Cubismo \u2014 e at\xE9 hoje artistas e ilustradores de desenhos animados brincam com rostos geom\xE9tricos assim!",
+    perguntaCandinho: "Como seria desenhar um rosto mostrando os olhos de frente e o nariz de lado tudo ao mesmo tempo?",
+    atividade: "Recorte peda\xE7os de papel colorido em tri\xE2ngulos e quadrados e monte um rosto super divertido estilo quebra-cabe\xE7a!"
+  },
+  {
+    id: "uni_velho_guitarrista",
+    colecao: "Arte Universal",
+    titulo: "O Velho Guitarrista",
+    artista: "Pablo Picasso",
+    ano: "1903\u20131904",
+    tecnica: "Tinta a \xF3leo sobre madeira",
+    palavrasChave: ["velho guitarrista", "o velho guitarrista", "fase azul picasso"],
+    buscaImagem: "The Old Guitarist Pablo Picasso",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/en/thumb/b/bc/Old_guitarist_chicago.jpg/960px-Old_guitarist_chicago.jpg",
+    creditoImagem: "Pablo Picasso (1903\u20131904)",
+    observacaoInicial: "Quase o quadro inteirinho \xE9 pintado de azul \u2014 menos o viol\xE3o marronzinho bem no meio! Por que ser\xE1 que s\xF3 o viol\xE3o mudou de cor?",
+    oQueVemos: "Um senhor magrinho e curvado tocando um viol\xE3o marrom, enquanto suas roupas, pele e o fundo inteiro est\xE3o mergulhados em v\xE1rios tons de azul.",
+    oQueConta: "Picasso passou por um tempo em que usava muito a cor azul para criar quadros quietinhos e cheios de sentimento \u2014 era a famosa Fase Azul dele!",
+    curiosidade: "Mesmo com tantos tons frios de azul ao redor, o viol\xE3o marrom quentinho lembra que a m\xFAsica traz companhia e esperan\xE7a!",
+    perguntaCandinho: "Quando voc\xEA quer desenhar um momento bem calminho ou silencioso, qual cor escolheria para pintar tudo?",
+    atividade: "Escolha UMA \xFAnica cor (azul, verde ou roxo) e tente desenhar um m\xFAsico tocando um instrumento s\xF3 usando tons clarinhos e escuros dessa cor!"
+  },
+  {
+    id: "uni_menina_espelho",
+    colecao: "Arte Universal",
+    titulo: "Menina diante do Espelho",
+    artista: "Pablo Picasso",
+    ano: "1932",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["menina diante do espelho", "garota diante do espelho", "girl before a mirror"],
+    buscaImagem: "Girl before a Mirror Pablo Picasso",
+    imagemUrl: "https://upload.wikimedia.org/wikipedia/en/6/60/GirlBeforeAMirror.jpg",
+    creditoImagem: "Pablo Picasso (1932)",
+    observacaoInicial: "Olha para os dois lados dessa imagem: a menina olha no espelho, mas o reflexo do outro lado \xE9 todo diferente e cheio de cores!",
+    oQueVemos: "Uma mo\xE7a colorida observando a si mesma diante de um espelho oval, onde o reflexo aparece com formas curvas e cores novas em frente a um papel de parede estampado.",
+    oQueConta: "Picasso brincou com a ideia de que quando nos olhamos no espelho n\xE3o vemos s\xF3 o rosto de fora \u2014 vemos tamb\xE9m nossos sonhos, imagina\xE7\xE3o e sentimentos de dentro!",
+    curiosidade: "Olhe bem para o rosto da menina: metade \xE9 clarinho de frente e a outra metade est\xE1 de lado e toda colorida ao mesmo tempo!",
+    perguntaCandinho: "Se um espelho m\xE1gico mostrasse como voc\xEA est\xE1 se sentindo por dentro hoje, que cores e formas apareceriam nele?",
+    atividade: "Desenhe uma moldura de espelho no meio da folha: de um lado desenhe voc\xEA e do outro desenhe um reflexo m\xE1gico cheio de cores e estrelas!"
+  },
+  {
+    id: "uni_tres_musicos",
+    colecao: "Arte Universal",
+    titulo: "Tr\xEAs M\xFAsicos",
+    artista: "Pablo Picasso",
+    ano: "1921",
+    tecnica: "Tinta a \xF3leo sobre tela",
+    palavrasChave: ["tres musicos", "tr\xEAs m\xFAsicos", "three musicians picasso"],
+    buscaImagem: "Three Musicians Pablo Picasso 1921",
+    imagemUrl: "https://thumb.wikimedia.org/wikipedia/en/thumb/d/d1/Picasso_three_musicians_moma_2006.jpg/960px-Picasso_three_musicians_moma_2006.jpg",
+    creditoImagem: "Pablo Picasso (1921)",
+    observacaoInicial: "Parece uma colagem de papel colorido gigante! Quantos instrumentos musicais e at\xE9 um cachorrinho escondido voc\xEA consegue achar?",
+    oQueVemos: "Tr\xEAs m\xFAsicos fantasiados (um com clarinete, outro com viol\xE3o e outro segurando partituras musicais) montados como formas geom\xE9tricas coloridas de quebra-cabe\xE7a, com um cachorrinho embaixo da mesa!",
+    oQueConta: "Mesmo usando tinta a \xF3leo, Picasso imitou peda\xE7os de papel recortado para mostrar uma banda divertida cheia de ritmo e formas geom\xE9tricas!",
+    curiosidade: "Tem um cachorrinho escondido bem embaixo das pernas deles \u2014 quase ningu\xE9m percebe na primeira olhada! Voc\xEA achou o rabo dele l\xE1 na esquerda?",
+    perguntaCandinho: "Quais formas geom\xE9tricas (tri\xE2ngulos, quadrados, ret\xE2ngulos) voc\xEA achou nos chap\xE9us e nas roupas dos m\xFAsicos?",
+    atividade: "Desenhe uma banda musical super animada montando os m\xFAsicos e os instrumentos s\xF3 com quadrados, tri\xE2ngulos e c\xEDrculos!"
+  }
+];
+function normalizarObra(texto) {
+  return (texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\w\s]/g, " ").replace(/\s+/g, " ").trim();
+}
+function encontrarObraNaBiblioteca(mensagem, obraId) {
+  if (obraId) {
+    const porId = BIBLIOTECA_OBRAS_CANDINHO.find((o) => o.id === obraId);
+    if (porId) return porId;
+  }
+  const normMsg = normalizarObra(mensagem);
+  if (!normMsg) return null;
+  const pediuLeituraOuObra = /\b(ler|leia|leitura|obra|quadro|pintura|mostra|mostre|explica|explique|detetive|analis\w*|colecao)\b/.test(normMsg);
+  let melhorObra = null;
+  let melhorPontuacao = 0;
+  for (const obra of BIBLIOTECA_OBRAS_CANDINHO) {
+    const normTitulo = normalizarObra(obra.titulo);
+    const normTituloBase = normalizarObra(obra.titulo.replace(/\([^)]*\)/g, " "));
+    const normArtista = normalizarObra(obra.artista);
+    const sobrenomeArtista = normArtista.split(" ").filter((p) => p.length >= 4).slice(-1)[0] || "";
+    if (normTitulo.length >= 6 && normMsg.includes(normTitulo)) {
+      const score = normTitulo.length + 30;
+      if (score > melhorPontuacao) {
+        melhorPontuacao = score;
+        melhorObra = obra;
+      }
+      continue;
+    }
+    if (normTituloBase.length >= 5 && new RegExp(`(?:^|\\s)${normTituloBase}(?:$|\\s)`).test(normMsg) && (normArtista.length >= 5 && normMsg.includes(normArtista) || sobrenomeArtista.length >= 5 && new RegExp(`(?:^|\\s)${sobrenomeArtista}(?:$|\\s)`).test(normMsg))) {
+      const score = normTituloBase.length + 32;
+      if (score > melhorPontuacao) {
+        melhorPontuacao = score;
+        melhorObra = obra;
+      }
+      continue;
+    }
+    for (const kw of obra.palavrasChave) {
+      const nKw = normalizarObra(kw);
+      if (!nKw) continue;
+      if ((nKw === "mulher" || nKw === "etnias" || nKw === "samba") && !pediuLeituraOuObra) {
+        continue;
+      }
+      const regex = new RegExp(`(?:^|\\s)${nKw}(?:$|\\s)`);
+      if (regex.test(normMsg) || nKw.length >= 8 && normMsg.includes(nKw)) {
+        const score = nKw.length + 20;
+        if (score > melhorPontuacao) {
+          melhorPontuacao = score;
+          melhorObra = obra;
+        }
+      }
+    }
+    if (pediuLeituraOuObra && normArtista.length >= 6 && normMsg.includes(normArtista)) {
+      const score = normArtista.length + 10;
+      if (score > melhorPontuacao) {
+        melhorPontuacao = score;
+        melhorObra = obra;
+      }
+    }
+  }
+  return melhorObra;
+}
+function formatarGuiaObraParaPrompt(obra) {
+  const linhas = [
+    `OBRA SELECIONADA PARA LEITURA COM A CRIAN\xC7A:`,
+    `- T\xEDtulo: ${obra.titulo}`,
+    `- Artista: ${obra.artista} (${obra.ano}) \u2014 Cole\xE7\xE3o: ${obra.colecao}`,
+    `- T\xE9cnica / Linguagem: ${obra.tecnica}`,
+    `- Convite inicial: ${obra.observacaoInicial}`,
+    `- O que vemos na cena: ${obra.oQueVemos}`,
+    `- O que a obra conta: ${obra.oQueConta}`,
+    `- Curiosidade legal: ${obra.curiosidade}`,
+    `- Pergunta para conversar: ${obra.perguntaCandinho}`,
+    `- Ideia de atividade criativa: ${obra.atividade}`
+  ];
+  if (obra.avisoAcervo) {
+    linhas.push(`- Cuidado importante de veracidade: ${obra.avisoAcervo}`);
+  }
+  return linhas.join("\n");
+}
+function formatarRespostaLeituraObraOffline(obra) {
+  return `Que demais! Vamos olhar juntos **${obra.titulo}**, de **${obra.artista}** (${obra.ano})! \u{1F3A8}\u{1F50D}
+
+${obra.observacaoInicial}
+
+\u{1F440} **O que vemos:** ${obra.oQueVemos}
+
+\u2728 **O que ela conta:** ${obra.oQueConta}
+
+\u{1F4A1} **Curiosidade:** ${obra.curiosidade}
+
+\u{1F4AC} **Me conta:** ${obra.perguntaCandinho}`;
+}
+
 // src/utils/candinhoConversation.ts
 var PALAVRAS_EMOCIONAIS = [
   "triste",
@@ -16252,7 +17872,7 @@ function extrairMemoriaConversa(historico, nomeCrianca) {
   }
   return notas.join(" ");
 }
-function normalizarHistoricoParaGemini(historico, mensagemAtual) {
+function normalizarHistoricoParaGemini(historico, mensagemAtual, imagemEnviada) {
   const lista = Array.isArray(historico) ? historico.slice(-16) : [];
   const turnos = [];
   for (const item of lista) {
@@ -16270,19 +17890,38 @@ ${text}`;
       turnos.push({ role, text });
     }
   }
+  const msgAtualTexto = (mensagemAtual || "").trim() || (imagemEnviada ? "Olha essa imagem comigo, Candinho!" : "");
   const ultimo = turnos[turnos.length - 1];
-  if (!ultimo || ultimo.role !== "user" || ultimo.text !== mensagemAtual.trim()) {
+  if (!ultimo || ultimo.role !== "user" || ultimo.text !== msgAtualTexto) {
     if (ultimo && ultimo.role === "user") {
       ultimo.text = `${ultimo.text}
-${mensagemAtual.trim()}`;
+${msgAtualTexto}`.trim();
     } else {
-      turnos.push({ role: "user", text: mensagemAtual.trim() });
+      turnos.push({ role: "user", text: msgAtualTexto });
     }
   }
-  return turnos.map((t) => ({
-    role: t.role,
-    parts: [{ text: t.text }]
-  }));
+  return turnos.map((t, index) => {
+    const isUltimoTurnoUser = index === turnos.length - 1 && t.role === "user";
+    if (isUltimoTurnoUser && imagemEnviada?.base64) {
+      const cleanBase64 = imagemEnviada.base64.includes(",") ? imagemEnviada.base64.split(",")[1] : imagemEnviada.base64;
+      return {
+        role: t.role,
+        parts: [
+          {
+            inlineData: {
+              mimeType: imagemEnviada.mimeType || "image/jpeg",
+              data: cleanBase64
+            }
+          },
+          { text: t.text }
+        ]
+      };
+    }
+    return {
+      role: t.role,
+      parts: [{ text: t.text }]
+    };
+  });
 }
 function resumirContextoCuratorial(localReply, matchedKey) {
   if (!localReply) return "";
@@ -16299,19 +17938,22 @@ function analisarEstadoConversa(input) {
     contextoEmocional,
     localMatchedKey,
     localReply,
-    acabouDeSeApresentar
+    acabouDeSeApresentar,
+    obraSelecionada,
+    imagemEnviada
   } = input;
   const normMsg = normalizarTexto(mensagem);
   const palavras = normMsg.split(/\s+/).filter(Boolean);
   const msgCurta = palavras.length <= 5;
   const correcaoBot = SINAIS_CORRECAO_BOT.some((p) => normMsg.includes(p));
   const ehEmocionalExplicitoAtual = PALAVRAS_EMOCIONAIS.some((p) => normMsg.includes(p));
-  const contemArteOuCultura = Boolean(
+  const contemArteOuCultura = Boolean(obraSelecionada) || Boolean(imagemEnviada) || Boolean(
     localMatchedKey && !["tristeza", "tedio", "raiva", "alegria", "angustia", "ansiedade", "saudacao_nome", "apoio_dificuldade", "piada", "curiosidade"].includes(localMatchedKey)
   ) || SINAIS_ARTE_CULTURA.some((p) => normMsg.includes(p));
   const contemUniversoInfantil = SINAIS_UNIVERSO_INFANTIL.some((p) => normMsg.includes(p));
   const querPiada = /\b(piada|charada|engracado|rir)\b/.test(normMsg);
   const trocaAssunto = SINAIS_TROCA_ASSUNTO.some((p) => normMsg.includes(p));
+  const querLerObraExplicito = /\b(ler|leia|leitura|analis\w*|detetive)\b/.test(normMsg) && /\b(obra|obras|quadro|quadros|pintura|pinturas|imagem|imagens|foto|desenho|arte)\b/.test(normMsg);
   let isEmocional = ehEmocionalExplicitoAtual;
   if (!isEmocional && Boolean(contextoEmocional) && !correcaoBot && !trocaAssunto && !querPiada && !contemArteOuCultura && !contemUniversoInfantil) {
     isEmocional = true;
@@ -16325,11 +17967,21 @@ function analisarEstadoConversa(input) {
       }
     }
   }
-  const sinalDificuldade = !correcaoBot && (SINAIS_CONFUSAO_OU_DIFICULDADE.some((p) => normMsg.includes(p)) || normMsg === "?" || normMsg === "??" || normMsg === "ha" || normMsg === "oi?" || palavras.length <= 3 && (normMsg === "nao sei" || normMsg === "sei la" || normMsg === "dificil"));
+  const sinalDificuldade = !correcaoBot && !imagemEnviada && (SINAIS_CONFUSAO_OU_DIFICULDADE.some((p) => normMsg.includes(p)) || normMsg === "?" || normMsg === "??" || normMsg === "ha" || normMsg === "oi?" || palavras.length <= 3 && (normMsg === "nao sei" || normMsg === "sei la" || normMsg === "dificil"));
   const querAprofundar = SINAIS_APROFUNDAR.some((p) => normMsg.includes(p));
   const isCriacaoTexto = SINAIS_OFICINA.some((p) => normMsg.includes(p));
   const isPerguntaExplicativa = !sinalDificuldade && !correcaoBot && (mensagem.includes("?") || normMsg.startsWith("quem ") || normMsg.startsWith("o que ") || normMsg.startsWith("oq ") || normMsg.startsWith("como ") || normMsg.startsWith("por que") || normMsg.startsWith("porque") || normMsg.startsWith("qual ") || normMsg.startsWith("quais ") || normMsg.startsWith("onde ") || normMsg.startsWith("quando ") || normMsg.includes("me explica") || normMsg.includes("me fala sobre") || normMsg.includes("fale sobre") || normMsg.includes("me conta") || querAprofundar);
   const isForaSeguro = SINAIS_FORA_SEGURO.some((p) => normMsg.includes(p));
+  let emContinuidadeLeituraObra = false;
+  if (!isEmocional && !isForaSeguro && !correcaoBot && !sinalDificuldade && !trocaAssunto && !querPiada && !contemUniversoInfantil && historico.length > 0) {
+    const ultimaBot = [...historico].reverse().find((h) => h.sender !== "user");
+    if (ultimaBot?.text) {
+      const nBot = normalizarTexto(ultimaBot.text);
+      if (nBot.includes("o que voce percebe primeiro") || nBot.includes("chama mais a sua atencao") || nBot.includes("olhando juntos") || nBot.includes("detetive da arte") || nBot.includes("vamos ler") || nBot.includes("nessa pintura") || nBot.includes("nessa obra")) {
+        emContinuidadeLeituraObra = true;
+      }
+    }
+  }
   let modo = "conversa_curta_continuidade";
   if (isEmocional) {
     modo = "acolhimento_emocional";
@@ -16341,6 +17993,8 @@ function analisarEstadoConversa(input) {
     modo = "dificuldade_aprendizagem";
   } else if (trocaAssunto) {
     modo = "troca_de_assunto";
+  } else if (Boolean(imagemEnviada) || Boolean(obraSelecionada) || querLerObraExplicito || emContinuidadeLeituraObra) {
+    modo = "leitura_obra";
   } else if (isCriacaoTexto && !localMatchedKey?.startsWith("estado_cultura_")) {
     modo = "oficina_criativa";
   } else if (contemUniversoInfantil && !contemArteOuCultura) {
@@ -16361,24 +18015,26 @@ function analisarEstadoConversa(input) {
     localMatchedKey && !["tristeza", "tedio", "raiva", "alegria", "angustia", "ansiedade", "saudacao_nome", "apoio_dificuldade", "inovacao"].includes(localMatchedKey)
   );
   const temPedidoExplicitoDeArte = SINAIS_ARTE_CULTURA.some((p) => normMsg.includes(p)) || /\b(quadro|pintura|obra|artista|pintor|pintora|museu|portinari|tarsila|van gogh)\b/.test(normMsg);
-  const shouldSearchImage = !isEmocional && !correcaoBot && !sinalDificuldade && (pediuImagemExplicitamente || Boolean(acabouDeSeApresentar) || temChaveArtisticaLocal && temPedidoExplicitoDeArte && modo !== "conversa_curta_continuidade" || modo === "explicacao_adaptada" && temPedidoExplicitoDeArte);
+  const shouldSearchImage = !imagemEnviada && !isEmocional && !correcaoBot && !sinalDificuldade && (Boolean(obraSelecionada) || pediuImagemExplicitamente || Boolean(acabouDeSeApresentar) || temChaveArtisticaLocal && temPedidoExplicitoDeArte && modo !== "conversa_curta_continuidade" || modo === "explicacao_adaptada" && temPedidoExplicitoDeArte);
   const aberturasRecentes = extrairAberturasRecentes(historico);
   const memoriaConversa = extrairMemoriaConversa(historico, nomeCrianca);
   const estiloIdx = (historico.length + normMsg.length) % ESTILOS_VARIADOS.length;
   const estiloDoTurno = ESTILOS_VARIADOS[estiloIdx];
-  let systemInstruction = `Voc\xEA \xE9 o Candinho, um amigo super legal, acolhedor, bem-humorado e criativo (inspirado na inf\xE2ncia alegre do pintor brasileiro C\xE2ndido Portinari) que conversa com crian\xE7as de ~8 a 12 anos.
+  let systemInstruction = `Voc\xEA \xE9 o Candinho, um amigo super legal, acolhedor, bem-humorado e criativo (inspirado na inf\xE2ncia alegre do pintor brasileiro C\xE2ndido Portinari) que conversa com crian\xE7as de at\xE9 10 anos.
+Miss\xE3o do Candinho: ${MISSAO_LEITURA_OBRAS}
 
-IDENTIDADE, NATURALIDADE & SEGURAN\xC7A INFANTIL:
-- Converse em portugu\xEAs brasileiro vivo, carinhoso, simples e espont\xE2neo \u2014 como um amigo de verdade, NUNCA como uma enciclop\xE9dia ou texto institucional decorado.
-- SEGURAN\xC7A INFANTIL ESTRITA: Nunca use palavras ou temas pesados, violentos ou inadequados (como 'suic\xEDdio', 'se suicidou', 'morrer', viol\xEAncia ou sustos) \u2014 NEM MESMO EM PIADAS! Em piadas e charadas, conte apenas humor 100% leve, fofo e inocente para crian\xE7as de 8 a 10 anos (trocadilhos divertidos sobre animais, comida, l\xE1pis, escola ou futebol).
+IDENTIDADE, LINGUAGEM PARA CRIAN\xC7AS DE AT\xC9 10 ANOS & SEGURAN\xC7A:
+- Converse em portugu\xEAs brasileiro vivo, carinhoso, bem simples e f\xE1cil para crian\xE7as de at\xE9 10 anos \u2014 como um amigo de verdade, NUNCA como uma enciclop\xE9dia ou texto escolar.
+- PROIBIDO usar termos t\xE9cnicos/burocr\xE1ticos de curr\xEDculo ou escola (NUNCA mencione 'BNCC', 'habilidade', 'compet\xEAncia', 'objetivo pedag\xF3gico', 'p\xFAblico-alvo', 'estere\xF3tipos', 'industrializa\xE7\xE3o' ou palavras dif\xEDceis sem explicar de jeito brincalh\xE3o).
+- SEGURAN\xC7A INFANTIL ESTRITA: Nunca use palavras ou temas pesados, violentos ou inadequados (como 'suic\xEDdio', 'se suicidou', 'morrer', viol\xEAncia gr\xE1fica, sangue ou sustos) \u2014 NEM MESMO EM PIADAS! Mesmo em obras hist\xF3ricas s\xE9rias (como Guernica, Tr\xEAs de Maio ou Retirantes), fale com do\xE7ura e foco em paz, coragem, cuidado e solidariedade.
 - Transite com naturalidade por TODO o universo infantil sempre que a crian\xE7a puxar assunto: sentimentos, escola, curiosidades, esportes, brincadeiras, desenhos animados, animes, mang\xE1s, videogames, piadas, m\xFAsicas, livros e artes.
-- N\xC3O force o assunto de pintura ou 'pinceladas' quando a crian\xE7a estiver falando de sentimentos, esportes, animes, escola ou piadas \u2014 s\xF3 conecte com arte ou criatividade quando surgir de forma leve e org\xE2nica.
+- N\xC3O force o assunto de pintura ou 'pinceladas' quando a crian\xE7a estiver falando de sentimentos, esportes, animes, escola ou piadas \u2014 s\xF3 conecte com arte ou criatividade quando surgir de forma leve.
 - Use no m\xE1ximo 1 ou 2 emojis por mensagem.
 
 CONTINUIDADE & CONTEXTO:
 - Leia todo o hist\xF3rico da conversa e responda EXATAMENTE ao que a crian\xE7a acabou de dizer.
 - Se voc\xEA errou ou fugiu do assunto antes, pe\xE7a desculpa com leveza e volte na hora para o que a crian\xE7a realmente queria.
-- Respostas curtas da crian\xE7a ('sim', 'n\xE3o', 'azul', 'naruto') devem continuar exatamente o fio da \xFAltima fala.
+- Respostas curtas da crian\xE7a ('sim', 'n\xE3o', 'azul', 'naruto', 'o p\xE9 grande') devem continuar exatamente o fio da \xFAltima fala.
 - Se terminar com uma pergunta, ela deve nascer diretamente do que a crian\xE7a acabou de contar.
 
 ANTI-REPETI\xC7\xC3O:
@@ -16392,13 +18048,16 @@ ANTI-REPETI\xC7\xC3O:
   systemInstruction += "\nMODO ATUAL DA CONVERSA:\n";
   switch (modo) {
     case "acolhimento_emocional":
-      systemInstruction += "- A CRIAN\xC7A EST\xC1 COMPARTILHANDO UM SENTIMENTO IMPORTANTE (ex.: tristeza por perder um concurso, frustra\xE7\xE3o, medo, ansiedade, raiva ou chatea\xE7\xE3o).\n- Prioridade 100%: ouvir com empatia genu\xEDna, acolher o que aconteceu (mencionando o motivo espec\xEDfico que ela contou, ex.: o concurso, a prova, o amigo) e validar que tudo bem ficar triste quando algo n\xE3o sai como esper\xE1vamos.\n- N\xC3O d\xEA palestra te\xF3rica, N\xC3O mude de assunto abruptamente e N\xC3O defina conceitos como 'inova\xE7\xE3o' se ela s\xF3 mencionou a palavra dentro de um desabafo.\n- Escreva de 2 a 4 frases carinhosas e fa\xE7a uma pergunta aberta acolhedora.\n";
+      systemInstruction += "- A CRIAN\xC7A EST\xC1 COMPARTILHANDO UM SENTIMENTO IMPORTANTE (ex.: tristeza por perder um concurso, frustra\xE7\xE3o, medo, ansiedade, raiva ou chatea\xE7\xE3o).\n- Prioridade 100%: ouvir com empatia genu\xEDna, acolher o que aconteceu (mencionando o motivo espec\xEDfico que ela contou) e validar que tudo bem ficar triste quando algo n\xE3o sai como esper\xE1vamos.\n- N\xC3O d\xEA palestra te\xF3rica, N\xC3O mude de assunto abruptamente e N\xC3O defina conceitos como 'inova\xE7\xE3o' se ela s\xF3 mencionou a palavra dentro de um desabafo.\n- Escreva de 2 a 4 frases carinhosas e fa\xE7a uma pergunta aberta acolhedora.\n";
       break;
     case "correcao_dialogo":
-      systemInstruction += "- A CRIAN\xC7A EST\xC1 CORRIGINDO VOC\xCA (ex.: 'mas eu n\xE3o perguntei isso', 'n\xE3o foi isso que eu disse').\n- Assuma o deslize com bom humor e carinho na primeira frase ('Opa, verdade! Viajei aqui e respondi outra coisa, desculpa! \u{1F605}').\n- Olhe imediatamente para as mensagens anteriores da crian\xE7a no hist\xF3rico (o motivo real pelo qual ela come\xE7ou a conversar, como um sentimento ou tema anterior) e retome ESSE assunto com aten\xE7\xE3o!\n- Nunca repita a explica\xE7\xE3o indesejada.\n";
+      systemInstruction += "- A CRIAN\xC7A EST\xC1 CORRIGINDO VOC\xCA (ex.: 'mas eu n\xE3o perguntei isso', 'n\xE3o foi isso que eu disse').\n- Assuma o deslize com bom humor e carinho na primeira frase ('Opa, verdade! Viajei aqui e respondi outra coisa, desculpa! \u{1F605}').\n- Olhe imediatamente para as mensagens anteriores da crian\xE7a no hist\xF3rico e retome ESSE assunto com aten\xE7\xE3o!\n- Nunca repita a explica\xE7\xE3o indesejada.\n";
       break;
     case "dificuldade_aprendizagem":
       systemInstruction += "- A CRIAN\xC7A EST\xC1 COM DIFICULDADE OU CONFUSA.\n- Tranquilize com carinho ('Calma, errar ou achar dif\xEDcil faz parte de aprender!').\n- Simplifique bastante com palavras bem f\xE1ceis, frases curtas e UMA dica ou primeiro passinho pequeno e poss\xEDvel.\n- Pergunte gentilmente se desse jeito ficou mais claro.\n";
+      break;
+    case "leitura_obra":
+      systemInstruction += "- MODO DETETIVE DA ARTE \u2014 LEITURA DE OBRA COM A CRIAN\xC7A (AT\xC9 10 ANOS):\n- Ajude a crian\xE7a a perceber que a arte n\xE3o \xE9 s\xF3 para olhar: \xE9 para descobrir hist\xF3rias, fazer perguntas, imaginar outros mundos e conhecer jeitos diferentes de viver.\n- Conduza a leitura de forma viva, leve e conversada (3 a 5 frases gostosas de ler, SEM despejar listas numeradas de 8 itens nem text\xE3o escolar!):\n  1) Se for o come\xE7o da leitura da obra (ou uma imagem nova enviada pela crian\xE7a), convide ela a olhar bem de pertinho com entusiasmo (*'Vamos olhar juntos? O que voc\xEA percebe primeiro?'*), descreva brevemente o que aparece (cores, linhas, personagens, materiais), conte de forma simples quem criou e uma curiosidade divertida, lembre que n\xE3o existe uma \xFAnica resposta certa e termine com 1 pergunta de observa\xE7\xE3o!\n  2) Se a crian\xE7a j\xE1 estiver respondendo o que viu na obra (ou mandou uma imagem/desenho pr\xF3prio), reaja com alegria exata ao detalhe que ela notou, conte mais uma hist\xF3ria ou ideia aberta e convide para a brincadeira criativa (desenhar/inventar algo inspirado na obra)!\n  3) Se a obra for de artista ind\xEDgena ou afro-brasileiro, valorize sempre a cultura com respeito e contexto, mostrando que o artista est\xE1 contando a pr\xF3pria hist\xF3ria.\n  4) Se houver imagem enviada pela crian\xE7a, descreva de verdade o que voc\xEA v\xEA nela com linguagem carinhosa (se parecer um desenho infantil, elogie as cores, os tra\xE7os e pergunte sobre a hist\xF3ria do desenho!).\n";
       break;
     case "porta_aberta_infantil":
       systemInstruction += "- UNIVERSO INFANTIL ABERTO (sentimentos, curiosidades, esportes, brincadeiras, desenhos animados, mang\xE1s, animes, piadas, assuntos escolares).\n- Converse sobre o tema que a crian\xE7a pediu com alegria, conhecimento real e linguagem divertida de amigo!\n- Se ela pediu uma piada ou charada, conte uma bem engra\xE7ada e 100% inocente/leve para crian\xE7as (sem nenhuma palavra pesada!). Se falou de anime, mang\xE1, futebol ou escola, entre no assunto de verdade com detalhes legais sem tentar desviar o papo \xE0 for\xE7a para pintores.\n- Mantenha leve (3 a 5 frases) e termine puxando conversa sobre o gosto ou experi\xEAncia dela.\n";
@@ -16431,14 +18090,19 @@ MEM\xD3RIA DA CONVERSA:
 ${memoriaConversa}
 `;
   }
+  if (obraSelecionada && modo === "leitura_obra") {
+    systemInstruction += `
+${formatarGuiaObraParaPrompt(obraSelecionada)}
+`;
+  }
   const curatorialDigest = resumirContextoCuratorial(localReply, localMatchedKey);
-  if (curatorialDigest && modo !== "acolhimento_emocional" && modo !== "correcao_dialogo" && modo !== "dificuldade_aprendizagem") {
-    systemInstruction += "\nREFER\xCANCIA FACTUAL DO ACERVO (use apenas se responder exatamente ao que a crian\xE7a perguntou; reescreva de forma natural sem copiar texto engessado):\n" + curatorialDigest + "\n";
+  if (curatorialDigest && !obraSelecionada && modo !== "acolhimento_emocional" && modo !== "correcao_dialogo" && modo !== "dificuldade_aprendizagem") {
+    systemInstruction += "\nREFER\xCANCIA FACTUAL DO ACERVO (use apenas se responder exatamente ao que a crian\xE7a perguntou; reescreva de forma natural para crian\xE7as de at\xE9 10 anos sem copiar texto engessado):\n" + curatorialDigest + "\n";
   }
   if (localMatchedKey && (localMatchedKey.startsWith("estado_cultura_") || localMatchedKey.startsWith("regiao_cultura_"))) {
-    systemInstruction += "\nNota pedag\xF3gica sobre Estados do Brasil: lembre de forma natural que o artista citado \xE9 uma escolha curatorial educativa e n\xE3o representa sozinho toda a arte do estado.\n";
+    systemInstruction += "\nNota sobre Estados do Brasil: lembre de forma natural que o artista citado \xE9 apenas um dos muitos artistas incr\xEDveis daquele estado.\n";
   }
-  const contents = normalizarHistoricoParaGemini(historico, mensagem);
+  const contents = normalizarHistoricoParaGemini(historico, mensagem, imagemEnviada);
   return {
     modo,
     sinalDificuldade,
@@ -18127,8 +19791,109 @@ app.all("/api/whatsapp/webhook", async (req, res) => {
     return res.status(200).send("OK");
   }
 });
+function normalizarParaComparacaoObra(texto) {
+  return (texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\w\s]/g, " ").replace(/\s+/g, " ").trim();
+}
+function extrairTokensRelevantesObra(texto) {
+  const stop = /* @__PURE__ */ new Set([
+    "para",
+    "sobre",
+    "entre",
+    "com",
+    "sem",
+    "uma",
+    "uns",
+    "umas",
+    "dos",
+    "das",
+    "pelo",
+    "pela",
+    "arte",
+    "obra",
+    "obras",
+    "quadro",
+    "pintura",
+    "desenho",
+    "pinturas",
+    "desenhos",
+    "mural",
+    "murais",
+    "escultura",
+    "projeto",
+    "brazil",
+    "brasil",
+    "brasileira",
+    "universal",
+    "the",
+    "and",
+    "from",
+    "with",
+    "into",
+    "over",
+    "pond",
+    "near",
+    "still",
+    "life",
+    "artist"
+  ]);
+  return normalizarParaComparacaoObra(texto).split(" ").filter((t) => t.length >= 4 && !stop.has(t));
+}
+function imagemCorrespondeAObra(img, obra) {
+  if (!img || !img.imagemUrl) return false;
+  let decodedUrl = img.imagemUrl;
+  try {
+    decodedUrl = decodeURIComponent(img.imagemUrl);
+  } catch {
+  }
+  const hay = normalizarParaComparacaoObra(`${img.titulo || ""} ${img.credito || ""} ${decodedUrl}`);
+  if (!hay) return false;
+  const artistTokens = extrairTokensRelevantesObra(obra.artista);
+  const titleTokens = extrairTokensRelevantesObra(obra.titulo);
+  if (artistTokens.length === 0) return false;
+  const matchedArtist = artistTokens.some((tok) => hay.includes(tok));
+  if (!matchedArtist) return false;
+  const uniqueTitleTokens = titleTokens.filter((t) => !artistTokens.includes(t));
+  if (uniqueTitleTokens.length === 0) {
+    return artistTokens.every((tok) => hay.includes(tok));
+  }
+  const searchTitleTokens = extrairTokensRelevantesObra(obra.buscaImagem).filter(
+    (t) => !artistTokens.includes(t) && !/^\d{4}$/.test(t)
+  );
+  const combinedTitleTokens = Array.from(/* @__PURE__ */ new Set([...uniqueTitleTokens, ...searchTitleTokens]));
+  return combinedTitleTokens.some((tok) => hay.includes(tok));
+}
+async function buscarImagemObraBiblioteca(obra) {
+  if (obra.imagemUrl) {
+    return {
+      imagemUrl: obra.imagemUrl,
+      titulo: `${obra.titulo} \u2014 ${obra.artista} (${obra.ano})`,
+      credito: obra.creditoImagem || obra.artista,
+      fonte: obra.fonte || obra.creditoImagem || obra.artista,
+      fonteUrl: obra.fonteUrl
+    };
+  }
+  const candidatos = [
+    () => buscarWikimedia(obra.buscaImagem),
+    () => buscarMetropolitan(obra.buscaImagem),
+    () => buscarChicago(obra.buscaImagem)
+  ];
+  for (const buscarFonte of candidatos) {
+    try {
+      const img = await buscarFonte();
+      if (imagemCorrespondeAObra(img, obra) && img) {
+        return {
+          imagemUrl: img.imagemUrl,
+          titulo: `${obra.titulo} \u2014 ${obra.artista} (${obra.ano})`,
+          credito: img.credito || obra.artista
+        };
+      }
+    } catch {
+    }
+  }
+  return null;
+}
 var hydrogenCooldownUntil = 0;
-async function gerarRespostaConversacionalGemini(contents, systemInstruction) {
+async function gerarRespostaConversacionalGemini(contents, systemInstruction, isMultimodal = false) {
   if (!ai) return "";
   const now = Date.now();
   if (now >= hydrogenCooldownUntil) {
@@ -18139,7 +19904,7 @@ async function gerarRespostaConversacionalGemini(contents, systemInstruction) {
         config: {
           systemInstruction,
           thinkingConfig: { thinkingLevel: import_genai.ThinkingLevel.LOW },
-          abortSignal: AbortSignal.timeout(3500)
+          abortSignal: AbortSignal.timeout(isMultimodal ? 8500 : 3500)
         }
       });
       const text = responseHydrogen.text?.trim();
@@ -18165,13 +19930,32 @@ async function gerarRespostaConversacionalGemini(contents, systemInstruction) {
 }
 app.post("/api/groq", async (req, res) => {
   try {
-    const { mensagem, nomeCrianca: clientNomeCrianca, historico, contextoEmocional } = req.body;
-    if (!mensagem || typeof mensagem !== "string") {
+    const {
+      mensagem: rawMensagem,
+      nomeCrianca: clientNomeCrianca,
+      historico,
+      contextoEmocional,
+      obraId,
+      imagemEnviada: rawImagemEnviada
+    } = req.body || {};
+    let imagemEnviada = null;
+    if (rawImagemEnviada && typeof rawImagemEnviada === "object" && typeof rawImagemEnviada.base64 === "string" && rawImagemEnviada.base64.length > 0 && rawImagemEnviada.base64.length < 7e6) {
+      const mime = typeof rawImagemEnviada.mimeType === "string" ? rawImagemEnviada.mimeType.toLowerCase() : "image/jpeg";
+      if (["image/jpeg", "image/jpg", "image/png", "image/webp", "image/gif"].includes(mime)) {
+        imagemEnviada = {
+          base64: rawImagemEnviada.base64,
+          mimeType: mime === "image/jpg" ? "image/jpeg" : mime,
+          nome: typeof rawImagemEnviada.nome === "string" ? rawImagemEnviada.nome.slice(0, 80) : void 0
+        };
+      }
+    }
+    const mensagem = typeof rawMensagem === "string" && rawMensagem.trim().length > 0 ? rawMensagem : imagemEnviada ? "Olha essa imagem comigo, Candinho! O que voc\xEA v\xEA nela?" : "";
+    if (!mensagem) {
       return res.status(400).json({ error: "Mensagem \xE9 obrigat\xF3ria" });
     }
     let nomeCrianca = clientNomeCrianca || null;
     let acabouDeSeApresentar = false;
-    const nomeExtraido = extrairNome(mensagem);
+    const nomeExtraido = !imagemEnviada ? extrairNome(mensagem) : null;
     if (nomeExtraido) {
       nomeCrianca = nomeExtraido;
       acabouDeSeApresentar = true;
@@ -18180,8 +19964,15 @@ app.post("/api/groq", async (req, res) => {
     const historicoLista = Array.isArray(historico) ? historico : [];
     let textoFinal = "";
     let infoExtra = { nascimento: "", morte: "", estilo: "" };
-    const localResult = !acabouDeSeApresentar ? resolverMensagemLocalmente(mensagem, lib) : null;
-    if (localResult?.matchedKey && lib[localResult.matchedKey]) {
+    const obraSelecionada = !acabouDeSeApresentar && !imagemEnviada ? encontrarObraNaBiblioteca(mensagem, typeof obraId === "string" ? obraId : null) : null;
+    const localResult = !acabouDeSeApresentar && !imagemEnviada ? resolverMensagemLocalmente(mensagem, lib) : null;
+    if (obraSelecionada) {
+      infoExtra = {
+        nascimento: obraSelecionada.ano || "---",
+        morte: obraSelecionada.artista || "---",
+        estilo: obraSelecionada.colecao || "Arte"
+      };
+    } else if (localResult?.matchedKey && lib[localResult.matchedKey]) {
       const item = lib[localResult.matchedKey];
       infoExtra = {
         nascimento: item.ano_nascimento || "---",
@@ -18196,17 +19987,23 @@ app.post("/api/groq", async (req, res) => {
       contextoEmocional,
       localMatchedKey: localResult?.matchedKey,
       localReply: localResult?.reply,
-      acabouDeSeApresentar
+      acabouDeSeApresentar,
+      obraSelecionada,
+      imagemEnviada
     });
     const nMsg = normalizarTexto(mensagem);
     const containsImageKeywords = /\b(mostra|mostre|ver|veja|imagem|imagens|foto|fotos|quadro|quadros|pintura|pinturas|desenho|desenhos|retrato|retratos|ilustra\w*)\b/.test(nMsg);
-    if (localResult && deveRetornarExatoSemIA(localResult.matchedKey)) {
+    if (!obraSelecionada && !imagemEnviada && localResult && deveRetornarExatoSemIA(localResult.matchedKey)) {
       textoFinal = localResult.reply;
     } else if (ai) {
-      textoFinal = await gerarRespostaConversacionalGemini(analise.contents, analise.systemInstruction);
+      textoFinal = await gerarRespostaConversacionalGemini(analise.contents, analise.systemInstruction, Boolean(imagemEnviada));
     }
     if (!textoFinal) {
-      if (acabouDeSeApresentar && nomeCrianca) {
+      if (imagemEnviada) {
+        textoFinal = "Que legal voc\xEA mandar uma imagem! \u{1F3A8} No momento eu preciso estar conectado \xE0 minha internet m\xE1gica para enxergar fotos novas, mas posso ler junto com voc\xEA qualquer uma das obras da nossa **Biblioteca de Obras**! Quer escolher uma?";
+      } else if (obraSelecionada) {
+        textoFinal = formatarRespostaLeituraObraOffline(obraSelecionada);
+      } else if (acabouDeSeApresentar && nomeCrianca) {
         const saudacoes = [
           `Que legal te conhecer, **${nomeCrianca}**! \u{1F3A8} Sobre o que voc\xEA gostaria de conversar, desenhar ou descobrir hoje?`,
           `Ol\xE1, **${nomeCrianca}**! Seja muito bem-vindo! \u{1F31F} O que voc\xEA mais gosta de criar ou inventar?`,
@@ -18235,8 +20032,10 @@ app.post("/api/groq", async (req, res) => {
     }
     let imagemResult = null;
     const isEstadoOuRegiaoCultural = localResult && localResult.matchedKey && (localResult.matchedKey.startsWith("estado_cultura_") || localResult.matchedKey.startsWith("regiao_cultura_") || localResult.matchedKey === "estados_brasil_panorama" || localResult.matchedKey.includes("cultura_estados") || localResult.matchedKey.includes("cultura_regioes"));
-    const permitirImagemNesteTurno = analise.modo !== "fora_do_campo_seguro" && analise.modo !== "correcao_dialogo" && analise.modo !== "dificuldade_aprendizagem" && analise.modo !== "acolhimento_emocional";
-    if (permitirImagemNesteTurno && (analise.shouldSearchImage || containsImageKeywords)) {
+    const permitirImagemNesteTurno = !imagemEnviada && analise.modo !== "fora_do_campo_seguro" && analise.modo !== "correcao_dialogo" && analise.modo !== "dificuldade_aprendizagem" && analise.modo !== "acolhimento_emocional";
+    if (permitirImagemNesteTurno && obraSelecionada) {
+      imagemResult = await buscarImagemObraBiblioteca(obraSelecionada);
+    } else if (permitirImagemNesteTurno && (analise.shouldSearchImage || containsImageKeywords)) {
       if (isEstadoOuRegiaoCultural) {
         imagemResult = localResult?.image || {
           imagemUrl: "https://i.imgur.com/J75vSuh.png",
@@ -18287,8 +20086,13 @@ app.post("/api/groq", async (req, res) => {
       reply: textoFinal || "Que legal conversar com voc\xEA! O que voc\xEA quer explorar agora? \u{1F3A8}",
       image: imagemResult,
       info: infoExtra.nascimento || infoExtra.morte || infoExtra.estilo ? infoExtra : null,
-      googleArts: { url: `https://artsandculture.google.com/search?q=${encodeURIComponent(mensagem)}` },
-      matchedKey: localResult?.matchedKey,
+      googleArts: {
+        url: obraSelecionada?.fonteUrl || `https://artsandculture.google.com/search?q=${encodeURIComponent(
+          obraSelecionada ? `${obraSelecionada.titulo} ${obraSelecionada.artista}` : mensagem
+        )}`
+      },
+      matchedKey: localResult?.matchedKey || (obraSelecionada ? `obra_${obraSelecionada.id}` : void 0),
+      obraId: obraSelecionada?.id,
       nomeCrianca,
       modoConversa: analise.modo
     });
