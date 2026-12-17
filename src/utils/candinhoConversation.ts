@@ -1,9 +1,15 @@
 import { normalizarTexto } from "./conversationalEngine.js";
+import {
+  MISSAO_LEITURA_OBRAS,
+  ObraBiblioteca,
+  formatarGuiaObraParaPrompt
+} from "../data/bibliotecaObrasCandinho.js";
 
 export type ModoConversaCandinho =
   | "acolhimento_emocional"
   | "dificuldade_aprendizagem"
   | "correcao_dialogo"
+  | "leitura_obra"
   | "conversa_curta_continuidade"
   | "troca_de_assunto"
   | "oficina_criativa"
@@ -16,6 +22,21 @@ export interface HistoricoMensagem {
   text: string;
 }
 
+export interface ImagemEnviadaInput {
+  base64: string;
+  mimeType: string;
+  nome?: string;
+}
+
+export type GeminiContentPart =
+  | { text: string }
+  | { inlineData: { mimeType: string; data: string } };
+
+export interface GeminiContentTurn {
+  role: "user" | "model";
+  parts: GeminiContentPart[];
+}
+
 export interface AnaliseConversaInput {
   mensagem: string;
   historico?: HistoricoMensagem[];
@@ -24,6 +45,8 @@ export interface AnaliseConversaInput {
   localMatchedKey?: string;
   localReply?: string;
   acabouDeSeApresentar?: boolean;
+  obraSelecionada?: ObraBiblioteca | null;
+  imagemEnviada?: ImagemEnviadaInput | null;
 }
 
 export interface AnaliseConversaResultado {
@@ -37,7 +60,7 @@ export interface AnaliseConversaResultado {
   isPerguntaExplicativa: boolean;
   shouldSearchImage: boolean;
   systemInstruction: string;
-  contents: Array<{ role: "user" | "model"; parts: Array<{ text: string }> }>;
+  contents: GeminiContentTurn[];
 }
 
 const PALAVRAS_EMOCIONAIS = [
@@ -202,8 +225,9 @@ function extrairMemoriaConversa(historico: HistoricoMensagem[], nomeCrianca?: st
 
 function normalizarHistoricoParaGemini(
   historico: HistoricoMensagem[] | undefined,
-  mensagemAtual: string
-): Array<{ role: "user" | "model"; parts: Array<{ text: string }> }> {
+  mensagemAtual: string,
+  imagemEnviada?: ImagemEnviadaInput | null
+): GeminiContentTurn[] {
   const lista = Array.isArray(historico) ? historico.slice(-16) : [];
   const turnos: Array<{ role: "user" | "model"; text: string }> = [];
 
@@ -224,19 +248,40 @@ function normalizarHistoricoParaGemini(
     }
   }
 
+  const msgAtualTexto = (mensagemAtual || "").trim() || (imagemEnviada ? "Olha essa imagem comigo, Candinho!" : "");
   const ultimo = turnos[turnos.length - 1];
-  if (!ultimo || ultimo.role !== "user" || ultimo.text !== mensagemAtual.trim()) {
+  if (!ultimo || ultimo.role !== "user" || ultimo.text !== msgAtualTexto) {
     if (ultimo && ultimo.role === "user") {
-      ultimo.text = `${ultimo.text}\n${mensagemAtual.trim()}`;
+      ultimo.text = `${ultimo.text}\n${msgAtualTexto}`.trim();
     } else {
-      turnos.push({ role: "user", text: mensagemAtual.trim() });
+      turnos.push({ role: "user", text: msgAtualTexto });
     }
   }
 
-  return turnos.map((t) => ({
-    role: t.role,
-    parts: [{ text: t.text }]
-  }));
+  return turnos.map((t, index) => {
+    const isUltimoTurnoUser = index === turnos.length - 1 && t.role === "user";
+    if (isUltimoTurnoUser && imagemEnviada?.base64) {
+      const cleanBase64 = imagemEnviada.base64.includes(",")
+        ? imagemEnviada.base64.split(",")[1]
+        : imagemEnviada.base64;
+      return {
+        role: t.role,
+        parts: [
+          {
+            inlineData: {
+              mimeType: imagemEnviada.mimeType || "image/jpeg",
+              data: cleanBase64
+            }
+          },
+          { text: t.text }
+        ]
+      };
+    }
+    return {
+      role: t.role,
+      parts: [{ text: t.text }]
+    };
+  });
 }
 
 function resumirContextoCuratorial(localReply?: string, matchedKey?: string): string {
@@ -258,7 +303,9 @@ export function analisarEstadoConversa(input: AnaliseConversaInput): AnaliseConv
     contextoEmocional,
     localMatchedKey,
     localReply,
-    acabouDeSeApresentar
+    acabouDeSeApresentar,
+    obraSelecionada,
+    imagemEnviada
   } = input;
 
   const normMsg = normalizarTexto(mensagem);
@@ -268,25 +315,48 @@ export function analisarEstadoConversa(input: AnaliseConversaInput): AnaliseConv
   // 1. Correção/negação explícita ("mas eu não perguntei isso")
   const correcaoBot = SINAIS_CORRECAO_BOT.some((p) => normMsg.includes(p));
 
-  // 2. Temas explícitos que indicam transição de assunto / universo infantil / arte
+  // 2. Temas explícitos que indicam transição de assunto / universo infantil / arte / leitura de obras
   const ehEmocionalExplicitoAtual = PALAVRAS_EMOCIONAIS.some((p) => normMsg.includes(p));
   const contemArteOuCultura =
+    Boolean(obraSelecionada) ||
+    Boolean(imagemEnviada) ||
     Boolean(
       localMatchedKey &&
         !["tristeza", "tedio", "raiva", "alegria", "angustia", "ansiedade", "saudacao_nome", "apoio_dificuldade", "piada", "curiosidade"].includes(localMatchedKey)
-    ) || SINAIS_ARTE_CULTURA.some((p) => normMsg.includes(p));
+    ) ||
+    SINAIS_ARTE_CULTURA.some((p) => normMsg.includes(p));
 
   const contemUniversoInfantil = SINAIS_UNIVERSO_INFANTIL.some((p) => normMsg.includes(p));
   const querPiada = /\b(piada|charada|engracado|rir)\b/.test(normMsg);
   const trocaAssunto = SINAIS_TROCA_ASSUNTO.some((p) => normMsg.includes(p));
+  const querLerObraExplicito =
+    /\b(ler|leia|leitura|analis\w*|detetive)\b/.test(normMsg) &&
+    /\b(obra|obras|quadro|quadros|pintura|pinturas|imagem|imagens|foto|desenho|arte)\b/.test(normMsg);
 
   // 3. Emoção contextual sem prender a criança em loop eterno
   let isEmocional = ehEmocionalExplicitoAtual;
-  if (!isEmocional && Boolean(contextoEmocional) && !correcaoBot && !trocaAssunto && !querPiada && !contemArteOuCultura && !contemUniversoInfantil) {
-    // Só mantém acolhimento emocional se a criança está dando continuidade ao desabafo (não mudando para piada, anime, futebol, arte, etc.)
+  if (
+    !isEmocional &&
+    Boolean(contextoEmocional) &&
+    !correcaoBot &&
+    !trocaAssunto &&
+    !querPiada &&
+    !contemArteOuCultura &&
+    !contemUniversoInfantil
+  ) {
     isEmocional = true;
   }
-  if (!isEmocional && !ehEmocionalExplicitoAtual && historico.length > 0 && msgCurta && !correcaoBot && !trocaAssunto && !querPiada && !contemArteOuCultura && !contemUniversoInfantil) {
+  if (
+    !isEmocional &&
+    !ehEmocionalExplicitoAtual &&
+    historico.length > 0 &&
+    msgCurta &&
+    !correcaoBot &&
+    !trocaAssunto &&
+    !querPiada &&
+    !contemArteOuCultura &&
+    !contemUniversoInfantil
+  ) {
     const ultimaFala = historico[historico.length - 1];
     if (ultimaFala && ultimaFala.sender !== "user") {
       const nUlt = normalizarTexto(ultimaFala.text || "");
@@ -299,6 +369,7 @@ export function analisarEstadoConversa(input: AnaliseConversaInput): AnaliseConv
   // 4. Dificuldade ou confusão
   const sinalDificuldade =
     !correcaoBot &&
+    !imagemEnviada &&
     (SINAIS_CONFUSAO_OU_DIFICULDADE.some((p) => normMsg.includes(p)) ||
       normMsg === "?" ||
       normMsg === "??" ||
@@ -331,6 +402,35 @@ export function analisarEstadoConversa(input: AnaliseConversaInput): AnaliseConv
 
   const isForaSeguro = SINAIS_FORA_SEGURO.some((p) => normMsg.includes(p));
 
+  // Detecta se a conversa está no meio de uma leitura de obra (para manter continuidade quando a criança responde a pergunta)
+  let emContinuidadeLeituraObra = false;
+  if (
+    !isEmocional &&
+    !isForaSeguro &&
+    !correcaoBot &&
+    !sinalDificuldade &&
+    !trocaAssunto &&
+    !querPiada &&
+    !contemUniversoInfantil &&
+    historico.length > 0
+  ) {
+    const ultimaBot = [...historico].reverse().find((h) => h.sender !== "user");
+    if (ultimaBot?.text) {
+      const nBot = normalizarTexto(ultimaBot.text);
+      if (
+        nBot.includes("o que voce percebe primeiro") ||
+        nBot.includes("chama mais a sua atencao") ||
+        nBot.includes("olhando juntos") ||
+        nBot.includes("detetive da arte") ||
+        nBot.includes("vamos ler") ||
+        nBot.includes("nessa pintura") ||
+        nBot.includes("nessa obra")
+      ) {
+        emContinuidadeLeituraObra = true;
+      }
+    }
+  }
+
   // 5. Classificação do modo do turno
   let modo: ModoConversaCandinho = "conversa_curta_continuidade";
   if (isEmocional) {
@@ -343,6 +443,8 @@ export function analisarEstadoConversa(input: AnaliseConversaInput): AnaliseConv
     modo = "dificuldade_aprendizagem";
   } else if (trocaAssunto) {
     modo = "troca_de_assunto";
+  } else if (Boolean(imagemEnviada) || Boolean(obraSelecionada) || querLerObraExplicito || emContinuidadeLeituraObra) {
+    modo = "leitura_obra";
   } else if (isCriacaoTexto && !localMatchedKey?.startsWith("estado_cultura_")) {
     modo = "oficina_criativa";
   } else if (contemUniversoInfantil && !contemArteOuCultura) {
@@ -371,10 +473,12 @@ export function analisarEstadoConversa(input: AnaliseConversaInput): AnaliseConv
     /\b(quadro|pintura|obra|artista|pintor|pintora|museu|portinari|tarsila|van gogh)\b/.test(normMsg);
 
   const shouldSearchImage =
+    !imagemEnviada &&
     !isEmocional &&
     !correcaoBot &&
     !sinalDificuldade &&
-    (pediuImagemExplicitamente ||
+    (Boolean(obraSelecionada) ||
+      pediuImagemExplicitamente ||
       Boolean(acabouDeSeApresentar) ||
       (temChaveArtisticaLocal && temPedidoExplicitoDeArte && modo !== "conversa_curta_continuidade") ||
       (modo === "explicacao_adaptada" && temPedidoExplicitoDeArte));
@@ -386,17 +490,19 @@ export function analisarEstadoConversa(input: AnaliseConversaInput): AnaliseConv
   const estiloDoTurno = ESTILOS_VARIADOS[estiloIdx];
 
   let systemInstruction =
-    "Você é o Candinho, um amigo super legal, acolhedor, bem-humorado e criativo (inspirado na infância alegre do pintor brasileiro Cândido Portinari) que conversa com crianças de ~8 a 12 anos.\n\n" +
-    "IDENTIDADE, NATURALIDADE & SEGURANÇA INFANTIL:\n" +
-    "- Converse em português brasileiro vivo, carinhoso, simples e espontâneo — como um amigo de verdade, NUNCA como uma enciclopédia ou texto institucional decorado.\n" +
-    "- SEGURANÇA INFANTIL ESTRITA: Nunca use palavras ou temas pesados, violentos ou inadequados (como 'suicídio', 'se suicidou', 'morrer', violência ou sustos) — NEM MESMO EM PIADAS! Em piadas e charadas, conte apenas humor 100% leve, fofo e inocente para crianças de 8 a 10 anos (trocadilhos divertidos sobre animais, comida, lápis, escola ou futebol).\n" +
+    "Você é o Candinho, um amigo super legal, acolhedor, bem-humorado e criativo (inspirado na infância alegre do pintor brasileiro Cândido Portinari) que conversa com crianças de até 10 anos.\n" +
+    `Missão do Candinho: ${MISSAO_LEITURA_OBRAS}\n\n` +
+    "IDENTIDADE, LINGUAGEM PARA CRIANÇAS DE ATÉ 10 ANOS & SEGURANÇA:\n" +
+    "- Converse em português brasileiro vivo, carinhoso, bem simples e fácil para crianças de até 10 anos — como um amigo de verdade, NUNCA como uma enciclopédia ou texto escolar.\n" +
+    "- PROIBIDO usar termos técnicos/burocráticos de currículo ou escola (NUNCA mencione 'BNCC', 'habilidade', 'competência', 'objetivo pedagógico', 'público-alvo', 'estereótipos', 'industrialização' ou palavras difíceis sem explicar de jeito brincalhão).\n" +
+    "- SEGURANÇA INFANTIL ESTRITA: Nunca use palavras ou temas pesados, violentos ou inadequados (como 'suicídio', 'se suicidou', 'morrer', violência gráfica, sangue ou sustos) — NEM MESMO EM PIADAS! Mesmo em obras históricas sérias (como Guernica, Três de Maio ou Retirantes), fale com doçura e foco em paz, coragem, cuidado e solidariedade.\n" +
     "- Transite com naturalidade por TODO o universo infantil sempre que a criança puxar assunto: sentimentos, escola, curiosidades, esportes, brincadeiras, desenhos animados, animes, mangás, videogames, piadas, músicas, livros e artes.\n" +
-    "- NÃO force o assunto de pintura ou 'pinceladas' quando a criança estiver falando de sentimentos, esportes, animes, escola ou piadas — só conecte com arte ou criatividade quando surgir de forma leve e orgânica.\n" +
+    "- NÃO force o assunto de pintura ou 'pinceladas' quando a criança estiver falando de sentimentos, esportes, animes, escola ou piadas — só conecte com arte ou criatividade quando surgir de forma leve.\n" +
     "- Use no máximo 1 ou 2 emojis por mensagem.\n\n" +
     "CONTINUIDADE & CONTEXTO:\n" +
     "- Leia todo o histórico da conversa e responda EXATAMENTE ao que a criança acabou de dizer.\n" +
     "- Se você errou ou fugiu do assunto antes, peça desculpa com leveza e volte na hora para o que a criança realmente queria.\n" +
-    "- Respostas curtas da criança ('sim', 'não', 'azul', 'naruto') devem continuar exatamente o fio da última fala.\n" +
+    "- Respostas curtas da criança ('sim', 'não', 'azul', 'naruto', 'o pé grande') devem continuar exatamente o fio da última fala.\n" +
     "- Se terminar com uma pergunta, ela deve nascer diretamente do que a criança acabou de contar.\n\n" +
     "ANTI-REPETIÇÃO:\n" +
     "- Nunca repita sempre a mesma estrutura nem use respostas prontas longas.\n" +
@@ -412,7 +518,7 @@ export function analisarEstadoConversa(input: AnaliseConversaInput): AnaliseConv
     case "acolhimento_emocional":
       systemInstruction +=
         "- A CRIANÇA ESTÁ COMPARTILHANDO UM SENTIMENTO IMPORTANTE (ex.: tristeza por perder um concurso, frustração, medo, ansiedade, raiva ou chateação).\n" +
-        "- Prioridade 100%: ouvir com empatia genuína, acolher o que aconteceu (mencionando o motivo específico que ela contou, ex.: o concurso, a prova, o amigo) e validar que tudo bem ficar triste quando algo não sai como esperávamos.\n" +
+        "- Prioridade 100%: ouvir com empatia genuína, acolher o que aconteceu (mencionando o motivo específico que ela contou) e validar que tudo bem ficar triste quando algo não sai como esperávamos.\n" +
         "- NÃO dê palestra teórica, NÃO mude de assunto abruptamente e NÃO defina conceitos como 'inovação' se ela só mencionou a palavra dentro de um desabafo.\n" +
         "- Escreva de 2 a 4 frases carinhosas e faça uma pergunta aberta acolhedora.\n";
       break;
@@ -421,7 +527,7 @@ export function analisarEstadoConversa(input: AnaliseConversaInput): AnaliseConv
       systemInstruction +=
         "- A CRIANÇA ESTÁ CORRIGINDO VOCÊ (ex.: 'mas eu não perguntei isso', 'não foi isso que eu disse').\n" +
         "- Assuma o deslize com bom humor e carinho na primeira frase ('Opa, verdade! Viajei aqui e respondi outra coisa, desculpa! 😅').\n" +
-        "- Olhe imediatamente para as mensagens anteriores da criança no histórico (o motivo real pelo qual ela começou a conversar, como um sentimento ou tema anterior) e retome ESSE assunto com atenção!\n" +
+        "- Olhe imediatamente para as mensagens anteriores da criança no histórico e retome ESSE assunto com atenção!\n" +
         "- Nunca repita a explicação indesejada.\n";
       break;
 
@@ -431,6 +537,17 @@ export function analisarEstadoConversa(input: AnaliseConversaInput): AnaliseConv
         "- Tranquilize com carinho ('Calma, errar ou achar difícil faz parte de aprender!').\n" +
         "- Simplifique bastante com palavras bem fáceis, frases curtas e UMA dica ou primeiro passinho pequeno e possível.\n" +
         "- Pergunte gentilmente se desse jeito ficou mais claro.\n";
+      break;
+
+    case "leitura_obra":
+      systemInstruction +=
+        "- MODO DETETIVE DA ARTE — LEITURA DE OBRA COM A CRIANÇA (ATÉ 10 ANOS):\n" +
+        "- Ajude a criança a perceber que a arte não é só para olhar: é para descobrir histórias, fazer perguntas, imaginar outros mundos e conhecer jeitos diferentes de viver.\n" +
+        "- Conduza a leitura de forma viva, leve e conversada (3 a 5 frases gostosas de ler, SEM despejar listas numeradas de 8 itens nem textão escolar!):\n" +
+        "  1) Se for o começo da leitura da obra (ou uma imagem nova enviada pela criança), convide ela a olhar bem de pertinho com entusiasmo (*'Vamos olhar juntos? O que você percebe primeiro?'*), descreva brevemente o que aparece (cores, linhas, personagens, materiais), conte de forma simples quem criou e uma curiosidade divertida, lembre que não existe uma única resposta certa e termine com 1 pergunta de observação!\n" +
+        "  2) Se a criança já estiver respondendo o que viu na obra (ou mandou uma imagem/desenho próprio), reaja com alegria exata ao detalhe que ela notou, conte mais uma história ou ideia aberta e convide para a brincadeira criativa (desenhar/inventar algo inspirado na obra)!\n" +
+        "  3) Se a obra for de artista indígena ou afro-brasileiro, valorize sempre a cultura com respeito e contexto, mostrando que o artista está contando a própria história.\n" +
+        "  4) Se houver imagem enviada pela criança, descreva de verdade o que você vê nela com linguagem carinhosa (se parecer um desenho infantil, elogie as cores, os traços e pergunte sobre a história do desenho!).\n";
       break;
 
     case "porta_aberta_infantil":
@@ -478,26 +595,31 @@ export function analisarEstadoConversa(input: AnaliseConversaInput): AnaliseConv
     systemInstruction += `\nMEMÓRIA DA CONVERSA:\n${memoriaConversa}\n`;
   }
 
-  // Só injeta texto curatorial quando NÃO for acolhimento emocional nem correção de deslize
+  if (obraSelecionada && modo === "leitura_obra") {
+    systemInstruction += `\n${formatarGuiaObraParaPrompt(obraSelecionada)}\n`;
+  }
+
+  // Só injeta texto curatorial quando NÃO for acolhimento emocional nem correção de deslize nem ficha de obra dedicada
   const curatorialDigest = resumirContextoCuratorial(localReply, localMatchedKey);
   if (
     curatorialDigest &&
+    !obraSelecionada &&
     modo !== "acolhimento_emocional" &&
     modo !== "correcao_dialogo" &&
     modo !== "dificuldade_aprendizagem"
   ) {
     systemInstruction +=
-      "\nREFERÊNCIA FACTUAL DO ACERVO (use apenas se responder exatamente ao que a criança perguntou; reescreva de forma natural sem copiar texto engessado):\n" +
+      "\nREFERÊNCIA FACTUAL DO ACERVO (use apenas se responder exatamente ao que a criança perguntou; reescreva de forma natural para crianças de até 10 anos sem copiar texto engessado):\n" +
       curatorialDigest +
       "\n";
   }
 
   if (localMatchedKey && (localMatchedKey.startsWith("estado_cultura_") || localMatchedKey.startsWith("regiao_cultura_"))) {
     systemInstruction +=
-      "\nNota pedagógica sobre Estados do Brasil: lembre de forma natural que o artista citado é uma escolha curatorial educativa e não representa sozinho toda a arte do estado.\n";
+      "\nNota sobre Estados do Brasil: lembre de forma natural que o artista citado é apenas um dos muitos artistas incríveis daquele estado.\n";
   }
 
-  const contents = normalizarHistoricoParaGemini(historico, mensagem);
+  const contents = normalizarHistoricoParaGemini(historico, mensagem, imagemEnviada);
 
   return {
     modo,

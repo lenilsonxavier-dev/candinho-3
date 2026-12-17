@@ -8,8 +8,15 @@ import {
 } from "../src/utils/conversationalEngine.js";
 import {
   analisarEstadoConversa,
-  deveRetornarExatoSemIA
+  deveRetornarExatoSemIA,
+  GeminiContentTurn,
+  ImagemEnviadaInput
 } from "../src/utils/candinhoConversation.js";
+import {
+  encontrarObraNaBiblioteca,
+  formatarRespostaLeituraObraOffline,
+  ObraBiblioteca
+} from "../src/data/bibliotecaObrasCandinho.js";
 
 const GITHUB_BASE = "https://raw.githubusercontent.com/lenilsonxavier-dev/Candinho2.0/main/data/";
 const apiKey = process.env.GEMINI_API_KEY || "";
@@ -1340,11 +1347,102 @@ async function buscarImagem(pergunta: string, matchedKey?: string, lib?: any) {
   return null;
 }
 
+function normalizarParaComparacaoObra(texto: string): string {
+  return (texto || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^\w\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function extrairTokensRelevantesObra(texto: string): string[] {
+  const stop = new Set([
+    "para", "sobre", "entre", "com", "sem", "uma", "uns", "umas", "dos", "das", "pelo", "pela",
+    "arte", "obra", "obras", "quadro", "pintura", "desenho", "pinturas", "desenhos",
+    "mural", "murais", "escultura", "projeto", "brazil", "brasil", "brasileira", "universal",
+    "the", "and", "from", "with", "into", "over", "pond", "near", "still", "life", "artist"
+  ]);
+  return normalizarParaComparacaoObra(texto)
+    .split(" ")
+    .filter((t) => t.length >= 4 && !stop.has(t));
+}
+
+function imagemCorrespondeAObra(
+  img: { imagemUrl: string; titulo?: string; credito?: string } | null,
+  obra: ObraBiblioteca
+): boolean {
+  if (!img || !img.imagemUrl) return false;
+  let decodedUrl = img.imagemUrl;
+  try {
+    decodedUrl = decodeURIComponent(img.imagemUrl);
+  } catch {
+    // keep raw url
+  }
+  const hay = normalizarParaComparacaoObra(`${img.titulo || ""} ${img.credito || ""} ${decodedUrl}`);
+  if (!hay) return false;
+
+  const artistTokens = extrairTokensRelevantesObra(obra.artista);
+  const titleTokens = extrairTokensRelevantesObra(obra.titulo);
+  if (artistTokens.length === 0) return false;
+
+  const matchedArtist = artistTokens.some((tok) => hay.includes(tok));
+  if (!matchedArtist) return false;
+
+  const uniqueTitleTokens = titleTokens.filter((t) => !artistTokens.includes(t));
+  if (uniqueTitleTokens.length === 0) {
+    return artistTokens.every((tok) => hay.includes(tok));
+  }
+
+  const searchTitleTokens = extrairTokensRelevantesObra(obra.buscaImagem).filter(
+    (t) => !artistTokens.includes(t) && !/^\d{4}$/.test(t)
+  );
+  const combinedTitleTokens = Array.from(new Set([...uniqueTitleTokens, ...searchTitleTokens]));
+  return combinedTitleTokens.some((tok) => hay.includes(tok));
+}
+
+async function buscarImagemObraBiblioteca(obra: ObraBiblioteca) {
+  if (obra.imagemUrl) {
+    return {
+      imagemUrl: obra.imagemUrl,
+      titulo: `${obra.titulo} — ${obra.artista} (${obra.ano})`,
+      credito: obra.creditoImagem || obra.artista,
+      fonte: obra.fonte || obra.creditoImagem || obra.artista,
+      fonteUrl: obra.fonteUrl
+    };
+  }
+
+  const candidatos: Array<() => Promise<{ imagemUrl: string; titulo: string; credito: string } | null>> = [
+    () => buscarWikimedia(obra.buscaImagem),
+    () => buscarMetropolitan(obra.buscaImagem),
+    () => buscarChicago(obra.buscaImagem)
+  ];
+
+  for (const buscarFonte of candidatos) {
+    try {
+      const img = await buscarFonte();
+      if (imagemCorrespondeAObra(img, obra) && img) {
+        return {
+          imagemUrl: img.imagemUrl,
+          titulo: `${obra.titulo} — ${obra.artista} (${obra.ano})`,
+          credito: img.credito || obra.artista
+        };
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  return null;
+}
+
 let hydrogenCooldownUntil = 0;
 
 async function gerarRespostaConversacionalGemini(
-  contents: Array<{ role: "user" | "model"; parts: Array<{ text: string }> }>,
-  systemInstruction: string
+  contents: GeminiContentTurn[],
+  systemInstruction: string,
+  isMultimodal = false
 ): Promise<string> {
   if (!ai) return "";
 
@@ -1357,7 +1455,7 @@ async function gerarRespostaConversacionalGemini(
         config: {
           systemInstruction,
           thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-          abortSignal: AbortSignal.timeout(3500)
+          abortSignal: AbortSignal.timeout(isMultimodal ? 8500 : 3500)
         }
       });
       const text = responseHydrogen.text?.trim();
@@ -1390,8 +1488,41 @@ export default async function handler(req: any, res: any) {
   }
 
   try {
-    const { mensagem, nomeCrianca: clientNomeCrianca, historico, contextoEmocional } = req.body;
-    if (!mensagem || typeof mensagem !== 'string') {
+    const {
+      mensagem: rawMensagem,
+      nomeCrianca: clientNomeCrianca,
+      historico,
+      contextoEmocional,
+      obraId,
+      imagemEnviada: rawImagemEnviada
+    } = req.body || {};
+
+    let imagemEnviada: ImagemEnviadaInput | null = null;
+    if (
+      rawImagemEnviada &&
+      typeof rawImagemEnviada === "object" &&
+      typeof rawImagemEnviada.base64 === "string" &&
+      rawImagemEnviada.base64.length > 0 &&
+      rawImagemEnviada.base64.length < 7_000_000
+    ) {
+      const mime = typeof rawImagemEnviada.mimeType === "string" ? rawImagemEnviada.mimeType.toLowerCase() : "image/jpeg";
+      if (["image/jpeg", "image/jpg", "image/png", "image/webp", "image/gif"].includes(mime)) {
+        imagemEnviada = {
+          base64: rawImagemEnviada.base64,
+          mimeType: mime === "image/jpg" ? "image/jpeg" : mime,
+          nome: typeof rawImagemEnviada.nome === "string" ? rawImagemEnviada.nome.slice(0, 80) : undefined
+        };
+      }
+    }
+
+    const mensagem =
+      typeof rawMensagem === "string" && rawMensagem.trim().length > 0
+        ? rawMensagem
+        : imagemEnviada
+        ? "Olha essa imagem comigo, Candinho! O que você vê nela?"
+        : "";
+
+    if (!mensagem) {
       return res.status(400).json({ error: "Mensagem é obrigatória" });
     }
 
@@ -1399,7 +1530,7 @@ export default async function handler(req: any, res: any) {
     let acabouDeSeApresentar = false;
 
     // Detectar nome da criança
-    const nomeExtraido = extrairNome(mensagem);
+    const nomeExtraido = !imagemEnviada ? extrairNome(mensagem) : null;
     if (nomeExtraido) {
       nomeCrianca = nomeExtraido;
       acabouDeSeApresentar = true;
@@ -1411,11 +1542,21 @@ export default async function handler(req: any, res: any) {
     let textoFinal = "";
     let infoExtra = { nascimento: "", morte: "", estilo: "" };
 
-    const localResult = !acabouDeSeApresentar
+    const obraSelecionada = !acabouDeSeApresentar && !imagemEnviada
+      ? encontrarObraNaBiblioteca(mensagem, typeof obraId === "string" ? obraId : null)
+      : null;
+
+    const localResult = !acabouDeSeApresentar && !imagemEnviada
       ? resolverMensagemLocalmente(mensagem, lib)
       : null;
 
-    if (localResult?.matchedKey && lib[localResult.matchedKey]) {
+    if (obraSelecionada) {
+      infoExtra = {
+        nascimento: obraSelecionada.ano || "---",
+        morte: obraSelecionada.artista || "---",
+        estilo: obraSelecionada.colecao || "Arte"
+      };
+    } else if (localResult?.matchedKey && lib[localResult.matchedKey]) {
       const item = lib[localResult.matchedKey];
       infoExtra = {
         nascimento: item.ano_nascimento || "---",
@@ -1431,23 +1572,30 @@ export default async function handler(req: any, res: any) {
       contextoEmocional,
       localMatchedKey: localResult?.matchedKey,
       localReply: localResult?.reply,
-      acabouDeSeApresentar
+      acabouDeSeApresentar,
+      obraSelecionada,
+      imagemEnviada
     });
 
     const nMsg = normalizarTexto(mensagem);
     const containsImageKeywords = /\b(mostra|mostre|ver|veja|imagem|imagens|foto|fotos|quadro|quadros|pintura|pinturas|desenho|desenhos|retrato|retratos|ilustra\w*)\b/.test(nMsg);
 
     // 1. Resposta literal obrigatória apenas quando aplicável
-    if (localResult && deveRetornarExatoSemIA(localResult.matchedKey)) {
+    if (!obraSelecionada && !imagemEnviada && localResult && deveRetornarExatoSemIA(localResult.matchedKey)) {
       textoFinal = localResult.reply;
     } else if (ai) {
       // 2. PRIORIDADE PARA IA CONVERSACIONAL
-      textoFinal = await gerarRespostaConversacionalGemini(analise.contents, analise.systemInstruction);
+      textoFinal = await gerarRespostaConversacionalGemini(analise.contents, analise.systemInstruction, Boolean(imagemEnviada));
     }
 
     // 3. Fallback local caso esteja offline/sem chave ou a API falhe
     if (!textoFinal) {
-      if (acabouDeSeApresentar && nomeCrianca) {
+      if (imagemEnviada) {
+        textoFinal =
+          "Que legal você mandar uma imagem! 🎨 No momento eu preciso estar conectado à minha internet mágica para enxergar fotos novas, mas posso ler junto com você qualquer uma das obras da nossa **Biblioteca de Obras**! Quer escolher uma?";
+      } else if (obraSelecionada) {
+        textoFinal = formatarRespostaLeituraObraOffline(obraSelecionada);
+      } else if (acabouDeSeApresentar && nomeCrianca) {
         const saudacoes = [
           `Que legal te conhecer, **${nomeCrianca}**! 🎨 Sobre o que você gostaria de conversar, desenhar ou descobrir hoje?`,
           `Olá, **${nomeCrianca}**! Seja muito bem-vindo! 🌟 O que você mais gosta de criar ou inventar?`,
@@ -1489,12 +1637,15 @@ export default async function handler(req: any, res: any) {
     );
 
     const permitirImagemNesteTurno =
+      !imagemEnviada &&
       analise.modo !== "fora_do_campo_seguro" &&
       analise.modo !== "correcao_dialogo" &&
       analise.modo !== "dificuldade_aprendizagem" &&
       analise.modo !== "acolhimento_emocional";
 
-    if (permitirImagemNesteTurno && (analise.shouldSearchImage || containsImageKeywords)) {
+    if (permitirImagemNesteTurno && obraSelecionada) {
+      imagemResult = await buscarImagemObraBiblioteca(obraSelecionada);
+    } else if (permitirImagemNesteTurno && (analise.shouldSearchImage || containsImageKeywords)) {
       if (isEstadoOuRegiaoCultural) {
         imagemResult = localResult?.image || {
           imagemUrl: "https://i.imgur.com/J75vSuh.png",
@@ -1551,8 +1702,15 @@ export default async function handler(req: any, res: any) {
       reply: textoFinal || "Que legal conversar com você! O que você quer explorar agora? 🎨",
       image: imagemResult,
       info: infoExtra.nascimento || infoExtra.morte || infoExtra.estilo ? infoExtra : null,
-      googleArts: { url: `https://artsandculture.google.com/search?q=${encodeURIComponent(mensagem)}` },
-      matchedKey: localResult?.matchedKey,
+      googleArts: {
+        url:
+          obraSelecionada?.fonteUrl ||
+          `https://artsandculture.google.com/search?q=${encodeURIComponent(
+            obraSelecionada ? `${obraSelecionada.titulo} ${obraSelecionada.artista}` : mensagem
+          )}`
+      },
+      matchedKey: localResult?.matchedKey || (obraSelecionada ? `obra_${obraSelecionada.id}` : undefined),
+      obraId: obraSelecionada?.id,
       nomeCrianca: nomeCrianca,
       modoConversa: analise.modo
     });

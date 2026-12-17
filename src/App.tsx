@@ -13,14 +13,22 @@ import {
   Volume2,
   VolumeX,
   Square,
-  Loader2
+  Loader2,
+  BookOpen,
+  Camera
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { bibliotecaCultural } from "./data/bibliotecaCultural";
+import {
+  ObraBiblioteca,
+  encontrarObraNaBiblioteca,
+  formatarRespostaLeituraObraOffline
+} from "./data/bibliotecaObrasCandinho";
 import { resolverMensagemLocalmente, extrairNome } from "./utils/conversationalEngine";
 import Typewriter from "./components/Typewriter";
 import { PWAInstallButton } from "./components/PWAInstallButton";
 import { OfflineIndicator } from "./components/OfflineIndicator";
+import { ArtLibraryModal } from "./components/ArtLibraryModal";
 import {
   SpeechRecognitionLike,
   getSpeechRecognitionConstructor,
@@ -38,6 +46,8 @@ interface ImagePayload {
   imagemUrl: string;
   titulo: string;
   credito: string;
+  fonte?: string;
+  fonteUrl?: string;
 }
 
 interface Message {
@@ -45,6 +55,7 @@ interface Message {
   text: string;
   sender: "user" | "bot";
   image?: ImagePayload | null;
+  googleArtsUrl?: string;
   timestamp: Date;
   isImageRequested?: boolean; // Controls whether image is revealed
 }
@@ -92,6 +103,14 @@ export default function App() {
   const [showShareModal, setShowShareModal] = useState(false);
   const [copiedShareLink, setCopiedShareLink] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [showArtLibrary, setShowArtLibrary] = useState(false);
+  const [pendingImage, setPendingImage] = useState<{
+    base64: string;
+    mimeType: string;
+    dataUrl: string;
+    nome?: string;
+  } | null>(null);
+  const imageInputRef = useRef<HTMLInputElement | null>(null);
 
   // Voice & Audio states (Microfone, Saída de áudio e Alto-falante)
   const [autoSpeak, setAutoSpeak] = useState<boolean>(() => {
@@ -666,15 +685,84 @@ export default function App() {
     };
   }, [cleanupMicResources, stopSpeaking]);
 
+  const handleImageFileSelected = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      showToast("Escolha um arquivo de imagem (foto ou desenho)! 🖼️");
+      return;
+    }
+
+    try {
+      const dataUrlOriginal = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(new Error("Falha ao ler imagem"));
+        reader.readAsDataURL(file);
+      });
+
+      const compressedDataUrl = await new Promise<string>((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 1024;
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width >= height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) {
+            resolve(dataUrlOriginal);
+            return;
+          }
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL("image/jpeg", 0.82));
+        };
+        img.onerror = () => resolve(dataUrlOriginal);
+        img.src = dataUrlOriginal;
+      });
+
+      const mimeType = compressedDataUrl.startsWith("data:image/png")
+        ? "image/png"
+        : "image/jpeg";
+      const base64 = compressedDataUrl.includes(",")
+        ? compressedDataUrl.split(",")[1]
+        : compressedDataUrl;
+
+      setPendingImage({
+        base64,
+        mimeType,
+        dataUrl: compressedDataUrl,
+        nome: file.name
+      });
+      inputRef.current?.focus();
+    } catch {
+      showToast("Não consegui abrir essa imagem. Tente outra foto! 📷");
+    }
+  };
+
   // Handle Send message
-  const handleSend = async (text: string) => {
-    const queryText = text.trim();
+  const handleSend = async (text: string, options?: { obraId?: string }) => {
+    const imagemParaEnviar = pendingImage;
+    const rawTrimmed = text.trim();
+    const queryText = rawTrimmed || (imagemParaEnviar ? "Olha essa imagem comigo, Candinho! O que você vê nela?" : "");
     if (!queryText || isProcessing) return;
 
     stopSpeaking();
+    setPendingImage(null);
 
     // Direct name extraction client-side for immediate state updates & persistence
-    const nomeEncontrado = extrairNome(queryText);
+    const nomeEncontrado = !imagemParaEnviar ? extrairNome(queryText) : null;
     let updatedNome = nomeCrianca;
     if (nomeEncontrado) {
       setNomeCrianca(nomeEncontrado);
@@ -687,6 +775,14 @@ export default function App() {
       id: `user-${Date.now()}`,
       text: queryText,
       sender: "user",
+      image: imagemParaEnviar
+        ? {
+            imagemUrl: imagemParaEnviar.dataUrl,
+            titulo: imagemParaEnviar.nome || "Imagem enviada",
+            credito: "Enviada por você"
+          }
+        : null,
+      isImageRequested: Boolean(imagemParaEnviar),
       timestamp: new Date()
     };
 
@@ -703,17 +799,23 @@ export default function App() {
       'desanimad', 'decepcionad', 'perdi o', 'perdi a', 'perdi meu', 'perdi minha'
     ];
     const isEmotionalQuery = palavrasEmocionais.some(palavra => lowerQuery.includes(palavra));
-    const containsTopicalSwitch = /\b(desenho|pintura|esboco|esboço|arte|danca|dança|musica|música|poema|poesia|quem foi|mostre|mostra|piada|charada|anime|manga|mangá|futebol|esporte|jogo|brincadeira|curiosidade|escola|muda de assunto|mudar de assunto|outro assunto)\b/.test(lowerQuery);
+    const containsTopicalSwitch = /\b(desenho|pintura|esboco|esboço|arte|danca|dança|musica|música|poema|poesia|quem foi|mostre|mostra|piada|charada|anime|manga|mangá|futebol|esporte|jogo|brincadeira|curiosidade|escola|obra|quadro|ler|leitura|muda de assunto|mudar de assunto|outro assunto)\b/.test(lowerQuery);
 
     let novoContexto = contextoEmocional;
     if (isEmotionalQuery) {
       novoContexto = "true";
-    } else if (containsTopicalSwitch) {
+    } else if (containsTopicalSwitch || options?.obraId || imagemParaEnviar) {
       novoContexto = null;
     }
 
-    const localResult = resolverMensagemLocalmente(queryText, bibliotecaCultural);
-    const isArtistMatched = !!localResult?.matchedKey;
+    const obraLocal = !imagemParaEnviar
+      ? encontrarObraNaBiblioteca(queryText, options?.obraId)
+      : null;
+
+    const localResult = !imagemParaEnviar
+      ? resolverMensagemLocalmente(queryText, bibliotecaCultural)
+      : null;
+    const isArtistMatched = !!localResult?.matchedKey || !!obraLocal;
 
     if (localResult?.matchedKey === "tristeza" || localResult?.matchedKey === "angustia" || localResult?.matchedKey === "raiva" || localResult?.matchedKey === "ansiedade") {
       novoContexto = "true";
@@ -728,7 +830,15 @@ export default function App() {
           mensagem: queryText,
           nomeCrianca: updatedNome,
           historico: [...messages, userMessage].map(m => ({ sender: m.sender, text: m.text })),
-          contextoEmocional: novoContexto
+          contextoEmocional: novoContexto,
+          obraId: options?.obraId || obraLocal?.id,
+          imagemEnviada: imagemParaEnviar
+            ? {
+                base64: imagemParaEnviar.base64,
+                mimeType: imagemParaEnviar.mimeType,
+                nome: imagemParaEnviar.nome
+              }
+            : undefined
         })
       });
 
@@ -744,7 +854,7 @@ export default function App() {
         localStorage.setItem("candinho_nome_crianca", data.nomeCrianca);
       }
 
-      const containsImageKeywords = /\b(mostra|mostre|ver|veja|imagem|imagens|foto|fotos|quadro|quadros|pintura|pinturas|desenho|desenhos|ilustra\w*|esboco|esboço|arte|danca|dança|samba|poema|poesia|verso|literatura|musica|música|teatro|palco|piada|charada|curiosidade|sabia que)\b/i.test(lowerQuery);
+      const containsImageKeywords = /\b(mostra|mostre|ver|veja|imagem|imagens|foto|fotos|quadro|quadros|pintura|pinturas|desenho|desenhos|ilustra\w*|esboco|esboço|arte|danca|dança|samba|poema|poesia|verso|literatura|musica|música|teatro|palco|piada|charada|curiosidade|sabia que|ler|leitura|obra|obras)\b/i.test(lowerQuery);
 
       const isComoOrPorqueQuery =
         lowerQuery.startsWith("como") ||
@@ -757,7 +867,17 @@ export default function App() {
         ? {
             imagemUrl: data.image.imagemUrl,
             titulo: data.image.titulo || "Obra de arte",
-            credito: data.image.credito || "Wikimedia Commons"
+            credito: data.image.credito || "Wikimedia Commons",
+            fonte: data.image.fonte || obraLocal?.fonte,
+            fonteUrl: data.image.fonteUrl || obraLocal?.fonteUrl
+          }
+        : containsImageKeywords && obraLocal?.imagemUrl
+        ? {
+            imagemUrl: obraLocal.imagemUrl,
+            titulo: `${obraLocal.titulo} — ${obraLocal.artista} (${obraLocal.ano})`,
+            credito: obraLocal.creditoImagem || obraLocal.artista,
+            fonte: obraLocal.fonte || obraLocal.creditoImagem || obraLocal.artista,
+            fonteUrl: obraLocal.fonteUrl
           }
         : containsImageKeywords && localResult?.image
         ? {
@@ -776,7 +896,7 @@ export default function App() {
       );
 
       // Clean local result custom text if child's name was extracted client-side but not server-side
-      let replyToShow = data.reply || localResult?.reply || "Ops! Minhas tintas secaram. Pode repetir? 🎨";
+      let replyToShow = data.reply || (obraLocal ? formatarRespostaLeituraObraOffline(obraLocal) : localResult?.reply) || "Ops! Minhas tintas secaram. Pode repetir? 🎨";
       if (nomeEncontrado && !data.nomeCrianca && !data.reply && localResult) {
         replyToShow = `Que espetáculo de nome, **${nomeEncontrado}**! 🎨 Que alegria gigante ter você aqui comigo na minha paleta de descobertas! ✨\n\n${replyToShow}`;
       }
@@ -787,6 +907,10 @@ export default function App() {
         text: replyToShow,
         sender: "bot",
         image: resolvedOnlineImage,
+        googleArtsUrl:
+          !resolvedOnlineImage && (data.obraId || obraLocal) && data.googleArts?.url
+            ? data.googleArts.url
+            : undefined,
         timestamp: new Date(),
         isImageRequested: shouldAutoShowImage // Controls lazy-loading under demand
       };
@@ -797,58 +921,49 @@ export default function App() {
       }
     } catch (error) {
       console.error(error);
-      let fallbackText = localResult?.reply || "Ops! Minha paleta bagunçou. Pode repetir? 🎨";
-      if (nomeEncontrado && localResult) {
+      let fallbackText = obraLocal
+        ? formatarRespostaLeituraObraOffline(obraLocal)
+        : localResult?.reply || "Ops! Minha paleta bagunçou. Pode repetir? 🎨";
+      if (nomeEncontrado && localResult && !obraLocal) {
         fallbackText = `Que espetáculo de nome, **${nomeEncontrado}**! 🎨 Que alegria gigante ter você aqui comigo na minha paleta de descobertas! ✨\n\n${fallbackText}`;
       }
 
-      const containsImageKeywords = 
-        queryText.toLowerCase().includes("mostra") ||
-        queryText.toLowerCase().includes("mostre") ||
-        queryText.toLowerCase().includes("ver") ||
-        queryText.toLowerCase().includes("veja") ||
-        queryText.toLowerCase().includes("imagem") ||
-        queryText.toLowerCase().includes("foto") ||
-        queryText.toLowerCase().includes("quadro") ||
-        queryText.toLowerCase().includes("pintura") ||
-        queryText.toLowerCase().includes("desenho") ||
-        queryText.toLowerCase().includes("ilustra") ||
-        queryText.toLowerCase().includes("esboço") ||
-        queryText.toLowerCase().includes("esboco") ||
-        queryText.toLowerCase().includes("arte") ||
-        queryText.toLowerCase().includes("dança") ||
-        queryText.toLowerCase().includes("danca") ||
-        queryText.toLowerCase().includes("samba") ||
-        queryText.toLowerCase().includes("poema") ||
-        queryText.toLowerCase().includes("poesia") ||
-        queryText.toLowerCase().includes("verso") ||
-        queryText.toLowerCase().includes("literatura") ||
-        queryText.toLowerCase().includes("música") ||
-        queryText.toLowerCase().includes("musica") ||
-        queryText.toLowerCase().includes("teatro") ||
-        queryText.toLowerCase().includes("palco") ||
-        queryText.toLowerCase().includes("piada") ||
-        queryText.toLowerCase().includes("charada") ||
-        queryText.toLowerCase().includes("curiosidade") ||
-        queryText.toLowerCase().includes("sabia que");
+      const offlineImage = obraLocal?.imagemUrl
+        ? {
+            imagemUrl: obraLocal.imagemUrl,
+            titulo: `${obraLocal.titulo} — ${obraLocal.artista} (${obraLocal.ano})`,
+            credito: obraLocal.creditoImagem || obraLocal.artista,
+            fonte: obraLocal.fonte || obraLocal.creditoImagem || obraLocal.artista,
+            fonteUrl: obraLocal.fonteUrl
+          }
+        : localResult?.image
+        ? {
+            imagemUrl: localResult.image.imagemUrl,
+            titulo: localResult.image.titulo || "Obra de arte",
+            credito: localResult.image.credito || "Wikimedia Commons"
+          }
+        : null;
+
+      const containsImageKeywords =
+        /\b(mostra|mostre|ver|veja|imagem|imagens|foto|fotos|quadro|quadros|pintura|pinturas|desenho|desenhos|ilustra\w*|esboco|esboço|arte|danca|dança|samba|poema|poesia|verso|literatura|musica|música|teatro|palco|piada|charada|curiosidade|sabia que|ler|leitura|obra|obras)\b/i.test(lowerQuery);
 
       const isComoOrPorqueQueryCatch = 
-        queryText.toLowerCase().trim().startsWith("como") || 
-        queryText.toLowerCase().trim().startsWith("por que") || 
-        queryText.toLowerCase().trim().startsWith("porque") || 
-        queryText.toLowerCase().trim().startsWith("porquê");
+        lowerQuery.startsWith("como") || 
+        lowerQuery.startsWith("por que") || 
+        lowerQuery.startsWith("porque") || 
+        lowerQuery.startsWith("porquê");
 
-      const shouldAutoShowImage = containsImageKeywords || isArtistMatched || !!localResult?.matchedKey || isComoOrPorqueQueryCatch;
+      const shouldAutoShowImage = Boolean(offlineImage) && (containsImageKeywords || isArtistMatched || !!localResult?.matchedKey || isComoOrPorqueQueryCatch);
 
       const errorMessage: Message = {
         id: `error-${Date.now()}`,
         text: fallbackText,
         sender: "bot",
-        image: localResult?.image ? {
-          imagemUrl: localResult.image.imagemUrl,
-          titulo: localResult.image.titulo || "Obra de arte",
-          credito: localResult.image.credito || "Wikimedia Commons"
-        } : null,
+        image: offlineImage,
+        googleArtsUrl:
+          !offlineImage && obraLocal
+            ? `https://artsandculture.google.com/search?q=${encodeURIComponent(`${obraLocal.titulo} ${obraLocal.artista}`)}`
+            : undefined,
         timestamp: new Date(),
         isImageRequested: shouldAutoShowImage
       };
@@ -1675,6 +1790,16 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setShowArtLibrary(true)}
+              className="min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#686de0] hover:bg-[#7c82f0] text-white transition-all flex items-center gap-1.5 text-xs border border-indigo-300/40 cursor-pointer font-semibold whitespace-nowrap shrink-0 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd700]"
+              title="Biblioteca de obras para ler com o Candinho"
+              aria-label="Abrir biblioteca de obras de arte"
+            >
+              <BookOpen size={15} />
+              <span className="hidden sm:inline">Ler Obras</span>
+            </button>
             <PWAInstallButton />
             <button
               type="button"
@@ -1837,6 +1962,19 @@ export default function App() {
                                 <span>Ver Ilustração/Obra 🖼️</span>
                               </button>
                             )}
+
+                            {/* Link para acervo oficial quando a obra não pode ser exibida diretamente */}
+                            {!msg.image && msg.googleArtsUrl && (
+                              <a
+                                href={msg.googleArtsUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="min-h-[34px] bg-indigo-900/70 hover:bg-[#ffd700] hover:text-slate-900 text-[#ffd700] border border-[#ffd700]/40 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd700]"
+                              >
+                                <Palette size={12} />
+                                <span>Ver obra no acervo 🔎</span>
+                              </a>
+                            )}
                           </div>
 
                           {/* Renders image inline under request */}
@@ -1849,15 +1987,34 @@ export default function App() {
                                 onClick={() => setModalImage(msg.image || null)}
                                 referrerPolicy="no-referrer"
                               />
-                              <div className="image-credit text-[0.6rem] sm:text-[0.65rem] text-[#ffd700] mt-[5px] text-center opacity-80 font-medium whitespace-normal break-all">
-                                📷 Fonte: {msg.image.credito || 'Wikimedia Commons'}
+                              <div className="image-credit text-[0.65rem] sm:text-[0.7rem] text-[#ffd700] mt-[6px] text-center opacity-90 font-medium whitespace-normal break-words">
+                                {msg.image.fonteUrl ? (
+                                  <a
+                                    href={msg.image.fonteUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="underline decoration-[#ffd700]/60 hover:text-white transition-colors"
+                                  >
+                                    📷 Fonte: {msg.image.fonte || msg.image.credito || "Acervo oficial"}
+                                  </a>
+                                ) : (
+                                  <span>📷 Fonte: {msg.image.fonte || msg.image.credito || "Wikimedia Commons"}</span>
+                                )}
                               </div>
                             </div>
                           )}
                         </div>
                       </div>
                     ) : (
-                      <div className="flex flex-col">
+                      <div className="flex flex-col gap-2">
+                        {msg.image && (
+                          <img
+                            src={msg.image.imagemUrl}
+                            alt={msg.image.titulo}
+                            onClick={() => setModalImage(msg.image || null)}
+                            className="max-h-[200px] max-w-full rounded-[12px] object-contain cursor-pointer border border-white/25 shadow-sm"
+                          />
+                        )}
                         <span>{msg.text}</span>
                       </div>
                     )}
@@ -2000,7 +2157,46 @@ export default function App() {
           </div>
         )}
 
-        {/* Input Area with Microphone, Text Box and Send */}
+        {/* Pending Uploaded Image Preview */}
+        {pendingImage && (
+          <div className="mb-3 px-3 py-2 rounded-2xl bg-slate-900/75 border border-[#ffd700]/45 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <img
+                src={pendingImage.dataUrl}
+                alt={pendingImage.nome || "Imagem selecionada"}
+                className="w-11 h-11 rounded-xl object-cover border border-[#ffd700]/40 shrink-0"
+              />
+              <div className="min-w-0">
+                <p className="text-xs font-semibold text-[#ffd700] truncate">
+                  Foto pronta para o Candinho ler com você! 🎨
+                </p>
+                <p className="text-[11px] text-slate-300 truncate">
+                  Escreva uma pergunta ou clique direto em Enviar
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setPendingImage(null)}
+              aria-label="Remover imagem anexada"
+              className="p-1.5 rounded-xl bg-slate-800 hover:bg-rose-500 text-slate-200 hover:text-white cursor-pointer shrink-0 transition-colors"
+            >
+              <X size={14} />
+            </button>
+          </div>
+        )}
+
+        {/* Hidden Image File Picker */}
+        <input
+          ref={imageInputRef}
+          type="file"
+          accept="image/*"
+          onChange={handleImageFileSelected}
+          className="hidden"
+          aria-hidden="true"
+        />
+
+        {/* Input Area with Microphone, Camera/Image, Text Box and Send */}
         <div className="input-area flex items-center gap-2 sm:gap-2.5 w-full">
           <button
             type="button"
@@ -2032,6 +2228,21 @@ export default function App() {
             )}
           </button>
 
+          <button
+            type="button"
+            onClick={() => imageInputRef.current?.click()}
+            disabled={isProcessing || voiceState !== "idle"}
+            aria-label="Enviar foto de obra ou desenho para o Candinho ler"
+            title="Enviar foto de uma obra ou desenho"
+            className={`min-w-[44px] min-h-[44px] sm:min-w-[50px] sm:min-h-[50px] rounded-full flex items-center justify-center transition-all cursor-pointer shrink-0 border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd700] disabled:opacity-50 ${
+              pendingImage
+                ? "bg-emerald-500 text-slate-950 border-emerald-300 shadow-sm"
+                : "bg-slate-800/90 hover:bg-[#ffd700] text-[#ffd700] hover:text-slate-900 border-[#ffd700]/50"
+            }`}
+          >
+            <Camera size={20} />
+          </button>
+
           <input 
             ref={inputRef}
             type="text" 
@@ -2043,7 +2254,9 @@ export default function App() {
                 ? "Ouvindo você falar..."
                 : voiceState === "requesting"
                 ? "Abrindo microfone..."
-                : "Pergunte ou toque no microfone..."
+                : pendingImage
+                ? "O que quer perguntar sobre essa imagem?"
+                : "Pergunte, envie uma foto ou toque no microfone..."
             }
             disabled={isProcessing || voiceState !== "idle"}
             autoComplete="off"
@@ -2055,7 +2268,7 @@ export default function App() {
               unlockAudioOnGesture();
               void handleSend(inputValue);
             }}
-            disabled={!inputValue.trim() || isProcessing || voiceState !== "idle"}
+            disabled={(!inputValue.trim() && !pendingImage) || isProcessing || voiceState !== "idle"}
             className="min-h-[44px] sm:min-h-[50px] bg-[#e94560] text-white border-none px-4 sm:px-[28px] rounded-[30px] font-bold cursor-pointer hover:bg-[#d6344d] transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5 select-none shrink-0 whitespace-nowrap text-sm sm:text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd700]"
           >
             <span>Enviar</span>
@@ -2091,9 +2304,21 @@ export default function App() {
               <h3 className="text-[#ffd700] font-bold text-lg leading-snug">
                 {modalImage.titulo}
               </h3>
-              {modalImage.credito && (
-                <p className="text-gray-400 text-xs mt-1">
-                  📷 Fonte: {modalImage.credito}
+              {(modalImage.fonte || modalImage.credito) && (
+                <p className="text-gray-300 text-xs mt-1.5">
+                  {modalImage.fonteUrl ? (
+                    <a
+                      href={modalImage.fonteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="underline decoration-[#ffd700]/70 hover:text-[#ffd700] transition-colors"
+                    >
+                      📷 Fonte: {modalImage.fonte || modalImage.credito}
+                    </a>
+                  ) : (
+                    <span>📷 Fonte: {modalImage.fonte || modalImage.credito}</span>
+                  )}
                 </p>
               )}
             </div>
@@ -2231,6 +2456,17 @@ export default function App() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Art Library Modal (52 artworks across 3 collections) */}
+      <ArtLibraryModal
+        isOpen={showArtLibrary}
+        onClose={() => setShowArtLibrary(false)}
+        onSelectObra={(obra: ObraBiblioteca) => {
+          unlockAudioOnGesture();
+          void handleSend(`Vamos ler a obra "${obra.titulo}" de ${obra.artista}!`, { obraId: obra.id });
+        }}
+        onOpenImagePicker={() => imageInputRef.current?.click()}
+      />
 
       {/* Offline Indicator */}
       <OfflineIndicator />
