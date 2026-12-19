@@ -17465,18 +17465,96 @@ function formatarGuiaObraParaPrompt(obra) {
   }
   return linhas.join("\n");
 }
+var ABERTURAS_LEITURA_OBRA = [
+  (t, a, n) => `Observe comigo **${t}**, de **${a}** (${n})! \u{1F440}\u{1F3A8}`,
+  (t, a, n) => `Observe com aten\xE7\xE3o **${t}**, de **${a}** (${n})! \u{1F50D}\u2728`,
+  (t, a, n) => `Vamos decifrar os segredos de **${t}**, de **${a}** (${n})! \u{1F9E9}\u{1F3A8}`,
+  (t, a, n) => `Que demais! Vamos explorar **${t}**, de **${a}** (${n})! \u{1F3A8}\u{1F50D}`,
+  (t, a, n) => `Vejamos o que **${a}** criou em **${t}** (${n})! \u{1F31F}\u{1F5BC}\uFE0F`,
+  (t, a, n) => `Vamos pensar sobre a obra **${t}**, de **${a}** (${n})! \u{1F4AD}\u{1F3A8}`,
+  (t, a, n) => `Descubra comigo **${t}**, de **${a}** (${n})! \u2728\u{1F50E}`,
+  (t, a, n) => `Aprecie essa leitura de **${t}**, de **${a}** (${n})! \u{1F4D6}\u{1F3A8}`,
+  (t, a, n) => `O que **${t}**, de **${a}** (${n}), nos conta? \u{1F5E3}\uFE0F\u{1F5BC}\uFE0F`,
+  (t, a, n) => `Que viagem! Chegamos diante de **${t}**, de **${a}** (${n})! \u{1F680}\u{1F3A8}`,
+  (t, a, n) => `Prepare a lupa de detetive para **${t}**, de **${a}** (${n})! \u{1F575}\uFE0F\u2728`,
+  (t, a, n) => `Repare nos detalhes de **${t}**, de **${a}** (${n})! \u{1F50E}\u{1F308}`,
+  (t, a, n) => `Olha s\xF3 que achado: **${t}**, de **${a}** (${n})! \u{1F929}\u{1F5BC}\uFE0F`,
+  (t, a, n) => `Que tal mergulhar em **${t}**, de **${a}** (${n})? \u{1F30A}\u{1F3A8}`,
+  (t, a, n) => `Vamos espiar de pertinho **${t}**, de **${a}** (${n})! \u{1F440}\u2728`,
+  (t, a, n) => `Hora de abrir a imagina\xE7\xE3o com **${t}**, de **${a}** (${n})! \u{1FA84}\u{1F3A8}`,
+  (t, a, n) => `Convido seus olhos para passear por **${t}**, de **${a}** (${n})! \u{1F5BC}\uFE0F\u{1F33F}`,
+  (t, a, n) => `Cada detalhe guarda uma pista em **${t}**, de **${a}** (${n})! \u{1F9ED}\u{1F3A8}`,
+  (t, a, n) => `Vamos desvendar a hist\xF3ria por tr\xE1s de **${t}**, de **${a}** (${n})! \u{1F4DC}\u2728`,
+  (t, a, n) => `D\xEA uma boa olhada em **${t}**, de **${a}** (${n})! \u{1F31F}\u{1F440}`,
+  (t, a, n) => `Que obra curiosa! Conhe\xE7a **${t}**, de **${a}** (${n})! \u{1F3AD}\u{1F50E}`,
+  (t, a, n) => `Entre comigo no universo de **${t}**, de **${a}** (${n})! \u{1F6AA}\u{1F308}`,
+  (t, a, n) => `Vamos escutar o que **${t}**, de **${a}** (${n}), tem a dizer! \u{1F3A7}\u{1F3A8}`,
+  (t, a, n) => `Que encontro especial! Aqui est\xE1 **${t}**, de **${a}** (${n})! \u{1F49B}\u{1F5BC}\uFE0F`,
+  (t, a, n) => `Vamos brincar de ler imagens com **${t}**, de **${a}** (${n})! \u{1F3B2}\u{1F3A8}`,
+  (t, a, n) => `Aproxime o olhar de **${t}**, obra de **${a}** (${n})! \u{1F52D}\u2728`,
+  (t, a, n) => `Olhe sem pressa para **${t}**, de **${a}** (${n})! \u23F3\u{1F5BC}\uFE0F`,
+  (t, a, n) => `O que chama mais sua aten\xE7\xE3o em **${t}**, de **${a}** (${n})? \u{1F914}\u{1F3A8}`,
+  (t, a, n) => `Vamos conversar com **${t}**, de **${a}** (${n})! \u{1F4AC}\u{1F5BC}\uFE0F`,
+  (t, a, n) => `Uma janela para outro mundo: **${t}**, de **${a}** (${n})! \u{1FA9F}\u2728`
+];
+var ROTULOS_LEITURA_OBRA = [
+  { vemos: "\u{1F440} **O que vemos:**", conta: "\u2728 **O que ela conta:**", curiosidade: "\u{1F4A1} **Curiosidade:**", pergunta: "\u{1F4AC} **Me conta:**" },
+  { vemos: "\u{1F50E} **Olhando de perto:**", conta: "\u{1F4D6} **A hist\xF3ria escondida:**", curiosidade: "\u{1F31F} **Sabia dessa?**", pergunta: "\u{1F914} **Agora me diz:**" },
+  { vemos: "\u{1F5BC}\uFE0F **Na cena aparece:**", conta: "\u{1F49B} **O que essa arte diz:**", curiosidade: "\u{1F9E9} **Segredinho da obra:**", pergunta: "\u{1F3A8} **Sua vez de observar:**" },
+  { vemos: "\u{1F441}\uFE0F **Dando uma espiadinha:**", conta: "\u{1F308} **Por tr\xE1s da cria\xE7\xE3o:**", curiosidade: "\u2728 **Detalhe legal:**", pergunta: "\u{1F4AD} **Quero saber de voc\xEA:**" },
+  { vemos: "\u{1F9ED} **Primeiras pistas:**", conta: "\u{1F5E3}\uFE0F **O recado da obra:**", curiosidade: "\u{1F388} **Fato curioso:**", pergunta: "\u2728 **E voc\xEA, o que acha?**" },
+  { vemos: "\u{1F3A8} **Cores, formas e detalhes:**", conta: "\u{1F30D} **Para imaginar juntos:**", curiosidade: "\u{1F50D} **Vale descobrir:**", pergunta: "\u{1F5E3}\uFE0F **Conta pra mim:**" }
+];
+var ultimasAberturasUsadas = [];
+var ultimoRotuloUsado = -1;
+function hashTextoSimples(texto) {
+  let hash = 0;
+  for (let i = 0; i < texto.length; i++) {
+    hash = hash * 31 + texto.charCodeAt(i) >>> 0;
+  }
+  return hash;
+}
+function escolherIndiceVariado(total, semente, recentes) {
+  const base = (hashTextoSimples(semente) + Math.floor(Math.random() * total)) % total;
+  let indice = base;
+  for (let tentativa = 0; tentativa < total; tentativa++) {
+    const candidato = (base + tentativa) % total;
+    if (!recentes.includes(candidato)) {
+      indice = candidato;
+      break;
+    }
+  }
+  recentes.push(indice);
+  const limiteHistorico = Math.min(8, total - 1);
+  while (recentes.length > limiteHistorico) {
+    recentes.shift();
+  }
+  return indice;
+}
 function formatarRespostaLeituraObraOffline(obra) {
-  return `Que demais! Vamos olhar juntos **${obra.titulo}**, de **${obra.artista}** (${obra.ano})! \u{1F3A8}\u{1F50D}
+  const indiceAbertura = escolherIndiceVariado(
+    ABERTURAS_LEITURA_OBRA.length,
+    obra.id,
+    ultimasAberturasUsadas
+  );
+  let indiceRotulo = (hashTextoSimples(obra.id) + Math.floor(Math.random() * ROTULOS_LEITURA_OBRA.length)) % ROTULOS_LEITURA_OBRA.length;
+  if (indiceRotulo === ultimoRotuloUsado) {
+    indiceRotulo = (indiceRotulo + 1) % ROTULOS_LEITURA_OBRA.length;
+  }
+  ultimoRotuloUsado = indiceRotulo;
+  const abertura = ABERTURAS_LEITURA_OBRA[indiceAbertura](obra.titulo, obra.artista, obra.ano);
+  const rotulos = ROTULOS_LEITURA_OBRA[indiceRotulo];
+  return `${abertura}
 
 ${obra.observacaoInicial}
 
-\u{1F440} **O que vemos:** ${obra.oQueVemos}
+${rotulos.vemos} ${obra.oQueVemos}
 
-\u2728 **O que ela conta:** ${obra.oQueConta}
+${rotulos.conta} ${obra.oQueConta}
 
-\u{1F4A1} **Curiosidade:** ${obra.curiosidade}
+${rotulos.curiosidade} ${obra.curiosidade}
 
-\u{1F4AC} **Me conta:** ${obra.perguntaCandinho}`;
+${rotulos.pergunta} ${obra.perguntaCandinho}`;
 }
 
 // src/utils/candinhoConversation.ts
@@ -18057,7 +18135,7 @@ ANTI-REPETI\xC7\xC3O:
       systemInstruction += "- A CRIAN\xC7A EST\xC1 COM DIFICULDADE OU CONFUSA.\n- Tranquilize com carinho ('Calma, errar ou achar dif\xEDcil faz parte de aprender!').\n- Simplifique bastante com palavras bem f\xE1ceis, frases curtas e UMA dica ou primeiro passinho pequeno e poss\xEDvel.\n- Pergunte gentilmente se desse jeito ficou mais claro.\n";
       break;
     case "leitura_obra":
-      systemInstruction += "- MODO DETETIVE DA ARTE \u2014 LEITURA DE OBRA COM A CRIAN\xC7A (AT\xC9 10 ANOS):\n- Ajude a crian\xE7a a perceber que a arte n\xE3o \xE9 s\xF3 para olhar: \xE9 para descobrir hist\xF3rias, fazer perguntas, imaginar outros mundos e conhecer jeitos diferentes de viver.\n- Conduza a leitura de forma viva, leve e conversada (3 a 5 frases gostosas de ler, SEM despejar listas numeradas de 8 itens nem text\xE3o escolar!):\n  1) Se for o come\xE7o da leitura da obra (ou uma imagem nova enviada pela crian\xE7a), convide ela a olhar bem de pertinho com entusiasmo (*'Vamos olhar juntos? O que voc\xEA percebe primeiro?'*), descreva brevemente o que aparece (cores, linhas, personagens, materiais), conte de forma simples quem criou e uma curiosidade divertida, lembre que n\xE3o existe uma \xFAnica resposta certa e termine com 1 pergunta de observa\xE7\xE3o!\n  2) Se a crian\xE7a j\xE1 estiver respondendo o que viu na obra (ou mandou uma imagem/desenho pr\xF3prio), reaja com alegria exata ao detalhe que ela notou, conte mais uma hist\xF3ria ou ideia aberta e convide para a brincadeira criativa (desenhar/inventar algo inspirado na obra)!\n  3) Se a obra for de artista ind\xEDgena ou afro-brasileiro, valorize sempre a cultura com respeito e contexto, mostrando que o artista est\xE1 contando a pr\xF3pria hist\xF3ria.\n  4) Se houver imagem enviada pela crian\xE7a, descreva de verdade o que voc\xEA v\xEA nela com linguagem carinhosa (se parecer um desenho infantil, elogie as cores, os tra\xE7os e pergunte sobre a hist\xF3ria do desenho!).\n";
+      systemInstruction += "- MODO DETETIVE DA ARTE \u2014 LEITURA DE OBRA COM A CRIAN\xC7A (AT\xC9 10 ANOS):\n- Ajude a crian\xE7a a perceber que a arte n\xE3o \xE9 s\xF3 para olhar: \xE9 para descobrir hist\xF3rias, fazer perguntas, imaginar outros mundos e conhecer jeitos diferentes de viver.\n- VARIE SEMPRE A FORMA DE COME\xC7AR (EVITE repetir 'Que demais!' em toda obra!). Use riqueza de express\xF5es naturais e acolhedoras, como: 'Observe comigo...', 'Observe com aten\xE7\xE3o...', 'Vamos decifrar...', 'Vejamos...', 'Vamos pensar sobre essa obra...', 'Descubra comigo...', 'Aprecie essa leitura...', 'O que essa obra nos conta?', 'Repare nos detalhes...', 'Vamos espiar de pertinho...', 'Que encontro especial!', 'Prepare a lupa de detetive...', 'Entre comigo nesse universo...', 'Olhe sem pressa...' ou 'Que viagem!'.\n- Conduza a leitura de forma viva, leve e conversada (3 a 5 frases gostosas de ler, SEM despejar listas numeradas de 8 itens nem text\xE3o escolar!):\n  1) Se for o come\xE7o da leitura da obra (ou uma imagem nova enviada pela crian\xE7a), convide ela a olhar bem de pertinho usando uma abertura diferente a cada obra, descreva brevemente o que aparece (cores, linhas, personagens, materiais), conte de forma simples quem criou e uma curiosidade divertida, lembre que n\xE3o existe uma \xFAnica resposta certa e termine com 1 pergunta de observa\xE7\xE3o!\n  2) Se a crian\xE7a j\xE1 estiver respondendo o que viu na obra (ou mandou uma imagem/desenho pr\xF3prio), reaja com alegria exata ao detalhe que ela notou, conte mais uma hist\xF3ria ou ideia aberta e convide para a brincadeira criativa (desenhar/inventar algo inspirado na obra)!\n  3) Se a obra for de artista ind\xEDgena ou afro-brasileiro, valorize sempre a cultura com respeito e contexto, mostrando que o artista est\xE1 contando a pr\xF3pria hist\xF3ria.\n  4) Se houver imagem enviada pela crian\xE7a, descreva de verdade o que voc\xEA v\xEA nela com linguagem carinhosa (se parecer um desenho infantil, elogie as cores, os tra\xE7os e pergunte sobre a hist\xF3ria do desenho!).\n";
       break;
     case "porta_aberta_infantil":
       systemInstruction += "- UNIVERSO INFANTIL ABERTO (sentimentos, curiosidades, esportes, brincadeiras, desenhos animados, mang\xE1s, animes, piadas, assuntos escolares).\n- Converse sobre o tema que a crian\xE7a pediu com alegria, conhecimento real e linguagem divertida de amigo!\n- Se ela pediu uma piada ou charada, conte uma bem engra\xE7ada e 100% inocente/leve para crian\xE7as (sem nenhuma palavra pesada!). Se falou de anime, mang\xE1, futebol ou escola, entre no assunto de verdade com detalhes legais sem tentar desviar o papo \xE0 for\xE7a para pintores.\n- Mantenha leve (3 a 5 frases) e termine puxando conversa sobre o gosto ou experi\xEAncia dela.\n";
