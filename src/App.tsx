@@ -14,8 +14,7 @@ import {
   VolumeX,
   Square,
   Loader2,
-  BookOpen,
-  Camera
+  BookOpen
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { bibliotecaCultural } from "./data/bibliotecaCultural";
@@ -1790,16 +1789,6 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setShowArtLibrary(true)}
-              className="min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#686de0] hover:bg-[#7c82f0] text-white transition-all flex items-center gap-1.5 text-xs border border-indigo-300/40 cursor-pointer font-semibold whitespace-nowrap shrink-0 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd700]"
-              title="Biblioteca de obras para ler com o Candinho"
-              aria-label="Abrir biblioteca de obras de arte"
-            >
-              <BookOpen size={15} />
-              <span className="hidden sm:inline">Ler Obras</span>
-            </button>
             <PWAInstallButton />
             <button
               type="button"
@@ -1819,22 +1808,20 @@ export default function App() {
             <button 
               type="button"
               onClick={handleShareLink}
-              className="min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-[#ffd700] hover:text-slate-900 transition-all text-slate-300 flex items-center gap-1.5 text-xs border border-slate-700 cursor-pointer font-medium whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd700]"
+              className="min-w-[40px] min-h-[40px] p-2 rounded-xl bg-slate-800/80 hover:bg-[#ffd700] hover:text-slate-900 transition-all text-slate-300 flex items-center justify-center border border-slate-700 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd700]"
               title="Compartilhar link do Candinho"
               aria-label="Compartilhar link do Candinho"
             >
-              <Share2 size={14} />
-              <span className="hidden md:inline">Compartilhar link</span>
+              <Share2 size={16} />
             </button>
             <button 
               type="button"
               onClick={clearChat}
-              className="min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-rose-500 hover:text-white transition-all text-slate-300 flex items-center gap-1.5 text-xs border border-slate-700 cursor-pointer font-medium whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd700]"
+              className="min-w-[40px] min-h-[40px] p-2 rounded-xl bg-slate-800/80 hover:bg-rose-500 hover:text-white transition-all text-slate-300 flex items-center justify-center border border-slate-700 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd700]"
               title="Recomeçar conversa"
               aria-label="Recomeçar conversa"
             >
-              <Trash2 size={14} />
-              <span className="hidden md:inline">Recomeçar</span>
+              <Trash2 size={16} />
             </button>
           </div>
         </header>
@@ -2196,7 +2183,7 @@ export default function App() {
           aria-hidden="true"
         />
 
-        {/* Input Area with Microphone, Camera/Image, Text Box and Send */}
+        {/* Input Area with Microphone, Art Library, Text Box and Send */}
         <div className="input-area flex items-center gap-2 sm:gap-2.5 w-full">
           <button
             type="button"
@@ -2230,17 +2217,17 @@ export default function App() {
 
           <button
             type="button"
-            onClick={() => imageInputRef.current?.click()}
+            onClick={() => setShowArtLibrary(true)}
             disabled={isProcessing || voiceState !== "idle"}
-            aria-label="Enviar foto de obra ou desenho para o Candinho ler"
-            title="Enviar foto de uma obra ou desenho"
+            aria-label="Abrir biblioteca de obras de arte"
+            title="Biblioteca de obras para ler com o Candinho"
             className={`min-w-[44px] min-h-[44px] sm:min-w-[50px] sm:min-h-[50px] rounded-full flex items-center justify-center transition-all cursor-pointer shrink-0 border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd700] disabled:opacity-50 ${
               pendingImage
                 ? "bg-emerald-500 text-slate-950 border-emerald-300 shadow-sm"
-                : "bg-slate-800/90 hover:bg-[#ffd700] text-[#ffd700] hover:text-slate-900 border-[#ffd700]/50"
+                : "bg-[#686de0] hover:bg-[#7c82f0] text-white border-indigo-300/60 shadow-sm"
             }`}
           >
-            <Camera size={20} />
+            <BookOpen size={20} />
           </button>
 
           <input 
@@ -2256,7 +2243,7 @@ export default function App() {
                 ? "Abrindo microfone..."
                 : pendingImage
                 ? "O que quer perguntar sobre essa imagem?"
-                : "Pergunte, envie uma foto ou toque no microfone..."
+                : "Pergunte, abra uma obra ou toque no microfone..."
             }
             disabled={isProcessing || voiceState !== "idle"}
             autoComplete="off"
