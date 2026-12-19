@@ -1668,13 +1668,98 @@ export function formatarGuiaObraParaPrompt(obra: ObraBiblioteca): string {
   return linhas.join("\n");
 }
 
+const ABERTURAS_LEITURA_OBRA: Array<(titulo: string, artista: string, ano: string) => string> = [
+  (t, a, n) => `Observe comigo **${t}**, de **${a}** (${n})! 👀🎨`,
+  (t, a, n) => `Observe com atenção **${t}**, de **${a}** (${n})! 🔍✨`,
+  (t, a, n) => `Vamos decifrar os segredos de **${t}**, de **${a}** (${n})! 🧩🎨`,
+  (t, a, n) => `Que demais! Vamos explorar **${t}**, de **${a}** (${n})! 🎨🔍`,
+  (t, a, n) => `Vejamos o que **${a}** criou em **${t}** (${n})! 🌟🖼️`,
+  (t, a, n) => `Vamos pensar sobre a obra **${t}**, de **${a}** (${n})! 💭🎨`,
+  (t, a, n) => `Descubra comigo **${t}**, de **${a}** (${n})! ✨🔎`,
+  (t, a, n) => `Aprecie essa leitura de **${t}**, de **${a}** (${n})! 📖🎨`,
+  (t, a, n) => `O que **${t}**, de **${a}** (${n}), nos conta? 🗣️🖼️`,
+  (t, a, n) => `Que viagem! Chegamos diante de **${t}**, de **${a}** (${n})! 🚀🎨`,
+  (t, a, n) => `Prepare a lupa de detetive para **${t}**, de **${a}** (${n})! 🕵️✨`,
+  (t, a, n) => `Repare nos detalhes de **${t}**, de **${a}** (${n})! 🔎🌈`,
+  (t, a, n) => `Olha só que achado: **${t}**, de **${a}** (${n})! 🤩🖼️`,
+  (t, a, n) => `Que tal mergulhar em **${t}**, de **${a}** (${n})? 🌊🎨`,
+  (t, a, n) => `Vamos espiar de pertinho **${t}**, de **${a}** (${n})! 👀✨`,
+  (t, a, n) => `Hora de abrir a imaginação com **${t}**, de **${a}** (${n})! 🪄🎨`,
+  (t, a, n) => `Convido seus olhos para passear por **${t}**, de **${a}** (${n})! 🖼️🌿`,
+  (t, a, n) => `Cada detalhe guarda uma pista em **${t}**, de **${a}** (${n})! 🧭🎨`,
+  (t, a, n) => `Vamos desvendar a história por trás de **${t}**, de **${a}** (${n})! 📜✨`,
+  (t, a, n) => `Dê uma boa olhada em **${t}**, de **${a}** (${n})! 🌟👀`,
+  (t, a, n) => `Que obra curiosa! Conheça **${t}**, de **${a}** (${n})! 🎭🔎`,
+  (t, a, n) => `Entre comigo no universo de **${t}**, de **${a}** (${n})! 🚪🌈`,
+  (t, a, n) => `Vamos escutar o que **${t}**, de **${a}** (${n}), tem a dizer! 🎧🎨`,
+  (t, a, n) => `Que encontro especial! Aqui está **${t}**, de **${a}** (${n})! 💛🖼️`,
+  (t, a, n) => `Vamos brincar de ler imagens com **${t}**, de **${a}** (${n})! 🎲🎨`,
+  (t, a, n) => `Aproxime o olhar de **${t}**, obra de **${a}** (${n})! 🔭✨`,
+  (t, a, n) => `Olhe sem pressa para **${t}**, de **${a}** (${n})! ⏳🖼️`,
+  (t, a, n) => `O que chama mais sua atenção em **${t}**, de **${a}** (${n})? 🤔🎨`,
+  (t, a, n) => `Vamos conversar com **${t}**, de **${a}** (${n})! 💬🖼️`,
+  (t, a, n) => `Uma janela para outro mundo: **${t}**, de **${a}** (${n})! 🪟✨`
+];
+
+const ROTULOS_LEITURA_OBRA = [
+  { vemos: "👀 **O que vemos:**", conta: "✨ **O que ela conta:**", curiosidade: "💡 **Curiosidade:**", pergunta: "💬 **Me conta:**" },
+  { vemos: "🔎 **Olhando de perto:**", conta: "📖 **A história escondida:**", curiosidade: "🌟 **Sabia dessa?**", pergunta: "🤔 **Agora me diz:**" },
+  { vemos: "🖼️ **Na cena aparece:**", conta: "💛 **O que essa arte diz:**", curiosidade: "🧩 **Segredinho da obra:**", pergunta: "🎨 **Sua vez de observar:**" },
+  { vemos: "👁️ **Dando uma espiadinha:**", conta: "🌈 **Por trás da criação:**", curiosidade: "✨ **Detalhe legal:**", pergunta: "💭 **Quero saber de você:**" },
+  { vemos: "🧭 **Primeiras pistas:**", conta: "🗣️ **O recado da obra:**", curiosidade: "🎈 **Fato curioso:**", pergunta: "✨ **E você, o que acha?**" },
+  { vemos: "🎨 **Cores, formas e detalhes:**", conta: "🌍 **Para imaginar juntos:**", curiosidade: "🔍 **Vale descobrir:**", pergunta: "🗣️ **Conta pra mim:**" }
+];
+
+const ultimasAberturasUsadas: number[] = [];
+let ultimoRotuloUsado = -1;
+
+function hashTextoSimples(texto: string): number {
+  let hash = 0;
+  for (let i = 0; i < texto.length; i++) {
+    hash = (hash * 31 + texto.charCodeAt(i)) >>> 0;
+  }
+  return hash;
+}
+
+function escolherIndiceVariado(total: number, semente: string, recentes: number[]): number {
+  const base = (hashTextoSimples(semente) + Math.floor(Math.random() * total)) % total;
+  let indice = base;
+  for (let tentativa = 0; tentativa < total; tentativa++) {
+    const candidato = (base + tentativa) % total;
+    if (!recentes.includes(candidato)) {
+      indice = candidato;
+      break;
+    }
+  }
+  recentes.push(indice);
+  const limiteHistorico = Math.min(8, total - 1);
+  while (recentes.length > limiteHistorico) {
+    recentes.shift();
+  }
+  return indice;
+}
+
 export function formatarRespostaLeituraObraOffline(obra: ObraBiblioteca): string {
+  const indiceAbertura = escolherIndiceVariado(
+    ABERTURAS_LEITURA_OBRA.length,
+    obra.id,
+    ultimasAberturasUsadas
+  );
+  let indiceRotulo = (hashTextoSimples(obra.id) + Math.floor(Math.random() * ROTULOS_LEITURA_OBRA.length)) % ROTULOS_LEITURA_OBRA.length;
+  if (indiceRotulo === ultimoRotuloUsado) {
+    indiceRotulo = (indiceRotulo + 1) % ROTULOS_LEITURA_OBRA.length;
+  }
+  ultimoRotuloUsado = indiceRotulo;
+
+  const abertura = ABERTURAS_LEITURA_OBRA[indiceAbertura](obra.titulo, obra.artista, obra.ano);
+  const rotulos = ROTULOS_LEITURA_OBRA[indiceRotulo];
+
   return (
-    `Que demais! Vamos olhar juntos **${obra.titulo}**, de **${obra.artista}** (${obra.ano})! 🎨🔍\n\n` +
+    `${abertura}\n\n` +
     `${obra.observacaoInicial}\n\n` +
-    `👀 **O que vemos:** ${obra.oQueVemos}\n\n` +
-    `✨ **O que ela conta:** ${obra.oQueConta}\n\n` +
-    `💡 **Curiosidade:** ${obra.curiosidade}\n\n` +
-    `💬 **Me conta:** ${obra.perguntaCandinho}`
+    `${rotulos.vemos} ${obra.oQueVemos}\n\n` +
+    `${rotulos.conta} ${obra.oQueConta}\n\n` +
+    `${rotulos.curiosidade} ${obra.curiosidade}\n\n` +
+    `${rotulos.pergunta} ${obra.perguntaCandinho}`
   );
 }
