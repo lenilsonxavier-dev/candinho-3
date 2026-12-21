@@ -21,6 +21,11 @@ import {
   formatarRespostaLeituraObraOffline,
   ObraBiblioteca
 } from "./src/data/bibliotecaObrasCandinho.js";
+import {
+  encontrarRegistroEnciclopedia,
+  formatarRespostaEnciclopediaOffline,
+  construirImagemRegistroEnciclopedia
+} from "./src/data/enciclopediaArteMundo.js";
 import { BANCO_ESTADOS_BRASIL } from "./src/data/estadosBrasilCultural.js";
 
 const app = express();
@@ -1941,9 +1946,14 @@ app.post("/api/groq", async (req: Request, res: Response) => {
     let textoFinal = "";
     let infoExtra = { nascimento: "", morte: "", estilo: "" };
 
-    // Busca na Biblioteca de Leitura de Obras (52 obras para crianças)
+    // Busca na Biblioteca de Leitura de Obras (80 obras para crianças)
     const obraSelecionada = !acabouDeSeApresentar && !imagemEnviada
       ? encontrarObraNaBiblioteca(mensagem, typeof obraId === "string" ? obraId : null)
+      : null;
+
+    // Busca na Enciclopédia "Arte e Mundo" (relações entre arte e outras áreas)
+    const registroEnciclopedia = !acabouDeSeApresentar && !imagemEnviada && !obraSelecionada
+      ? encontrarRegistroEnciclopedia(mensagem)
       : null;
 
     // Busca na curadoria local (para dados verídicos, metadados, imagens e fallback offline)
@@ -1956,6 +1966,12 @@ app.post("/api/groq", async (req: Request, res: Response) => {
         nascimento: obraSelecionada.ano || "---",
         morte: obraSelecionada.artista || "---",
         estilo: obraSelecionada.colecao || "Arte"
+      };
+    } else if (registroEnciclopedia) {
+      infoExtra = {
+        nascimento: "---",
+        morte: "---",
+        estilo: registroEnciclopedia.tema
       };
     } else if (localResult?.matchedKey && lib[localResult.matchedKey]) {
       const item = lib[localResult.matchedKey];
@@ -1975,6 +1991,7 @@ app.post("/api/groq", async (req: Request, res: Response) => {
       localReply: localResult?.reply,
       acabouDeSeApresentar,
       obraSelecionada,
+      registroEnciclopedia,
       imagemEnviada
     });
 
@@ -1982,7 +1999,7 @@ app.post("/api/groq", async (req: Request, res: Response) => {
     const containsImageKeywords = /\b(mostra|mostre|ver|veja|imagem|imagens|foto|fotos|quadro|quadros|pintura|pinturas|desenho|desenhos|retrato|retratos|ilustra\w*)\b/.test(nMsg);
 
     // 1. Resposta mandatória literal (se aplicável)
-    if (!obraSelecionada && !imagemEnviada && localResult && deveRetornarExatoSemIA(localResult.matchedKey)) {
+    if (!obraSelecionada && !registroEnciclopedia && !imagemEnviada && localResult && deveRetornarExatoSemIA(localResult.matchedKey)) {
       textoFinal = localResult.reply;
     } else if (ai) {
       // 2. PRIORIDADE PARA IA CONVERSACIONAL (com memória, continuidade, leitura de obras e visão multimodal)
@@ -1996,6 +2013,8 @@ app.post("/api/groq", async (req: Request, res: Response) => {
           "Que legal você mandar uma imagem! 🎨 No momento eu preciso estar conectado à minha internet mágica para enxergar fotos novas, mas posso ler junto com você qualquer uma das obras da nossa **Biblioteca de Obras**! Quer escolher uma?";
       } else if (obraSelecionada) {
         textoFinal = formatarRespostaLeituraObraOffline(obraSelecionada);
+      } else if (registroEnciclopedia && analise.modo !== "acolhimento_emocional" && analise.modo !== "correcao_dialogo" && analise.modo !== "fora_do_campo_seguro") {
+        textoFinal = formatarRespostaEnciclopediaOffline(registroEnciclopedia);
       } else if (acabouDeSeApresentar && nomeCrianca) {
         const saudacoes = [
           `Que legal te conhecer, **${nomeCrianca}**! 🎨 Sobre o que você gostaria de conversar, desenhar ou descobrir hoje?`,
@@ -2046,6 +2065,8 @@ app.post("/api/groq", async (req: Request, res: Response) => {
 
     if (permitirImagemNesteTurno && obraSelecionada) {
       imagemResult = await buscarImagemObraBiblioteca(obraSelecionada);
+    } else if (permitirImagemNesteTurno && registroEnciclopedia?.imagemUrl) {
+      imagemResult = construirImagemRegistroEnciclopedia(registroEnciclopedia);
     } else if (permitirImagemNesteTurno && (analise.shouldSearchImage || containsImageKeywords)) {
       if (isEstadoOuRegiaoCultural) {
         imagemResult = localResult?.image || {
@@ -2107,6 +2128,7 @@ app.post("/api/groq", async (req: Request, res: Response) => {
       googleArts: {
         url:
           obraSelecionada?.fonteUrl ||
+          registroEnciclopedia?.fonteUrl ||
           `https://artsandculture.google.com/search?q=${encodeURIComponent(
             obraSelecionada ? `${obraSelecionada.titulo} ${obraSelecionada.artista}` : mensagem
           )}`

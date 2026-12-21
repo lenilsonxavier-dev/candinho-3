@@ -23,6 +23,11 @@ import {
   encontrarObraNaBiblioteca,
   formatarRespostaLeituraObraOffline
 } from "./data/bibliotecaObrasCandinho";
+import {
+  encontrarRegistroEnciclopedia,
+  formatarRespostaEnciclopediaOffline,
+  construirImagemRegistroEnciclopedia
+} from "./data/enciclopediaArteMundo";
 import { resolverMensagemLocalmente, extrairNome } from "./utils/conversationalEngine";
 import Typewriter from "./components/Typewriter";
 import { PWAInstallButton } from "./components/PWAInstallButton";
@@ -811,6 +816,10 @@ export default function App() {
       ? encontrarObraNaBiblioteca(queryText, options?.obraId)
       : null;
 
+    const enciclopediaLocal = !imagemParaEnviar && !obraLocal
+      ? encontrarRegistroEnciclopedia(queryText)
+      : null;
+
     const localResult = !imagemParaEnviar
       ? resolverMensagemLocalmente(queryText, bibliotecaCultural)
       : null;
@@ -861,15 +870,22 @@ export default function App() {
         lowerQuery.startsWith("porque") ||
         lowerQuery.startsWith("porquê");
 
+      const enciclopediaImage =
+        enciclopediaLocal && !isEmotionalQuery
+          ? construirImagemRegistroEnciclopedia(enciclopediaLocal)
+          : null;
+
       // Online: trust server image decision unless the user explicitly asked to see an image
       const resolvedOnlineImage = data.image
         ? {
             imagemUrl: data.image.imagemUrl,
             titulo: data.image.titulo || "Obra de arte",
             credito: data.image.credito || "Wikimedia Commons",
-            fonte: data.image.fonte || obraLocal?.fonte,
-            fonteUrl: data.image.fonteUrl || obraLocal?.fonteUrl
+            fonte: data.image.fonte || obraLocal?.fonte || enciclopediaLocal?.fonte,
+            fonteUrl: data.image.fonteUrl || obraLocal?.fonteUrl || enciclopediaLocal?.fonteUrl
           }
+        : enciclopediaImage
+        ? enciclopediaImage
         : containsImageKeywords && obraLocal?.imagemUrl
         ? {
             imagemUrl: obraLocal.imagemUrl,
@@ -889,13 +905,21 @@ export default function App() {
       const shouldAutoShowImage = Boolean(resolvedOnlineImage) && (
         containsImageKeywords ||
         isArtistMatched ||
+        Boolean(enciclopediaImage) ||
         !!data.matchedKey ||
         isComoOrPorqueQuery ||
         Boolean(data.image)
       );
 
       // Clean local result custom text if child's name was extracted client-side but not server-side
-      let replyToShow = data.reply || (obraLocal ? formatarRespostaLeituraObraOffline(obraLocal) : localResult?.reply) || "Ops! Minhas tintas secaram. Pode repetir? 🎨";
+      let replyToShow =
+        data.reply ||
+        (obraLocal
+          ? formatarRespostaLeituraObraOffline(obraLocal)
+          : enciclopediaLocal
+          ? formatarRespostaEnciclopediaOffline(enciclopediaLocal)
+          : localResult?.reply) ||
+        "Ops! Minhas tintas secaram. Pode repetir? 🎨";
       if (nomeEncontrado && !data.nomeCrianca && !data.reply && localResult) {
         replyToShow = `Que espetáculo de nome, **${nomeEncontrado}**! 🎨 Que alegria gigante ter você aqui comigo na minha paleta de descobertas! ✨\n\n${replyToShow}`;
       }
@@ -922,10 +946,17 @@ export default function App() {
       console.error(error);
       let fallbackText = obraLocal
         ? formatarRespostaLeituraObraOffline(obraLocal)
+        : enciclopediaLocal && !isEmotionalQuery
+        ? formatarRespostaEnciclopediaOffline(enciclopediaLocal)
         : localResult?.reply || "Ops! Minha paleta bagunçou. Pode repetir? 🎨";
-      if (nomeEncontrado && localResult && !obraLocal) {
+      if (nomeEncontrado && localResult && !obraLocal && !enciclopediaLocal) {
         fallbackText = `Que espetáculo de nome, **${nomeEncontrado}**! 🎨 Que alegria gigante ter você aqui comigo na minha paleta de descobertas! ✨\n\n${fallbackText}`;
       }
+
+      const enciclopediaOfflineImg =
+        enciclopediaLocal && !isEmotionalQuery
+          ? construirImagemRegistroEnciclopedia(enciclopediaLocal)
+          : null;
 
       const offlineImage = obraLocal?.imagemUrl
         ? {
@@ -935,6 +966,8 @@ export default function App() {
             fonte: obraLocal.fonte || obraLocal.creditoImagem || obraLocal.artista,
             fonteUrl: obraLocal.fonteUrl
           }
+        : enciclopediaOfflineImg
+        ? enciclopediaOfflineImg
         : localResult?.image
         ? {
             imagemUrl: localResult.image.imagemUrl,
@@ -952,7 +985,7 @@ export default function App() {
         lowerQuery.startsWith("porque") || 
         lowerQuery.startsWith("porquê");
 
-      const shouldAutoShowImage = Boolean(offlineImage) && (containsImageKeywords || isArtistMatched || !!localResult?.matchedKey || isComoOrPorqueQueryCatch);
+      const shouldAutoShowImage = Boolean(offlineImage) && (containsImageKeywords || isArtistMatched || Boolean(enciclopediaOfflineImg) || !!localResult?.matchedKey || isComoOrPorqueQueryCatch);
 
       const errorMessage: Message = {
         id: `error-${Date.now()}`,

@@ -17,6 +17,11 @@ import {
   formatarRespostaLeituraObraOffline,
   ObraBiblioteca
 } from "../src/data/bibliotecaObrasCandinho.js";
+import {
+  encontrarRegistroEnciclopedia,
+  formatarRespostaEnciclopediaOffline,
+  construirImagemRegistroEnciclopedia
+} from "../src/data/enciclopediaArteMundo.js";
 
 const GITHUB_BASE = "https://raw.githubusercontent.com/lenilsonxavier-dev/Candinho2.0/main/data/";
 const apiKey = process.env.GEMINI_API_KEY || "";
@@ -1546,6 +1551,10 @@ export default async function handler(req: any, res: any) {
       ? encontrarObraNaBiblioteca(mensagem, typeof obraId === "string" ? obraId : null)
       : null;
 
+    const registroEnciclopedia = !acabouDeSeApresentar && !imagemEnviada && !obraSelecionada
+      ? encontrarRegistroEnciclopedia(mensagem)
+      : null;
+
     const localResult = !acabouDeSeApresentar && !imagemEnviada
       ? resolverMensagemLocalmente(mensagem, lib)
       : null;
@@ -1555,6 +1564,12 @@ export default async function handler(req: any, res: any) {
         nascimento: obraSelecionada.ano || "---",
         morte: obraSelecionada.artista || "---",
         estilo: obraSelecionada.colecao || "Arte"
+      };
+    } else if (registroEnciclopedia) {
+      infoExtra = {
+        nascimento: "---",
+        morte: "---",
+        estilo: registroEnciclopedia.tema
       };
     } else if (localResult?.matchedKey && lib[localResult.matchedKey]) {
       const item = lib[localResult.matchedKey];
@@ -1574,6 +1589,7 @@ export default async function handler(req: any, res: any) {
       localReply: localResult?.reply,
       acabouDeSeApresentar,
       obraSelecionada,
+      registroEnciclopedia,
       imagemEnviada
     });
 
@@ -1581,7 +1597,7 @@ export default async function handler(req: any, res: any) {
     const containsImageKeywords = /\b(mostra|mostre|ver|veja|imagem|imagens|foto|fotos|quadro|quadros|pintura|pinturas|desenho|desenhos|retrato|retratos|ilustra\w*)\b/.test(nMsg);
 
     // 1. Resposta literal obrigatória apenas quando aplicável
-    if (!obraSelecionada && !imagemEnviada && localResult && deveRetornarExatoSemIA(localResult.matchedKey)) {
+    if (!obraSelecionada && !registroEnciclopedia && !imagemEnviada && localResult && deveRetornarExatoSemIA(localResult.matchedKey)) {
       textoFinal = localResult.reply;
     } else if (ai) {
       // 2. PRIORIDADE PARA IA CONVERSACIONAL
@@ -1595,6 +1611,8 @@ export default async function handler(req: any, res: any) {
           "Que legal você mandar uma imagem! 🎨 No momento eu preciso estar conectado à minha internet mágica para enxergar fotos novas, mas posso ler junto com você qualquer uma das obras da nossa **Biblioteca de Obras**! Quer escolher uma?";
       } else if (obraSelecionada) {
         textoFinal = formatarRespostaLeituraObraOffline(obraSelecionada);
+      } else if (registroEnciclopedia && analise.modo !== "acolhimento_emocional" && analise.modo !== "correcao_dialogo" && analise.modo !== "fora_do_campo_seguro") {
+        textoFinal = formatarRespostaEnciclopediaOffline(registroEnciclopedia);
       } else if (acabouDeSeApresentar && nomeCrianca) {
         const saudacoes = [
           `Que legal te conhecer, **${nomeCrianca}**! 🎨 Sobre o que você gostaria de conversar, desenhar ou descobrir hoje?`,
@@ -1645,6 +1663,8 @@ export default async function handler(req: any, res: any) {
 
     if (permitirImagemNesteTurno && obraSelecionada) {
       imagemResult = await buscarImagemObraBiblioteca(obraSelecionada);
+    } else if (permitirImagemNesteTurno && registroEnciclopedia?.imagemUrl) {
+      imagemResult = construirImagemRegistroEnciclopedia(registroEnciclopedia);
     } else if (permitirImagemNesteTurno && (analise.shouldSearchImage || containsImageKeywords)) {
       if (isEstadoOuRegiaoCultural) {
         imagemResult = localResult?.image || {
@@ -1705,6 +1725,7 @@ export default async function handler(req: any, res: any) {
       googleArts: {
         url:
           obraSelecionada?.fonteUrl ||
+          registroEnciclopedia?.fonteUrl ||
           `https://artsandculture.google.com/search?q=${encodeURIComponent(
             obraSelecionada ? `${obraSelecionada.titulo} ${obraSelecionada.artista}` : mensagem
           )}`

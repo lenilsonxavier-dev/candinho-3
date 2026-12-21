@@ -4,6 +4,10 @@ import {
   ObraBiblioteca,
   formatarGuiaObraParaPrompt
 } from "../data/bibliotecaObrasCandinho.js";
+import {
+  RegistroEnciclopedia,
+  formatarRegistroEnciclopediaParaPrompt
+} from "../data/enciclopediaArteMundo.js";
 
 export type ModoConversaCandinho =
   | "acolhimento_emocional"
@@ -46,6 +50,7 @@ export interface AnaliseConversaInput {
   localReply?: string;
   acabouDeSeApresentar?: boolean;
   obraSelecionada?: ObraBiblioteca | null;
+  registroEnciclopedia?: RegistroEnciclopedia | null;
   imagemEnviada?: ImagemEnviadaInput | null;
 }
 
@@ -305,6 +310,7 @@ export function analisarEstadoConversa(input: AnaliseConversaInput): AnaliseConv
     localReply,
     acabouDeSeApresentar,
     obraSelecionada,
+    registroEnciclopedia,
     imagemEnviada
   } = input;
 
@@ -316,9 +322,13 @@ export function analisarEstadoConversa(input: AnaliseConversaInput): AnaliseConv
   const correcaoBot = SINAIS_CORRECAO_BOT.some((p) => normMsg.includes(p));
 
   // 2. Temas explícitos que indicam transição de assunto / universo infantil / arte / leitura de obras
-  const ehEmocionalExplicitoAtual = PALAVRAS_EMOCIONAIS.some((p) => normMsg.includes(p));
+  const desabafoPessoal = /\b(estou|to|tô|fiquei|me sinto|sinto|acabei de|perdi|me deixaram|me bateram|ninguem gosta|nao tenho amigos)\b/.test(normMsg);
+  const ehEmocionalExplicitoAtual =
+    PALAVRAS_EMOCIONAIS.some((p) => normMsg.includes(p)) &&
+    (!registroEnciclopedia || desabafoPessoal);
   const contemArteOuCultura =
     Boolean(obraSelecionada) ||
+    Boolean(registroEnciclopedia) ||
     Boolean(imagemEnviada) ||
     Boolean(
       localMatchedKey &&
@@ -443,8 +453,10 @@ export function analisarEstadoConversa(input: AnaliseConversaInput): AnaliseConv
     modo = "dificuldade_aprendizagem";
   } else if (trocaAssunto) {
     modo = "troca_de_assunto";
-  } else if (Boolean(imagemEnviada) || Boolean(obraSelecionada) || querLerObraExplicito || emContinuidadeLeituraObra) {
+  } else if (Boolean(imagemEnviada) || Boolean(obraSelecionada) || (querLerObraExplicito && !registroEnciclopedia) || (emContinuidadeLeituraObra && !registroEnciclopedia)) {
     modo = "leitura_obra";
+  } else if (registroEnciclopedia) {
+    modo = "explicacao_adaptada";
   } else if (isCriacaoTexto && !localMatchedKey?.startsWith("estado_cultura_")) {
     modo = "oficina_criativa";
   } else if (contemUniversoInfantil && !contemArteOuCultura) {
@@ -478,10 +490,12 @@ export function analisarEstadoConversa(input: AnaliseConversaInput): AnaliseConv
     !correcaoBot &&
     !sinalDificuldade &&
     (Boolean(obraSelecionada) ||
+      Boolean(registroEnciclopedia?.imagemUrl) ||
       pediuImagemExplicitamente ||
       Boolean(acabouDeSeApresentar) ||
-      (temChaveArtisticaLocal && temPedidoExplicitoDeArte && modo !== "conversa_curta_continuidade") ||
-      (modo === "explicacao_adaptada" && temPedidoExplicitoDeArte));
+      (!registroEnciclopedia &&
+        ((temChaveArtisticaLocal && temPedidoExplicitoDeArte && modo !== "conversa_curta_continuidade") ||
+          (modo === "explicacao_adaptada" && temPedidoExplicitoDeArte))));
 
   // 7. Montagem do System Prompt natural, empático e conectado ao universo infantil
   const aberturasRecentes = extrairAberturasRecentes(historico);
@@ -600,11 +614,22 @@ export function analisarEstadoConversa(input: AnaliseConversaInput): AnaliseConv
     systemInstruction += `\n${formatarGuiaObraParaPrompt(obraSelecionada)}\n`;
   }
 
-  // Só injeta texto curatorial quando NÃO for acolhimento emocional nem correção de deslize nem ficha de obra dedicada
+  if (
+    registroEnciclopedia &&
+    !obraSelecionada &&
+    modo !== "acolhimento_emocional" &&
+    modo !== "correcao_dialogo" &&
+    modo !== "fora_do_campo_seguro"
+  ) {
+    systemInstruction += `\n${formatarRegistroEnciclopediaParaPrompt(registroEnciclopedia)}\n`;
+  }
+
+  // Só injeta texto curatorial quando NÃO for acolhimento emocional nem correção de deslize nem ficha de obra dedicada nem registro da enciclopédia
   const curatorialDigest = resumirContextoCuratorial(localReply, localMatchedKey);
   if (
     curatorialDigest &&
     !obraSelecionada &&
+    !registroEnciclopedia &&
     modo !== "acolhimento_emocional" &&
     modo !== "correcao_dialogo" &&
     modo !== "dificuldade_aprendizagem"
