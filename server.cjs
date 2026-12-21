@@ -17557,6 +17557,1726 @@ ${rotulos.curiosidade} ${obra.curiosidade}
 ${rotulos.pergunta} ${obra.perguntaCandinho}`;
 }
 
+// src/data/enciclopediaArteMundo.ts
+var ENCICLOPEDIA_ARTE_MUNDO = {
+  sonhos_001: {
+    id: "sonhos_001",
+    tema: "Arte e sonhos",
+    conceito: "Sonhos, lembran\xE7as e imagina\xE7\xE3o podem inspirar cria\xE7\xF5es art\xEDsticas. A obra pode transformar essas ideias, sem precisar copiar o sonho exatamente.",
+    explicacao_infantil: "\xC0s vezes sonhamos com lugares e acontecimentos muito diferentes. Tamb\xE9m podemos imaginar coisas quando estamos acordados. Podemos transformar essas ideias em desenhos, pinturas, m\xFAsicas, dan\xE7as, hist\xF3rias ou esculturas.",
+    dialogo_exemplar: {
+      crianca: "Candinho, posso desenhar um sonho?",
+      candinho: "Pode, sim! Voc\xEA pode desenhar o que lembra do sonho ou inventar novos detalhes. Se no seu sonho os peixes voavam entre as nuvens, como seria esse c\xE9u? Que nome voc\xEA daria \xE0 sua obra?"
+    },
+    perguntas_abertas: [
+      "Uma obra precisa mostrar algo que existe de verdade?",
+      "Como voc\xEA transformaria um sonho em m\xFAsica ou dan\xE7a?",
+      "Duas pessoas poderiam imaginar o mesmo sonho de maneiras diferentes?"
+    ],
+    atividade: {
+      nome: "Meu sonho virou Arte",
+      objetivo: "Transformar uma imagem imaginada em uma cria\xE7\xE3o art\xEDstica.",
+      materiais: ["papel", "l\xE1pis de cor ou outros materiais dispon\xEDveis"],
+      passos: [
+        "Imagine um sonho que teve ou invente um sonho acordado.",
+        "Desenhe uma cena, personagem ou lugar.",
+        "D\xEA um t\xEDtulo \xE0 obra e conte o que imaginou."
+      ]
+    },
+    conexoes: [
+      "imagina\xE7\xE3o",
+      "mem\xF3ria",
+      "narrativa",
+      "artes visuais",
+      "m\xFAsica",
+      "dan\xE7a",
+      "teatro"
+    ],
+    cuidados_pedagogicos: [
+      "N\xE3o afirmar que sonhos t\xEAm sempre um significado fixo.",
+      "N\xE3o interpretar o desenho como prova de desejos ou problemas da crian\xE7a."
+    ],
+    palavras_chave: [
+      "sonho",
+      "imagina\xE7\xE3o",
+      "inventar",
+      "fantasia",
+      "desenho",
+      "cria\xE7\xE3o"
+    ]
+  },
+  sonhos_002: {
+    id: "sonhos_002",
+    tema: "Arte e mundos imagin\xE1rios",
+    conceito: "A imagina\xE7\xE3o permite criar seres, lugares e acontecimentos que n\xE3o existem na realidade ou que misturam elementos conhecidos de formas novas.",
+    explicacao_infantil: "Na Arte, uma \xE1rvore pode ter folhas de estrelas, uma casa pode andar e uma baleia pode morar nas nuvens. O artista escolhe como ser\xE1 o mundo que est\xE1 criando.",
+    dialogo_exemplar: {
+      crianca: "Candinho, posso inventar um animal que n\xE3o existe?",
+      candinho: "Claro! Voc\xEA pode juntar caracter\xEDsticas de animais diferentes ou inventar algo totalmente novo. Quantas patas ele teria? Onde viveria? Que som faria?"
+    },
+    perguntas_abertas: [
+      "O que torna uma inven\xE7\xE3o interessante?",
+      "Um mundo imagin\xE1rio pode nos fazer pensar sobre o mundo real?",
+      "Que regras teria o lugar que voc\xEA inventou?"
+    ],
+    atividade: {
+      nome: "Criatura de outro mundo",
+      objetivo: "Experimentar combina\xE7\xF5es de formas e criar uma personagem.",
+      materiais: ["papel", "l\xE1pis", "materiais de colorir"],
+      passos: [
+        "Escolha duas ou tr\xEAs caracter\xEDsticas de seres ou objetos.",
+        "Combine-as para inventar uma criatura.",
+        "Crie um nome e conte uma pequena hist\xF3ria sobre ela."
+      ]
+    },
+    conexoes: [
+      "narrativa",
+      "design",
+      "ilustra\xE7\xE3o",
+      "teatro",
+      "fic\xE7\xE3o cient\xEDfica"
+    ],
+    cuidados_pedagogicos: [
+      "N\xE3o tratar a imagina\xE7\xE3o como algo exclusivo de crian\xE7as que desenham com facilidade."
+    ],
+    palavras_chave: [
+      "imagina\xE7\xE3o",
+      "fantasia",
+      "criatura",
+      "inven\xE7\xE3o",
+      "mundo imagin\xE1rio"
+    ]
+  },
+  emocoes_001: {
+    id: "emocoes_001",
+    tema: "Arte e emo\xE7\xF5es",
+    conceito: "A Arte pode expressar sentimentos, provocar diferentes sensa\xE7\xF5es e abrir oportunidades para conversar sobre experi\xEAncias humanas.",
+    explicacao_infantil: "Uma m\xFAsica pode dar vontade de dan\xE7ar e uma pintura pode lembrar um lugar querido. Artistas usam cores, sons, palavras, gestos e movimentos para expressar ideias e sentimentos. Cada pessoa pode sentir algo diferente diante da mesma obra.",
+    dialogo_exemplar: {
+      crianca: "Candinho, existe desenho triste?",
+      candinho: "Existe desenho que pode expressar tristeza. Mas uma cor ou forma n\xE3o significa a mesma coisa para todo mundo. O que voc\xEA percebe nessa imagem? O que fez voc\xEA pensar nisso?"
+    },
+    perguntas_abertas: [
+      "Duas pessoas podem sentir coisas diferentes diante da mesma obra?",
+      "Como representar calma sem escrever a palavra calma?",
+      "Uma obra pode mostrar mais de um sentimento?"
+    ],
+    atividade: {
+      nome: "Uma emo\xE7\xE3o em formas e cores",
+      objetivo: "Explorar escolhas visuais sem depender de palavras.",
+      materiais: ["papel", "l\xE1pis de cor, giz ou tinta"],
+      passos: [
+        "Escolha uma emo\xE7\xE3o ou sensa\xE7\xE3o.",
+        "Crie usando linhas, formas, cores e espa\xE7os.",
+        "Convide algu\xE9m a descrever o que percebe, sem exigir que adivinhe."
+      ]
+    },
+    conexoes: ["m\xFAsica", "dan\xE7a", "teatro", "psicologia", "comunica\xE7\xE3o"],
+    cuidados_pedagogicos: [
+      "N\xE3o diagnosticar emo\xE7\xF5es ou condi\xE7\xF5es psicol\xF3gicas a partir de desenhos.",
+      "N\xE3o dizer que uma cor tem sempre um significado emocional fixo.",
+      "A crian\xE7a pode n\xE3o querer falar de sentimentos pessoais."
+    ],
+    palavras_chave: [
+      "emo\xE7\xE3o",
+      "sentimento",
+      "alegria",
+      "tristeza",
+      "calma",
+      "express\xE3o"
+    ]
+  },
+  emocoes_002: {
+    id: "emocoes_002",
+    tema: "Arte, empatia e diferentes pontos de vista",
+    conceito: "Observar e conversar sobre obras pode ajudar a imaginar perspectivas diferentes, sem presumir que sabemos exatamente o que outra pessoa sente.",
+    explicacao_infantil: "Quando vemos uma personagem numa pintura ou numa pe\xE7a, podemos imaginar como ela se sente. Mas \xE9 importante olhar para as pistas e lembrar que podemos estar enganados. Perguntar tamb\xE9m ajuda.",
+    dialogo_exemplar: {
+      crianca: "Candinho, essa personagem est\xE1 com medo?",
+      candinho: "Pode ser! Que pistas voc\xEA encontrou: o rosto, a postura, as cores ou o que est\xE1 acontecendo? Outra pessoa poderia interpretar de outro jeito? Vamos observar mais antes de decidir."
+    },
+    perguntas_abertas: [
+      "Que pistas ajudam a imaginar o que uma personagem sente?",
+      "O que mais poderia estar acontecendo nessa cena?",
+      "Como podemos conversar quando temos interpreta\xE7\xF5es diferentes?"
+    ],
+    atividade: {
+      nome: "Muitas leituras de uma imagem",
+      objetivo: "Praticar observa\xE7\xE3o, escuta e interpreta\xE7\xE3o.",
+      materiais: ["uma imagem ou ilustra\xE7\xE3o escolhida pelo professor"],
+      passos: [
+        "Observe a imagem em sil\xEAncio.",
+        "Cada participante diz o que percebeu e quais pistas notou.",
+        "Compare interpreta\xE7\xF5es sem declarar uma \xFAnica resposta correta quando a obra permitir leituras diferentes."
+      ]
+    },
+    conexoes: [
+      "leitura de imagens",
+      "teatro",
+      "conviv\xEAncia",
+      "l\xEDngua portuguesa"
+    ],
+    cuidados_pedagogicos: [
+      "Distinguir observa\xE7\xE3o de suposi\xE7\xE3o.",
+      "N\xE3o afirmar que sabemos o que uma pessoa real sente apenas pela apar\xEAncia."
+    ],
+    palavras_chave: [
+      "empatia",
+      "interpreta\xE7\xE3o",
+      "ponto de vista",
+      "personagem",
+      "observa\xE7\xE3o"
+    ]
+  },
+  historia_001: {
+    id: "historia_001",
+    tema: "Arte como fonte para conhecer a Hist\xF3ria",
+    conceito: "Obras art\xEDsticas podem oferecer pistas sobre \xE9pocas, comunidades, materiais, atividades e ideias. Elas precisam ser estudadas junto a outras evid\xEAncias.",
+    explicacao_infantil: "Uma pintura antiga pode mostrar roupas, animais, objetos ou lugares de outro tempo. Ela nos ajuda a fazer perguntas sobre o passado, mas n\xE3o conta tudo sozinha. Pesquisadores comparam imagens com outros registros.",
+    dialogo_exemplar: {
+      crianca: "Candinho, uma pintura antiga conta a Hist\xF3ria?",
+      candinho: "Ela pode nos dar pistas importantes! Podemos observar o que aparece na imagem e perguntar quem a fez, quando, para quem e com qual finalidade. Depois, precisamos comparar essas pistas com outras informa\xE7\xF5es."
+    },
+    perguntas_abertas: [
+      "O que esta obra nos mostra e o que n\xE3o conseguimos saber apenas olhando?",
+      "Que materiais o artista pode ter usado?",
+      "Como poder\xEDamos investigar a \xE9poca em que foi criada?"
+    ],
+    atividade: {
+      nome: "Detetives da imagem",
+      objetivo: "Distinguir observa\xE7\xF5es de hip\xF3teses ao estudar uma obra.",
+      materiais: ["reprodu\xE7\xE3o de uma obra hist\xF3rica", "papel para anota\xE7\xF5es"],
+      passos: [
+        "Anote tr\xEAs coisas que voc\xEA v\xEA.",
+        "Formule duas perguntas sobre a obra.",
+        "Com ajuda do professor, procure informa\xE7\xF5es confi\xE1veis para investigar uma pergunta."
+      ]
+    },
+    conexoes: ["mem\xF3ria", "arqueologia", "patrim\xF4nio cultural", "geografia"],
+    cuidados_pedagogicos: [
+      "N\xE3o tratar uma obra como retrato completo e neutro de uma \xE9poca.",
+      "N\xE3o confundir povos antigos com culturas atuais que continuam vivas."
+    ],
+    palavras_chave: [
+      "hist\xF3ria",
+      "passado",
+      "obra antiga",
+      "patrim\xF4nio",
+      "evid\xEAncia",
+      "cultura"
+    ]
+  },
+  historia_002: {
+    id: "historia_002",
+    tema: "Arte, cultura e identidade",
+    conceito: "As artes s\xE3o produzidas em contextos culturais diversos e podem expressar hist\xF3rias, conhecimentos, identidades e transforma\xE7\xF5es de comunidades.",
+    explicacao_infantil: "Povos e comunidades criam pinturas, m\xFAsicas, dan\xE7as, tecidos, esculturas e muitas outras formas de Arte. Essas cria\xE7\xF5es podem guardar hist\xF3rias e conhecimentos. As culturas mudam e continuam vivas, por isso n\xE3o devemos falar como se todas as pessoas de um povo fossem iguais.",
+    dialogo_exemplar: {
+      crianca: "Candinho, toda Arte brasileira \xE9 igual?",
+      candinho: "N\xE3o! O Brasil tem muitos povos, hist\xF3rias e culturas. Artistas de diferentes regi\xF5es e comunidades usam materiais, t\xE9cnicas e ideias variadas. Podemos conhecer essas diferen\xE7as com curiosidade e respeito."
+    },
+    perguntas_abertas: [
+      "Que hist\xF3rias da sua comunidade poderiam virar uma obra?",
+      "Como uma obra pode mostrar de onde algu\xE9m vem?",
+      "Por que \xE9 importante saber quem criou uma obra e o que ela significa para aquela comunidade?"
+    ],
+    atividade: {
+      nome: "Hist\xF3rias do meu lugar",
+      objetivo: "Relacionar cria\xE7\xE3o art\xEDstica, mem\xF3ria e territ\xF3rio.",
+      materiais: ["papel", "materiais de desenho ou colagem"],
+      passos: [
+        "Converse sobre um lugar, brincadeira, festa ou paisagem significativa para a turma.",
+        "Crie uma imagem inspirada nesse tema.",
+        "Compartilhe o que escolheu representar, sem exigir que todos revelem informa\xE7\xF5es pessoais."
+      ]
+    },
+    conexoes: [
+      "identidade",
+      "territ\xF3rio",
+      "hist\xF3ria oral",
+      "diversidade cultural"
+    ],
+    cuidados_pedagogicos: [
+      "Evitar estere\xF3tipos e generaliza\xE7\xF5es culturais.",
+      "Respeitar conhecimentos comunit\xE1rios e restri\xE7\xF5es sobre imagens ou pr\xE1ticas sagradas."
+    ],
+    palavras_chave: [
+      "cultura",
+      "identidade",
+      "comunidade",
+      "territ\xF3rio",
+      "diversidade",
+      "mem\xF3ria"
+    ]
+  },
+  filosofia_001: {
+    id: "filosofia_001",
+    tema: "Arte e perguntas filos\xF3ficas",
+    conceito: "A Filosofia investiga perguntas e ideias. A Arte pode inspirar reflex\xF5es sobre beleza, significado, autoria, liberdade e maneiras de conhecer o mundo.",
+    explicacao_infantil: "\xC0s vezes olhamos para uma obra e perguntamos: 'Isso \xE9 Arte?' ou 'Uma obra precisa ser bonita?'. Essas perguntas podem ter diferentes respostas e nos ajudam a explicar o que pensamos e a ouvir outras ideias.",
+    dialogo_exemplar: {
+      crianca: "Candinho, uma obra precisa ser bonita?",
+      candinho: "Nem todo mundo concorda sobre o que \xE9 bonito. Algumas obras querem surpreender, contar uma hist\xF3ria, provocar perguntas ou mostrar uma ideia. O que voc\xEA acha que uma obra pode fazer al\xE9m de ser bonita?"
+    },
+    perguntas_abertas: [
+      "O que faz algo ser Arte?",
+      "Uma obra precisa ser feita \xE0 m\xE3o?",
+      "Podemos gostar de uma obra sem entend\xEA-la completamente?"
+    ],
+    atividade: {
+      nome: "Conversa de pequenos fil\xF3sofos",
+      objetivo: "Construir argumentos e escutar interpreta\xE7\xF5es diferentes.",
+      materiais: ["uma obra que permita v\xE1rias leituras"],
+      passos: [
+        "Observe a obra.",
+        "Cada crian\xE7a compartilha uma ideia e explica por qu\xEA.",
+        "Procurem semelhan\xE7as e diferen\xE7as entre as respostas, sem obrigar todos a concordar."
+      ]
+    },
+    conexoes: ["pensamento cr\xEDtico", "\xE9tica", "est\xE9tica", "argumenta\xE7\xE3o"],
+    cuidados_pedagogicos: [
+      "N\xE3o transformar quest\xF5es abertas em testes com uma resposta obrigat\xF3ria.",
+      "Acolher discord\xE2ncias respeitosas."
+    ],
+    palavras_chave: [
+      "filosofia",
+      "pergunta",
+      "beleza",
+      "significado",
+      "ideia",
+      "pensamento cr\xEDtico"
+    ]
+  },
+  filosofia_002: {
+    id: "filosofia_002",
+    tema: "Arte, autoria e escolhas",
+    conceito: "Criar envolve decis\xF5es. Refletir sobre autoria permite discutir ideias, colabora\xE7\xE3o, refer\xEAncias e responsabilidades de quem produz e compartilha obras.",
+    explicacao_infantil: "Quando criamos, fazemos escolhas: o que mostrar, quais materiais usar e como mudar uma ideia. \xC0s vezes trabalhamos com outras pessoas ou usamos ferramentas. \xC9 importante reconhecer a ajuda recebida e respeitar o trabalho dos outros.",
+    dialogo_exemplar: {
+      crianca: "Candinho, se eu usar uma ideia de outra pessoa, a obra ainda \xE9 minha?",
+      candinho: "Podemos aprender com ideias de outras pessoas, mas precisamos reconhecer nossas refer\xEAncias e n\xE3o copiar dizendo que inventamos tudo. Tamb\xE9m podemos transformar uma inspira\xE7\xE3o e acrescentar escolhas pr\xF3prias. Vamos pensar no que voc\xEA mudou e no que aprendeu?"
+    },
+    perguntas_abertas: [
+      "Qual \xE9 a diferen\xE7a entre inspira\xE7\xE3o e c\xF3pia?",
+      "Como reconhecemos a contribui\xE7\xE3o de colegas?",
+      "Que escolhas mostram sua participa\xE7\xE3o em uma cria\xE7\xE3o?"
+    ],
+    atividade: {
+      nome: "Uma ideia, muitas transforma\xE7\xF5es",
+      objetivo: "Explorar como refer\xEAncias podem ser transformadas de modo autoral.",
+      materiais: [
+        "formas simples ou imagens de refer\xEAncia autorizadas",
+        "papel e l\xE1pis"
+      ],
+      passos: [
+        "Observe uma forma ou imagem de refer\xEAncia.",
+        "Crie algo novo a partir de uma caracter\xEDstica dela.",
+        "Explique o que manteve, o que mudou e qual foi sua contribui\xE7\xE3o."
+      ]
+    },
+    conexoes: ["\xE9tica", "direitos autorais", "colabora\xE7\xE3o", "tecnologia"],
+    cuidados_pedagogicos: [
+      "Ensinar respeito aos direitos dos artistas de forma adequada \xE0 idade.",
+      "N\xE3o presumir que toda semelhan\xE7a \xE9 c\xF3pia intencional."
+    ],
+    palavras_chave: [
+      "autoria",
+      "inspira\xE7\xE3o",
+      "c\xF3pia",
+      "colabora\xE7\xE3o",
+      "escolha",
+      "direitos autorais"
+    ]
+  },
+  religiao_001: {
+    id: "religiao_001",
+    tema: "Arte e religi\xF5es",
+    conceito: "Em diferentes tradi\xE7\xF5es religiosas, a Arte pode participar de rituais, narrar hist\xF3rias, expressar cren\xE7as e compor espa\xE7os ou objetos de significado sagrado. A Arte tamb\xE9m pode n\xE3o ter fun\xE7\xE3o religiosa.",
+    explicacao_infantil: "Pessoas de diferentes religi\xF5es criam m\xFAsicas, imagens, edif\xEDcios, tecidos e objetos com significados pr\xF3prios. Cada tradi\xE7\xE3o tem suas formas de express\xE3o. Podemos estudar essas manifesta\xE7\xF5es com respeito, sem precisar ter a mesma cren\xE7a.",
+    dialogo_exemplar: {
+      crianca: "Candinho, por que existem imagens em alguns lugares religiosos?",
+      candinho: "Em algumas tradi\xE7\xF5es, imagens ajudam a contar hist\xF3rias ou lembrar figuras importantes. Em outras, as formas de representar s\xE3o diferentes. Para compreender uma obra, \xE9 importante conhecer a tradi\xE7\xE3o e ouvir fontes respeitosas."
+    },
+    perguntas_abertas: [
+      "Como uma m\xFAsica pode ser importante para uma comunidade religiosa?",
+      "Por que precisamos conhecer o significado de um objeto antes de falar sobre ele?",
+      "Como podemos respeitar pessoas com cren\xE7as diferentes?"
+    ],
+    atividade: {
+      nome: "Observar com respeito",
+      objetivo: "Investigar caracter\xEDsticas visuais e culturais sem julgar cren\xE7as.",
+      materiais: ["imagens selecionadas pelo professor de fontes confi\xE1veis"],
+      passos: [
+        "Observe formas, cores, materiais e contexto.",
+        "Leia uma explica\xE7\xE3o sobre a manifesta\xE7\xE3o cultural.",
+        "Registre o que aprendeu e uma pergunta que ainda tem."
+      ]
+    },
+    conexoes: ["hist\xF3ria", "cultura", "arquitetura", "m\xFAsica", "diversidade"],
+    cuidados_pedagogicos: [
+      "N\xE3o promover uma religi\xE3o sobre outras.",
+      "N\xE3o ridicularizar cren\xE7as ou pessoas sem religi\xE3o.",
+      "Respeitar tradi\xE7\xF5es e objetos sagrados."
+    ],
+    palavras_chave: [
+      "religi\xE3o",
+      "espiritualidade",
+      "tradi\xE7\xE3o",
+      "respeito",
+      "s\xEDmbolo",
+      "cultura"
+    ]
+  },
+  religiao_002: {
+    id: "religiao_002",
+    tema: "Arte, s\xEDmbolos e significados culturais",
+    conceito: "S\xEDmbolos, formas e imagens podem ter significados diferentes conforme a comunidade, o contexto e a tradi\xE7\xE3o em que s\xE3o utilizados.",
+    explicacao_infantil: "Um s\xEDmbolo \xE9 uma imagem, forma, gesto ou objeto que representa uma ideia para algu\xE9m ou para uma comunidade. Para entender seu significado, precisamos saber onde e como \xE9 usado. O mesmo sinal pode significar coisas diferentes em lugares diferentes.",
+    dialogo_exemplar: {
+      crianca: "Candinho, esse s\xEDmbolo quer dizer a mesma coisa para todo mundo?",
+      candinho: "Nem sempre! O significado depende do contexto e de quem o utiliza. Vamos descobrir de onde vem esse s\xEDmbolo e o que ele representa para as pessoas que o conhecem?"
+    },
+    perguntas_abertas: [
+      "Como descobrimos o significado de um s\xEDmbolo?",
+      "Uma forma pode ter mais de um significado?",
+      "Por que n\xE3o devemos inventar significados para a cultura de outra pessoa?"
+    ],
+    atividade: {
+      nome: "S\xEDmbolos que contam hist\xF3rias",
+      objetivo: "Explorar a rela\xE7\xE3o entre imagem e significado.",
+      materiais: [
+        "papel",
+        "l\xE1pis",
+        "imagens de s\xEDmbolos culturais contextualizados"
+      ],
+      passos: [
+        "Observe alguns s\xEDmbolos apresentados pelo professor.",
+        "Investigue seus contextos e significados com fontes confi\xE1veis.",
+        "Crie um s\xEDmbolo pessoal para representar uma ideia sua e explique o significado."
+      ]
+    },
+    conexoes: ["semi\xF3tica", "hist\xF3ria", "comunica\xE7\xE3o visual", "identidade"],
+    cuidados_pedagogicos: [
+      "N\xE3o atribuir significados universais sem evid\xEAncia.",
+      "Diferenciar s\xEDmbolo pessoal de s\xEDmbolo cultural ou sagrado."
+    ],
+    palavras_chave: [
+      "s\xEDmbolo",
+      "significado",
+      "imagem",
+      "cultura",
+      "contexto",
+      "semi\xF3tica"
+    ]
+  },
+  tecnologia_001: {
+    id: "tecnologia_001",
+    tema: "Arte e tecnologia",
+    conceito: "Ferramentas e tecnologias ampliam as formas de criar, registrar, transformar e compartilhar produ\xE7\xF5es art\xEDsticas, sem tornar as t\xE9cnicas tradicionais menos importantes.",
+    explicacao_infantil: "Podemos criar com l\xE1pis, argila, tecido, c\xE2mera, computador ou tablet. Cada ferramenta oferece possibilidades e desafios diferentes. O artista escolhe como usar os materiais para realizar suas ideias.",
+    dialogo_exemplar: {
+      crianca: "Candinho, a Arte digital \xE9 Arte de verdade?",
+      candinho: "Sim, uma cria\xE7\xE3o digital pode ser uma obra de Arte. O que importa \xE9 observar as escolhas, o processo, as ideias e o modo como a obra foi feita. A Arte tamb\xE9m pode nascer de materiais tradicionais ou da mistura de v\xE1rias ferramentas."
+    },
+    perguntas_abertas: [
+      "O que \xE9 mais f\xE1cil ou mais dif\xEDcil em cada ferramenta?",
+      "O que uma cria\xE7\xE3o digital pode fazer que uma pintura em papel n\xE3o faz?",
+      "Como escolher a ferramenta certa para uma ideia?"
+    ],
+    atividade: {
+      nome: "Do papel para a tela",
+      objetivo: "Comparar possibilidades de cria\xE7\xE3o em diferentes meios.",
+      materiais: [
+        "papel e l\xE1pis",
+        "dispositivo digital e ferramenta de desenho, se dispon\xEDvel"
+      ],
+      passos: [
+        "Crie uma imagem simples no papel.",
+        "Fa\xE7a outra vers\xE3o digital ou observe uma demonstra\xE7\xE3o do professor.",
+        "Compare as escolhas, possibilidades e dificuldades de cada meio."
+      ]
+    },
+    conexoes: [
+      "fotografia",
+      "anima\xE7\xE3o",
+      "design",
+      "m\xFAsica",
+      "pensamento computacional"
+    ],
+    cuidados_pedagogicos: [
+      "N\xE3o sugerir que toda crian\xE7a precisa de dispositivo digital para criar.",
+      "Considerar acessibilidade, privacidade e tempo de tela adequado."
+    ],
+    palavras_chave: [
+      "tecnologia",
+      "arte digital",
+      "ferramentas",
+      "fotografia",
+      "anima\xE7\xE3o",
+      "cria\xE7\xE3o"
+    ]
+  },
+  tecnologia_002: {
+    id: "tecnologia_002",
+    tema: "Arte e Intelig\xEAncia Artificial",
+    conceito: "Sistemas de Intelig\xEAncia Artificial podem gerar ou transformar conte\xFAdos a partir de instru\xE7\xF5es e dados. O uso art\xEDstico envolve decis\xF5es humanas, an\xE1lise cr\xEDtica, autoria e responsabilidade.",
+    explicacao_infantil: "Uma ferramenta de IA pode ajudar a produzir uma imagem quando recebe uma descri\xE7\xE3o. Mas \xE9 importante pensar quem teve a ideia, quem escolheu as instru\xE7\xF5es, o que foi alterado e se o resultado respeita o trabalho de outras pessoas.",
+    dialogo_exemplar: {
+      crianca: "Candinho, a IA \xE9 artista?",
+      candinho: "Essa \xE9 uma pergunta em debate! A IA \xE9 uma ferramenta computacional que pode gerar imagens e outros conte\xFAdos. Quando uma pessoa a utiliza, podemos investigar as escolhas humanas, as contribui\xE7\xF5es da ferramenta e o processo de cria\xE7\xE3o. A IA n\xE3o tem experi\xEAncias humanas como as suas."
+    },
+    perguntas_abertas: [
+      "Que partes do processo foram escolhidas por uma pessoa?",
+      "Como podemos verificar se uma imagem foi alterada por IA?",
+      "Que cuidados devemos ter com imagens de outras pessoas?"
+    ],
+    atividade: {
+      nome: "Criador, ferramenta e escolhas",
+      objetivo: "Refletir sobre o processo de cria\xE7\xE3o com ferramentas digitais ou IA.",
+      materiais: [
+        "papel e l\xE1pis ou ferramenta digital autorizada pelo professor"
+      ],
+      passos: [
+        "Imagine uma obra e registre suas escolhas.",
+        "Se houver ferramenta de IA dispon\xEDvel e autorizada, compare sua ideia com o resultado gerado.",
+        "Identifique o que voc\xEA decidiu, o que a ferramenta produziu e o que gostaria de modificar."
+      ]
+    },
+    conexoes: [
+      "autoria",
+      "\xE9tica digital",
+      "direitos autorais",
+      "pensamento cr\xEDtico"
+    ],
+    cuidados_pedagogicos: [
+      "Usar ferramentas adequadas \xE0 idade e com supervis\xE3o adulta.",
+      "N\xE3o inserir nomes completos, rostos ou dados pessoais sem autoriza\xE7\xE3o.",
+      "N\xE3o afirmar que a IA tem sentimentos ou inten\xE7\xF5es humanas.",
+      "N\xE3o apresentar conte\xFAdo gerado como fato sem verifica\xE7\xE3o."
+    ],
+    palavras_chave: [
+      "intelig\xEAncia artificial",
+      "IA",
+      "prompt",
+      "autoria",
+      "\xE9tica digital",
+      "imagem gerada"
+    ]
+  },
+  neurociencia_001: {
+    id: "neurociencia_001",
+    tema: "Arte e Neuroci\xEAncia",
+    conceito: "A Neuroci\xEAncia estuda o sistema nervoso e investiga processos como percep\xE7\xE3o, aten\xE7\xE3o, mem\xF3ria, aprendizagem, emo\xE7\xE3o e movimento, todos relevantes em muitas experi\xEAncias art\xEDsticas.",
+    explicacao_infantil: "Quando observamos uma pintura, escutamos uma m\xFAsica ou aprendemos um movimento de dan\xE7a, o sistema nervoso participa dessas experi\xEAncias. Muitas partes e redes do c\xE9rebro trabalham juntas; n\xE3o existe apenas um lugar respons\xE1vel por toda a Arte.",
+    dialogo_exemplar: {
+      crianca: "Candinho, meu c\xE9rebro participa quando eu pinto?",
+      candinho: "Sim! Seu c\xE9rebro participa da percep\xE7\xE3o, da aten\xE7\xE3o, das lembran\xE7as e dos movimentos enquanto voc\xEA pinta. Seus olhos, m\xE3os, corpo, experi\xEAncias e escolhas tamb\xE9m fazem parte dessa atividade."
+    },
+    perguntas_abertas: [
+      "Que detalhes voc\xEA percebe primeiro numa imagem?",
+      "O que ajuda voc\xEA a lembrar uma m\xFAsica ou um movimento?",
+      "Como o corpo participa de uma atividade art\xEDstica?"
+    ],
+    atividade: {
+      nome: "Detetives da aten\xE7\xE3o",
+      objetivo: "Observar como a aten\xE7\xE3o seleciona detalhes.",
+      materiais: ["uma imagem com v\xE1rios detalhes"],
+      passos: [
+        "Observe a imagem por um minuto.",
+        "Afaste a imagem e recorde alguns detalhes.",
+        "Olhe novamente e descubra o que notou e o que n\xE3o percebeu."
+      ]
+    },
+    conexoes: ["percep\xE7\xE3o", "mem\xF3ria", "movimento", "ci\xEAncias", "aprendizagem"],
+    cuidados_pedagogicos: [
+      "N\xE3o afirmar que existe um \xFAnico lado art\xEDstico do c\xE9rebro.",
+      "N\xE3o prometer que uma atividade art\xEDstica aumenta automaticamente a intelig\xEAncia.",
+      "Explicar que pesquisas cient\xEDficas t\xEAm limites e continuam avan\xE7ando."
+    ],
+    palavras_chave: [
+      "neuroci\xEAncia",
+      "c\xE9rebro",
+      "percep\xE7\xE3o",
+      "mem\xF3ria",
+      "aten\xE7\xE3o",
+      "movimento"
+    ]
+  },
+  neurociencia_002: {
+    id: "neurociencia_002",
+    tema: "Arte, corpo e movimento",
+    conceito: "Atividades art\xEDsticas corporais envolvem percep\xE7\xE3o do corpo, planejamento e coordena\xE7\xE3o dos movimentos, equil\xEDbrio, ritmo e rela\xE7\xE3o com o espa\xE7o.",
+    explicacao_infantil: "Quando dan\xE7amos ou fazemos teatro, usamos o corpo de muitas maneiras. Podemos mover bra\xE7os e pernas, mudar de dire\xE7\xE3o, equilibrar-nos e perceber o espa\xE7o ao redor. Cada pessoa pode explorar o movimento de acordo com suas possibilidades.",
+    dialogo_exemplar: {
+      crianca: "Candinho, posso dan\xE7ar usando movimentos pequenos?",
+      candinho: "Pode, sim! Um movimento pequeno tamb\xE9m pode comunicar uma ideia. Podemos explorar movimentos grandes e pequenos, r\xE1pidos e lentos, percebendo o que cada escolha transmite. Voc\xEA decide como quer experimentar."
+    },
+    perguntas_abertas: [
+      "Como um movimento pequeno pode expressar uma ideia?",
+      "O que muda quando dan\xE7amos r\xE1pido ou devagar?",
+      "Como podemos criar uma dan\xE7a que respeite os diferentes corpos?"
+    ],
+    atividade: {
+      nome: "Desenhar no ar com o corpo",
+      objetivo: "Explorar movimento, espa\xE7o e express\xE3o corporal.",
+      materiais: ["espa\xE7o seguro", "m\xFAsica opcional"],
+      passos: [
+        "Escolha uma forma, como c\xEDrculo ou espiral.",
+        "Desenhe essa forma no ar usando uma m\xE3o, o bra\xE7o ou o corpo.",
+        "Experimente variar o tamanho, a dire\xE7\xE3o ou a velocidade, respeitando seu conforto."
+      ]
+    },
+    conexoes: [
+      "dan\xE7a",
+      "teatro",
+      "educa\xE7\xE3o f\xEDsica",
+      "ritmo",
+      "percep\xE7\xE3o espacial"
+    ],
+    cuidados_pedagogicos: [
+      "N\xE3o classificar movimentos como errados apenas por serem pequenos ou diferentes.",
+      "Adaptar propostas \xE0s necessidades de acesso, mobilidade e conforto das crian\xE7as."
+    ],
+    palavras_chave: [
+      "corpo",
+      "movimento",
+      "dan\xE7a",
+      "coordena\xE7\xE3o",
+      "espa\xE7o",
+      "ritmo"
+    ]
+  },
+  psicologia_001: {
+    id: "psicologia_001",
+    tema: "Arte e Psicologia",
+    conceito: "A Psicologia estuda processos mentais e comportamentos. Pode investigar como as pessoas percebem, aprendem, lembram, criam e interpretam experi\xEAncias art\xEDsticas.",
+    explicacao_infantil: "Duas crian\xE7as podem olhar para a mesma pintura e pensar em coisas diferentes. As lembran\xE7as, experi\xEAncias e interesses de cada uma ajudam a formar suas interpreta\xE7\xF5es. Isso n\xE3o significa que uma esteja sempre certa e a outra errada.",
+    dialogo_exemplar: {
+      crianca: "Candinho, por que meu desenho ficou diferente do desenho do meu colega?",
+      candinho: "Cada pessoa faz escolhas diferentes e tem suas pr\xF3prias experi\xEAncias. Voc\xEAs podem usar materiais iguais e criar obras muito diferentes. Que escolha sua voc\xEA gostaria de contar para o colega?"
+    },
+    perguntas_abertas: [
+      "Por que percebemos detalhes diferentes?",
+      "Como a pr\xE1tica ajuda a aprender uma t\xE9cnica?",
+      "O que podemos descobrir ao ouvir a interpreta\xE7\xE3o de outra pessoa?"
+    ],
+    atividade: {
+      nome: "Uma imagem, muitas ideias",
+      objetivo: "Comparar interpreta\xE7\xF5es e praticar a escuta.",
+      materiais: ["uma imagem ou obra de Arte"],
+      passos: [
+        "Cada crian\xE7a observa a mesma imagem.",
+        "Cada uma conta o que chamou sua aten\xE7\xE3o.",
+        "A turma identifica diferen\xE7as e semelhan\xE7as, respeitando todas as contribui\xE7\xF5es."
+      ]
+    },
+    conexoes: [
+      "aprendizagem",
+      "mem\xF3ria",
+      "identidade",
+      "conviv\xEAncia",
+      "leitura de imagens"
+    ],
+    cuidados_pedagogicos: [
+      "N\xE3o usar desenhos como diagn\xF3stico psicol\xF3gico.",
+      "N\xE3o presumir personalidade ou experi\xEAncias familiares com base numa obra.",
+      "Respeitar o direito de a crian\xE7a n\xE3o compartilhar explica\xE7\xF5es pessoais."
+    ],
+    palavras_chave: [
+      "psicologia",
+      "percep\xE7\xE3o",
+      "aprendizagem",
+      "mem\xF3ria",
+      "interpreta\xE7\xE3o",
+      "experi\xEAncia"
+    ]
+  },
+  psicologia_002: {
+    id: "psicologia_002",
+    tema: "Arte e aprendizagem",
+    conceito: "A aprendizagem art\xEDstica pode se desenvolver por meio da pr\xE1tica, da observa\xE7\xE3o, da experimenta\xE7\xE3o, da orienta\xE7\xE3o e da reflex\xE3o sobre escolhas e resultados.",
+    explicacao_infantil: "Aprender Arte n\xE3o significa fazer tudo perfeito de primeira. Podemos experimentar um material, descobrir que ele funciona de um jeito inesperado, tentar outra estrat\xE9gia e aprender com o processo.",
+    dialogo_exemplar: {
+      crianca: "Candinho, errei meu desenho. Tenho que come\xE7ar de novo?",
+      candinho: "Voc\xEA n\xE3o precisa decidir isso imediatamente. Pode transformar essa parte, experimentar outra ideia ou come\xE7ar de novo se preferir. O que esse 'erro' pode virar na sua obra?"
+    },
+    perguntas_abertas: [
+      "O que voc\xEA descobriu ao experimentar?",
+      "Que mudan\xE7a gostaria de tentar?",
+      "Como voc\xEA percebe que aprendeu algo novo?"
+    ],
+    atividade: {
+      nome: "Tr\xEAs tentativas criativas",
+      objetivo: "Valorizar experimenta\xE7\xE3o e revis\xE3o.",
+      materiais: ["papel", "l\xE1pis ou material art\xEDstico escolhido"],
+      passos: [
+        "Fa\xE7a uma primeira tentativa de uma forma ou t\xE9cnica.",
+        "Experimente uma mudan\xE7a.",
+        "Compare as tentativas e conte o que aprendeu, sem precisar escolher uma vencedora."
+      ]
+    },
+    conexoes: [
+      "criatividade",
+      "resolu\xE7\xE3o de problemas",
+      "autonomia",
+      "processo art\xEDstico"
+    ],
+    cuidados_pedagogicos: [
+      "N\xE3o comparar publicamente habilidades como se todas as crian\xE7as devessem avan\xE7ar no mesmo ritmo.",
+      "Valorizar escolhas e processo, n\xE3o apenas o produto final."
+    ],
+    palavras_chave: [
+      "aprendizagem",
+      "experimenta\xE7\xE3o",
+      "erro",
+      "revis\xE3o",
+      "criatividade",
+      "autonomia"
+    ]
+  },
+  escola_001: {
+    id: "escola_001",
+    tema: "Arte e escola",
+    conceito: "A escola oferece oportunidades para criar, apreciar, contextualizar e refletir sobre diferentes linguagens art\xEDsticas, artistas e culturas.",
+    explicacao_infantil: "Na aula de Arte, podemos desenhar, pintar, dan\xE7ar, fazer teatro, criar sons, observar obras e conversar sobre artistas. A Arte n\xE3o serve apenas para enfeitar a sala: ela tamb\xE9m \xE9 uma maneira de aprender e expressar ideias.",
+    dialogo_exemplar: {
+      crianca: "Candinho, por que temos aula de Arte se j\xE1 sabemos desenhar?",
+      candinho: "Porque a Arte \xE9 muito maior do que desenhar! Podemos descobrir t\xE9cnicas, conhecer culturas, criar movimentos, inventar hist\xF3rias e aprender a observar. Mesmo quem desenha h\xE1 muito tempo pode descobrir algo novo."
+    },
+    perguntas_abertas: [
+      "O que mais podemos aprender por meio da Arte?",
+      "Como uma turma pode criar algo em conjunto?",
+      "Que obra voc\xEA gostaria de compartilhar com a comunidade escolar?"
+    ],
+    atividade: {
+      nome: "Pequena exposi\xE7\xE3o da turma",
+      objetivo: "Compartilhar produ\xE7\xF5es e praticar a aprecia\xE7\xE3o respeitosa.",
+      materiais: ["produ\xE7\xF5es das crian\xE7as", "etiquetas de papel"],
+      passos: [
+        "Cada crian\xE7a escolhe uma obra para compartilhar, se desejar.",
+        "Cria um t\xEDtulo e uma pequena legenda.",
+        "A turma visita a exposi\xE7\xE3o e deixa coment\xE1rios respeitosos ou perguntas."
+      ]
+    },
+    conexoes: [
+      "arte na escola",
+      "cultura",
+      "l\xEDngua portuguesa",
+      "hist\xF3ria",
+      "projetos coletivos"
+    ],
+    cuidados_pedagogicos: [
+      "N\xE3o reduzir Arte a decora\xE7\xE3o ou atividades para datas comemorativas.",
+      "Garantir oportunidades para diferentes linguagens art\xEDsticas.",
+      "Evitar classificar as crian\xE7as apenas pela habilidade t\xE9cnica."
+    ],
+    palavras_chave: [
+      "escola",
+      "educa\xE7\xE3o art\xEDstica",
+      "cria\xE7\xE3o",
+      "aprecia\xE7\xE3o",
+      "cultura",
+      "aprendizagem"
+    ]
+  },
+  escola_002: {
+    id: "escola_002",
+    tema: "Arte e outras disciplinas",
+    conceito: "A Arte pode dialogar com diferentes \xE1reas do conhecimento, mantendo seus pr\xF3prios saberes, linguagens, procedimentos e objetivos.",
+    explicacao_infantil: "Uma pintura de uma floresta pode nos levar a estudar plantas em Ci\xEAncias, paisagens em Geografia, hist\xF3rias em L\xEDngua Portuguesa e formas e padr\xF5es em Matem\xE1tica. Cada \xE1rea faz perguntas diferentes sobre o mesmo tema.",
+    dialogo_exemplar: {
+      crianca: "Candinho, posso aprender Matem\xE1tica com Arte?",
+      candinho: "Podemos descobrir formas, padr\xF5es, simetrias e ritmos em muitas obras. E tamb\xE9m podemos observar como os artistas fazem escolhas. A Matem\xE1tica ajuda a investigar alguns aspectos, enquanto a Arte nos convida a criar e interpretar."
+    },
+    perguntas_abertas: [
+      "Que disciplinas podem ajudar a investigar uma obra?",
+      "O que a Arte acrescenta a um projeto sobre a natureza?",
+      "Como garantir que a cria\xE7\xE3o art\xEDstica n\xE3o vire apenas um exerc\xEDcio de outra disciplina?"
+    ],
+    atividade: {
+      nome: "Um tema, diferentes olhares",
+      objetivo: "Investigar um tema por meio de perguntas de diferentes \xE1reas.",
+      materiais: ["imagem de uma paisagem", "papel e materiais de cria\xE7\xE3o"],
+      passos: [
+        "Escolha uma paisagem.",
+        "Fa\xE7a uma pergunta art\xEDstica, uma cient\xEDfica e uma geogr\xE1fica sobre ela.",
+        "Crie uma obra inspirada na paisagem e explique suas escolhas art\xEDsticas."
+      ]
+    },
+    conexoes: [
+      "ci\xEAncias",
+      "matem\xE1tica",
+      "geografia",
+      "l\xEDngua portuguesa",
+      "projetos interdisciplinares"
+    ],
+    cuidados_pedagogicos: [
+      "Preservar objetivos e conhecimentos pr\xF3prios de Arte.",
+      "N\xE3o tratar a Arte apenas como ferramenta para ensinar outros conte\xFAdos."
+    ],
+    palavras_chave: [
+      "interdisciplinaridade",
+      "escola",
+      "matem\xE1tica",
+      "ci\xEAncias",
+      "geografia",
+      "linguagens art\xEDsticas"
+    ]
+  },
+  danca_estilo_artistico: {
+    id: "danca_estilo_artistico",
+    tema: "O que \xE9 estilo art\xEDstico?",
+    conceito: "Um estilo art\xEDstico \xE9 uma maneira de criar Arte com caracter\xEDsticas pr\xF3prias nas cores, formas, materiais, movimentos ou temas. Na dan\xE7a, existem estilos como bal\xE9 cl\xE1ssico, dan\xE7a contempor\xE2nea, samba e dan\xE7as urbanas.",
+    explicacao_infantil: "Um estilo art\xEDstico \xE9 um jeito especial de criar Arte que tem caracter\xEDsticas pr\xF3prias. Isso pode aparecer nas cores, nas formas, nos materiais, nos movimentos ou nos temas escolhidos pelos artistas. Na dan\xE7a, por exemplo, existem estilos diferentes \u2014 como bal\xE9 cl\xE1ssico, dan\xE7a contempor\xE2nea, samba e dan\xE7as urbanas \u2014 e cada um tem suas hist\xF3rias e maneiras de se expressar.",
+    dialogo_exemplar: {
+      crianca: "Candinho, o que \xE9 estilo art\xEDstico?",
+      candinho: "\xC9 o jeito pr\xF3prio de criar uma Arte! Na dan\xE7a, o bal\xE9 cl\xE1ssico, o samba, a dan\xE7a contempor\xE2nea e as dan\xE7as urbanas t\xEAm passos, ritmos e hist\xF3rias diferentes. Qual estilo voc\xEA mais gosta de ver ou tentar dan\xE7ar?"
+    },
+    perguntas_abertas: [
+      "Como voc\xEA inventaria uma dan\xE7a sem copiar os movimentos de outra pessoa?",
+      "Que diferen\xE7a voc\xEA percebe entre dois estilos de dan\xE7a que conhece?",
+      "Como podemos criar movimentos diferentes respeitando os limites e as possibilidades de cada corpo?"
+    ],
+    atividade: {
+      nome: "Meu estilo de dan\xE7ar",
+      objetivo: "Experimentar escolhas pr\xF3prias de ritmo e movimento.",
+      materiais: ["espa\xE7o livre", "m\xFAsicas variadas (opcional)"],
+      passos: [
+        "Escolha uma m\xFAsica ou imagine um som (r\xE1pido, calmo ou bem marcado).",
+        "Experimente tr\xEAs jeitos diferentes de mexer os bra\xE7os ou caminhar.",
+        "Invente um nome divertido para o seu pr\xF3prio estilo de dan\xE7a!"
+      ]
+    },
+    conexoes: ["dan\xE7a", "artes visuais", "m\xFAsica", "identidade", "cultura"],
+    cuidados_pedagogicos: [
+      "Valorizar todos os estilos art\xEDsticos com igual respeito.",
+      "Lembrar que o corpo tamb\xE9m \xE9 uma forma de express\xE3o art\xEDstica."
+    ],
+    palavras_chave: [
+      "estilo art\xEDstico",
+      "estilo",
+      "bal\xE9 cl\xE1ssico",
+      "dan\xE7a contempor\xE2nea",
+      "samba",
+      "dan\xE7as urbanas"
+    ]
+  },
+  danca_improviso: {
+    id: "danca_improviso",
+    tema: "O que \xE9 improviso?",
+    conceito: "Improvisar \xE9 criar algo na hora, sem tudo planejado antes. Na dan\xE7a, podemos improvisar movimentos usando imagina\xE7\xE3o, ritmo, emo\xE7\xF5es e o que percebemos ao redor.",
+    explicacao_infantil: "Improvisar \xE9 criar alguma coisa na hora, sem ter tudo planejado antes! Na dan\xE7a, voc\xEA pode inventar movimentos usando a imagina\xE7\xE3o, o ritmo, as emo\xE7\xF5es e o que percebe ao redor. Se imaginar que est\xE1 caminhando contra um vento muito forte, pode inclinar o corpo, empurrar o ar com os bra\xE7os e dar passos pequenos \u2014 pronto, voc\xEA acabou de improvisar!",
+    dialogo_exemplar: {
+      crianca: "Candinho, o que \xE9 improviso na dan\xE7a?",
+      candinho: "\xC9 inventar movimentos na hora, como numa brincadeira! Imagina agora que voc\xEA est\xE1 pisando em nuvens fofinhas ou empurrando um vento forte: como o seu corpo se mexeria?"
+    },
+    perguntas_abertas: [
+      "Como voc\xEA inventaria uma dan\xE7a sem copiar os movimentos de outra pessoa?",
+      "Se voc\xEA estivesse caminhando contra um vento muito forte, como seu corpo se mexeria?",
+      "O que muda quando voc\xEA improvisa usando uma m\xFAsica r\xE1pida e depois bem calma?"
+    ],
+    atividade: {
+      nome: "Desafio do vento imagin\xE1rio",
+      objetivo: "Criar movimentos espont\xE2neos a partir da imagina\xE7\xE3o.",
+      materiais: ["espa\xE7o seguro"],
+      passos: [
+        "Imagine uma cena (vento forte, ch\xE3o escorregadio ou pisar em nuvens).",
+        "Mexa o corpo na hora, do seu jeito, sem ensaiar antes.",
+        "Troque a cena e veja como seus movimentos mudam!"
+      ]
+    },
+    conexoes: ["dan\xE7a", "teatro", "imagina\xE7\xE3o", "criatividade", "express\xE3o corporal"],
+    cuidados_pedagogicos: [
+      "Acolher todos os movimentos sem julgar certo ou errado.",
+      "Respeitar os limites e as possibilidades de cada corpo."
+    ],
+    palavras_chave: ["improviso", "improvisa\xE7\xE3o", "improvisar", "dan\xE7a", "criar na hora"]
+  },
+  danca_klauss_vianna: {
+    id: "danca_klauss_vianna",
+    tema: "Klauss Vianna (1928\u20131992)",
+    conceito: "Klauss Vianna (1928\u20131992) foi bailarino, core\xF3grafo, professor e pesquisador brasileiro. Acreditava que dan\xE7ar vai al\xE9m de aprender passos prontos: envolve observar respira\xE7\xE3o, caminhar, peso do corpo e rela\xE7\xE3o com o espa\xE7o.",
+    explicacao_infantil: "Klauss Vianna (1928\u20131992) foi um bailarino, core\xF3grafo, professor e pesquisador brasileiro que adorava investigar os movimentos do corpo. Ele acreditava que dan\xE7ar n\xE3o era s\xF3 decorar passos prontos: tamb\xE9m era muito importante perceber como respiramos, caminhamos, sentimos o peso do corpo e nos relacionamos com o espa\xE7o. Suas ideias ajudaram a criar novos jeitos de ensinar e inventar dan\xE7a no Brasil!",
+    dialogo_exemplar: {
+      crianca: "Quem foi Klauss Vianna?",
+      candinho: "Foi um grande artista brasileiro da dan\xE7a! Ele mostrava que dan\xE7ar tamb\xE9m \xE9 prestar aten\xE7\xE3o na pr\xF3pria respira\xE7\xE3o, no peso do corpo e no jeitinho \xFAnico que cada pessoa caminha. Quer experimentar sentir seu corpo agora?"
+    },
+    perguntas_abertas: [
+      "Como voc\xEA inventaria uma dan\xE7a sem copiar os movimentos de outra pessoa?",
+      "O que voc\xEA sente quando presta aten\xE7\xE3o na sua respira\xE7\xE3o enquanto caminha devagar?",
+      "Como podemos criar movimentos diferentes respeitando os limites e as possibilidades de cada corpo?"
+    ],
+    atividade: {
+      nome: "Caminhar prestando aten\xE7\xE3o",
+      objetivo: "Perceber peso, respira\xE7\xE3o e apoios ao se mover.",
+      materiais: ["espa\xE7o livre e seguro"],
+      passos: [
+        "Caminhe bem devagar sentindo como o p\xE9 toca o ch\xE3o.",
+        "Repare na sua respira\xE7\xE3o enquanto anda e mexe os bra\xE7os.",
+        "Invente um jeito novo e confort\xE1vel de caminhar pelo espa\xE7o."
+      ]
+    },
+    conexoes: ["dan\xE7a", "TKV", "Angel Vianna", "percep\xE7\xE3o corporal", "arte brasileira"],
+    cuidados_pedagogicos: [
+      "Valorizar a investiga\xE7\xE3o pessoal do movimento e respeitar as possibilidades de cada corpo."
+    ],
+    palavras_chave: ["klauss vianna", "klauss", "vianna", "dan\xE7a brasileira", "core\xF3grafo"],
+    imagemUrl: "/assets/aistudio/image_c5ca6b36.png",
+    creditoImagem: "Portal MUD \u2014 Cole\xE7\xE3o Klauss Vianna",
+    fonte: "Portal MUD \u2014 Cole\xE7\xE3o Klauss Vianna",
+    fonteUrl: "https://portalmud.com.br/colecao/klauss-vianna/"
+  },
+  danca_angel_vianna: {
+    id: "danca_angel_vianna",
+    tema: "Angel Vianna (1928\u20132025)",
+    conceito: "Angel Vianna (1928\u20132025) foi bailarina, professora e pesquisadora brasileira. Dedicou a vida \xE0 dan\xE7a, \xE0 educa\xE7\xE3o do movimento e \xE0 forma\xE7\xE3o de artistas, valorizando percep\xE7\xE3o corporal, liberdade de movimento e respeito \xE0s possibilidades de cada pessoa.",
+    explicacao_infantil: "Angel Vianna (1928\u20132025) foi uma bailarina, professora e pesquisadora brasileira incr\xEDvel! Ela dedicou a vida a ensinar dan\xE7a e a ajudar pessoas diferentes a conhecerem melhor o pr\xF3prio corpo \u2014 sempre respeitando o ritmo, as caracter\xEDsticas e as possibilidades de cada um. O trabalho dela celebra a liberdade de movimento e a express\xE3o \xFAnica de cada pessoa.",
+    dialogo_exemplar: {
+      crianca: "Quem foi Angel Vianna?",
+      candinho: "Foi uma bailarina e professora brasileira que ensinou que todo corpo pode dan\xE7ar e se expressar! Ela valorizava ouvir o pr\xF3prio ritmo e se mexer com liberdade e carinho."
+    },
+    perguntas_abertas: [
+      "Como podemos criar movimentos diferentes respeitando os limites e as possibilidades de cada corpo?",
+      "Qual movimento faz voc\xEA se sentir livre e confort\xE1vel para dan\xE7ar?",
+      "Como voc\xEA inventaria uma dan\xE7a sem copiar os movimentos de outra pessoa?"
+    ],
+    atividade: {
+      nome: "Dan\xE7a do meu pr\xF3prio ritmo",
+      objetivo: "Valorizar escuta corporal e autonomia expressiva.",
+      materiais: ["espa\xE7o confort\xE1vel"],
+      passos: [
+        "Mexa primeiro s\xF3 as m\xE3os e os ombros, no seu ritmo.",
+        "Depois convide outra parte do corpo para entrar na dan\xE7a.",
+        "Conte como voc\xEA se sentiu explorando movimentos do seu jeito."
+      ]
+    },
+    conexoes: ["dan\xE7a", "TKV", "Klauss Vianna", "express\xE3o corporal", "inclus\xE3o"],
+    cuidados_pedagogicos: [
+      "Respeitar sempre as caracter\xEDsticas, ritmos e possibilidades de cada corpo."
+    ],
+    palavras_chave: ["angel vianna", "angel", "bailarina", "dan\xE7a brasileira", "percep\xE7\xE3o corporal"],
+    imagemUrl: "/assets/aistudio/image_778f5246.png",
+    creditoImagem: "Angel Vianna \u2014 Biografia oficial",
+    fonte: "Angel Vianna \u2014 Biografia oficial",
+    fonteUrl: "https://www.angelvianna.com.br/cont-bio"
+  },
+  danca_rudolf_laban: {
+    id: "danca_rudolf_laban",
+    tema: "Rudolf Laban (1879\u20131958)",
+    conceito: "Rudolf Laban (1879\u20131958) foi artista, professor e pesquisador do movimento nascido na Europa. Investigou para onde nos movemos, quanto tempo levamos, quanta for\xE7a usamos e como o movimento acontece.",
+    explicacao_infantil: "Rudolf Laban (1879\u20131958) foi um artista, professor e pesquisador nascido na Europa que estudou o jeito como as pessoas se movimentam! Ele inventou ideias geniais que ajudam bailarinos, atores e professores a observar e organizar os movimentos: para onde vamos, se somos r\xE1pidos ou lentos, se usamos for\xE7a ou leveza e como o corpo desenha no espa\xE7o.",
+    dialogo_exemplar: {
+      crianca: "Quem foi Rudolf Laban?",
+      candinho: "Foi um grande pesquisador da dan\xE7a e do movimento! Ele reparou que todo gesto pode ser explorado de muitos jeitos: r\xE1pido ou devagar, leve ou firme, perto ou longe. Vamos brincar de testar isso?"
+    },
+    perguntas_abertas: [
+      "O que muda quando voc\xEA faz um movimento muito r\xE1pido e depois bem devagar?",
+      "Como seu corpo pode desenhar um c\xEDrculo ou uma espiral no espa\xE7o?",
+      "Voc\xEA consegue imaginar uma dan\xE7a usando movimentos leves, firmes, cont\xEDnuos e interrompidos?"
+    ],
+    atividade: {
+      nome: "Explorador de movimentos do Laban",
+      objetivo: "Experimentar espa\xE7o, tempo, peso e fluxo no corpo.",
+      materiais: ["espa\xE7o seguro"],
+      passos: [
+        "Escolha um movimento simples, como acenar ou andar.",
+        "Fa\xE7a bem devagar e bem leve; depois bem r\xE1pido e bem firme.",
+        "Repare como o jeito do movimento muda totalmente!"
+      ]
+    },
+    conexoes: ["dan\xE7a", "teatro", "core\xFAtica", "eucin\xE9tica", "cinesfera", "fatores de movimento"],
+    cuidados_pedagogicos: [
+      "Lembrar que as ideias de Laban s\xE3o para explorar com curiosidade e divers\xE3o, sem exigir perfei\xE7\xE3o t\xE9cnica."
+    ],
+    palavras_chave: ["rudolf laban", "laban", "movimento", "core\xFAtica", "eucin\xE9tica", "cinesfera"],
+    imagemUrl: "/assets/aistudio/image_71701da4.png",
+    creditoImagem: "Wikipedia \u2014 Rudolf Laban",
+    fonte: "Wikipedia \u2014 Rudolf Laban",
+    fonteUrl: "https://pt.wikipedia.org/wiki/Rudolf_Laban"
+  },
+  danca_vetores: {
+    id: "danca_vetores",
+    tema: "O que s\xE3o vetores na dan\xE7a?",
+    conceito: "Vetores s\xE3o indica\xE7\xF5es de dire\xE7\xE3o e sentido do movimento. Na dan\xE7a, s\xE3o setas imagin\xE1rias que mostram para onde o corpo ou uma parte dele se desloca (cima, baixo, frente, tr\xE1s, diagonais).",
+    explicacao_infantil: "Vetores s\xE3o como setas m\xE1gicas invis\xEDveis que mostram para onde nosso corpo ou uma parte dele vai! Na dan\xE7a, podemos esticar os bra\xE7os para cima, para baixo, para a frente, para tr\xE1s ou na diagonal. At\xE9 d\xE1 para apontar o p\xE9 para um lado enquanto olhamos para outro!",
+    dialogo_exemplar: {
+      crianca: "O que s\xE3o vetores na dan\xE7a?",
+      candinho: "Imagina que saem setinhas coloridas das suas m\xE3os e dos seus p\xE9s! Para onde elas apontam quando voc\xEA dan\xE7a: para o alto, para o ch\xE3o ou na diagonal?"
+    },
+    perguntas_abertas: [
+      "Como seu corpo pode apontar para duas dire\xE7\xF5es diferentes ao mesmo tempo?",
+      "Como seu corpo pode desenhar um c\xEDrculo ou uma espiral no espa\xE7o?",
+      "Que caminho de setinhas voc\xEA criaria para atravessar a sala dan\xE7ando?"
+    ],
+    atividade: {
+      nome: "Dan\xE7a das setinhas m\xE1gicas",
+      objetivo: "Explorar dire\xE7\xF5es e sentidos no espa\xE7o.",
+      materiais: ["espa\xE7o livre"],
+      passos: [
+        "Aponte com a m\xE3o para cima, para baixo, para os lados e na diagonal.",
+        "Agora aponte o cotovelo ou o p\xE9 em outra dire\xE7\xE3o.",
+        "Junte tr\xEAs dire\xE7\xF5es seguidas e transforme em uma pequena dan\xE7a!"
+      ]
+    },
+    conexoes: ["dan\xE7a", "core\xFAtica", "espa\xE7o", "matem\xE1tica", "Rudolf Laban"],
+    cuidados_pedagogicos: [
+      "Usar imagens l\xFAdicas (setinhas invis\xEDveis) para facilitar a compreens\xE3o espacial."
+    ],
+    palavras_chave: ["vetores", "vetor", "dire\xE7\xE3o", "sentido", "diagonal", "dan\xE7a"],
+    imagemUrl: "/assets/aistudio/image_c6ad27fb.png",
+    creditoImagem: "Ilustra\xE7\xE3o educativa gerada por IA",
+    fonte: "Ilustra\xE7\xE3o educativa gerada por IA (Core\xFAtica e dire\xE7\xF5es)"
+  },
+  danca_coreutica: {
+    id: "danca_coreutica",
+    tema: "O que \xE9 core\xFAtica?",
+    conceito: "A core\xFAtica \xE9 o estudo das rela\xE7\xF5es entre o corpo e o espa\xE7o no movimento, associado \xE0s pesquisas de Rudolf Laban. Explora dire\xE7\xF5es, caminhos, n\xEDveis (alto, m\xE9dio, baixo) e formas desenhadas no espa\xE7o.",
+    explicacao_infantil: "A core\xFAtica estuda como o nosso corpo conversa com o espa\xE7o quando dan\xE7amos! Ela ajuda a explorar dire\xE7\xF5es (cima, baixo, direita, esquerda, diagonais), n\xEDveis (alto, m\xE9dio e baixo) e caminhos como linha reta, c\xEDrculo e espiral. D\xE1 at\xE9 para desenhar uma espiral invis\xEDvel no ar com o corpo!",
+    dialogo_exemplar: {
+      crianca: "O que \xE9 core\xFAtica?",
+      candinho: "\xC9 brincar de explorar o espa\xE7o com o corpo! Voc\xEA pode pular l\xE1 no alto, caminhar no meio ou rolar bem baixinho \u2014 e ainda desenhar c\xEDrculos, linhas e espirais no ar!"
+    },
+    perguntas_abertas: [
+      "Como seu corpo pode desenhar um c\xEDrculo ou uma espiral no espa\xE7o?",
+      "Qual n\xEDvel voc\xEA prefere explorar agora: alto, m\xE9dio ou baixo?",
+      "Como voc\xEA inventaria um caminho diferente para dan\xE7ar pela sala?"
+    ],
+    atividade: {
+      nome: "Desenhando caminhos no espa\xE7o",
+      objetivo: "Experimentar n\xEDveis (alto, m\xE9dio, baixo) e trajet\xF3rias.",
+      materiais: ["espa\xE7o seguro"],
+      passos: [
+        "Caminhe desenhando uma linha reta bem firme.",
+        "Depois gire desenhando um c\xEDrculo e uma espiral.",
+        "Experimente fazer no n\xEDvel alto (esticando) e depois no m\xE9dio ou baixo, do jeito mais confort\xE1vel."
+      ]
+    },
+    conexoes: ["Rudolf Laban", "dan\xE7a", "vetores", "cinesfera", "geometria"],
+    cuidados_pedagogicos: [
+      "Adaptar n\xEDveis e trajet\xF3rias ao conforto e mobilidade de cada crian\xE7a."
+    ],
+    palavras_chave: ["core\xFAtica", "coreutica", "cor\xEAutica", "n\xEDveis", "espa\xE7o", "espiral", "dan\xE7a"],
+    imagemUrl: "/assets/aistudio/image_c6ad27fb.png",
+    creditoImagem: "Ilustra\xE7\xE3o educativa gerada por IA",
+    fonte: "Ilustra\xE7\xE3o educativa gerada por IA (Core\xFAtica)"
+  },
+  danca_eucinetica: {
+    id: "danca_eucinetica",
+    tema: "O que \xE9 eucin\xE9tica?",
+    conceito: "A eucin\xE9tica \xE9 o estudo das qualidades expressivas e din\xE2micas do movimento, ligado a Rudolf Laban. Investiga como o movimento muda quando alteramos for\xE7a, tempo, espa\xE7o e fluxo.",
+    explicacao_infantil: "A eucin\xE9tica estuda as qualidades do movimento \u2014 ou seja, COMO a gente se mexe! Imagina atravessar uma sala como se estivesse pisando em nuvens: seus passos ficam leves e suaves. Agora imagina empurrar uma porta bem pesada: seus movimentos ficam firmes e fortes. O caminho \xE9 parecido, mas o jeito muda todinho!",
+    dialogo_exemplar: {
+      crianca: "O que \xE9 eucin\xE9tica?",
+      candinho: "\xC9 descobrir os jeitos de se mover! Se voc\xEA dan\xE7a como uma pena flutuando \xE9 um movimento leve; se dan\xE7a empurrando uma pedra gigante \xE9 um movimento bem firme. Que legal, n\xE9?"
+    },
+    perguntas_abertas: [
+      "O que muda quando voc\xEA faz um movimento muito r\xE1pido e depois bem devagar?",
+      "Voc\xEA consegue imaginar uma dan\xE7a usando movimentos leves, firmes, cont\xEDnuos e interrompidos?",
+      "Se voc\xEA estivesse pisando em nuvens, como seriam seus passos?"
+    ],
+    atividade: {
+      nome: "Nuvem leve ou porta pesada?",
+      objetivo: "Sentir na pr\xE1tica a mudan\xE7a na qualidade expressiva do movimento.",
+      materiais: ["espa\xE7o livre"],
+      passos: [
+        "Atravesse o espa\xE7o bem leve, como se estivesse flutuando nas nuvens.",
+        "Depois fa\xE7a o mesmo caminho bem firme, como se empurrasse uma porta enorme.",
+        "Conte qual jeito voc\xEA achou mais divertido!"
+      ]
+    },
+    conexoes: ["Rudolf Laban", "fatores de movimento", "8 esfor\xE7os", "dan\xE7a", "teatro"],
+    cuidados_pedagogicos: [
+      "Explicar sempre com compara\xE7\xF5es concretas e brincadeiras."
+    ],
+    palavras_chave: ["eucin\xE9tica", "eucinetica", "qualidades do movimento", "leve", "firme", "dan\xE7a"],
+    imagemUrl: "/assets/aistudio/image_9c68e7aa.png",
+    creditoImagem: "Ilustra\xE7\xE3o educativa gerada por IA",
+    fonte: "Ilustra\xE7\xE3o educativa gerada por IA (Eucin\xE9tica e qualidades do movimento)"
+  },
+  danca_fatores_movimento: {
+    id: "danca_fatores_movimento",
+    tema: "Os fatores de movimento (Rudolf Laban)",
+    conceito: "Rudolf Laban estudou quatro fatores principais que descrevem como nos movimentamos: Espa\xE7o (direto ou com desvios), Tempo (r\xE1pido ou lento), Peso/For\xE7a (leve ou firme) e Fluxo (cont\xEDnuo/livre ou controlado/com pausas).",
+    explicacao_infantil: "Rudolf Laban descobriu quatro segredos \u2014 chamados fatores de movimento \u2014 que ajudam a descrever como dan\xE7amos: **Espa\xE7o** (vamos direto ou fazendo desvios?), **Tempo** (r\xE1pido ou devagar?), **Peso ou For\xE7a** (leve como pena ou firme como pedra?) e **Fluxo** (cont\xEDnuo e solto ou com pausas e bem controlado?). Misturando esses quatro, d\xE1 para inventar infinitos jeitos de dan\xE7ar!",
+    dialogo_exemplar: {
+      crianca: "O que s\xE3o fatores de movimento?",
+      candinho: "S\xE3o quatro ingredientes m\xE1gicos da dan\xE7a que o Laban estudou: Espa\xE7o, Tempo, For\xE7a e Fluxo! Voc\xEA pode combinar um movimento lento e leve, ou r\xE1pido e firme \u2014 vira uma receita de dan\xE7a!"
+    },
+    perguntas_abertas: [
+      "Voc\xEA consegue imaginar uma dan\xE7a usando movimentos leves, firmes, cont\xEDnuos e interrompidos?",
+      "O que muda quando voc\xEA faz um movimento muito r\xE1pido e depois bem devagar?",
+      "Se seu corpo fosse um rob\xF4 ou uma \xE1gua-viva, como ficaria o fluxo do movimento?"
+    ],
+    atividade: {
+      nome: "Receita de movimento",
+      objetivo: "Combinar os quatro fatores de movimento de Laban.",
+      materiais: ["espa\xE7o livre"],
+      passos: [
+        "Escolha um sabor de cada fator: (r\xE1pido ou lento), (leve ou firme), (direto ou com desvios), (cont\xEDnuo ou com pausas).",
+        "Experimente dan\xE7ar seguindo essa combina\xE7\xE3o.",
+        "Troque um dos ingredientes e veja como a dan\xE7a se transforma!"
+      ]
+    },
+    conexoes: ["Rudolf Laban", "eucin\xE9tica", "8 esfor\xE7os", "dan\xE7a", "teatro"],
+    cuidados_pedagogicos: [
+      "Apresentar os 4 fatores como possibilidades de explora\xE7\xE3o, nunca como obriga\xE7\xE3o de acerto."
+    ],
+    palavras_chave: ["fatores de movimento", "tempo", "peso", "for\xE7a", "fluxo", "espa\xE7o", "laban"],
+    imagemUrl: "/assets/aistudio/image_9c68e7aa.png",
+    creditoImagem: "Ilustra\xE7\xE3o educativa gerada por IA",
+    fonte: "Ilustra\xE7\xE3o educativa gerada por IA (Eucin\xE9tica \u2014 os 4 fatores de movimento)"
+  },
+  danca_oito_esforcos: {
+    id: "danca_oito_esforcos",
+    tema: "Os 8 esfor\xE7os do movimento (Rudolf Laban)",
+    conceito: "Combinando Espa\xE7o, Tempo e Peso/For\xE7a, os estudos de Laban apresentam oito a\xE7\xF5es b\xE1sicas de esfor\xE7o: pressionar, socar, torcer, chicotear, flutuar, deslizar, pontuar e espanar.",
+    explicacao_infantil: "Olha que demais: misturando for\xE7a, tempo e espa\xE7o, podemos brincar com 8 esfor\xE7os diferentes do movimento! S\xE3o eles: **pressionar** (como empurrar uma pedra), **socar** (no ar, sem machucar ningu\xE9m!), **torcer**, **chicotear**, **flutuar** (como uma pena no ar), **deslizar**, **pontuar** (tocar bem rapidinho como pingo de chuva) e **espanar**!",
+    dialogo_exemplar: {
+      crianca: "Quais s\xE3o os 8 esfor\xE7os do movimento?",
+      candinho: "S\xE3o oito jeitos super divertidos de mexer o corpo: pressionar, socar no ar, torcer, chicotear, flutuar, deslizar, pontuar e espanar! Qual deles voc\xEA quer imitar primeiro?"
+    },
+    perguntas_abertas: [
+      "Qual desses 8 esfor\xE7os parece mais com um bicho que voc\xEA gosta?",
+      "O que muda no seu corpo quando voc\xEA passa de 'flutuar' para 'pressionar'?",
+      "Como voc\xEA criaria uma historinha usando tr\xEAs desses movimentos seguidos?"
+    ],
+    atividade: {
+      nome: "Jogo dos 8 esfor\xE7os",
+      objetivo: "Experimentar contrastes din\xE2micos no movimento.",
+      materiais: ["espa\xE7o seguro"],
+      passos: [
+        "Brinque de flutuar bem leve e deslizar suave.",
+        "Depois fa\xE7a gestos de pressionar uma pedra imagin\xE1ria e pontuar no ar.",
+        "Escolha 3 esfor\xE7os e crie uma mini sequ\xEAncia de dan\xE7a!"
+      ]
+    },
+    conexoes: ["Rudolf Laban", "eucin\xE9tica", "fatores de movimento", "dan\xE7a", "teatro"],
+    cuidados_pedagogicos: [
+      "Refor\xE7ar sempre que 'socar' ou 'chicotear' s\xE3o apenas gestos livres no ar, em espa\xE7o seguro e sem contato com colegas."
+    ],
+    palavras_chave: ["8 esfor\xE7os", "oito esfor\xE7os", "esfor\xE7os do movimento", "flutuar", "pressionar", "deslizar", "torcer", "pontuar", "espanar"],
+    imagemUrl: "/assets/aistudio/image_9724c26b.png",
+    creditoImagem: "Ilustra\xE7\xE3o educativa gerada por IA",
+    fonte: "Ilustra\xE7\xE3o educativa gerada por IA (Os 8 Esfor\xE7os do Movimento)"
+  },
+  danca_articulacoes: {
+    id: "danca_articulacoes",
+    tema: "O que s\xE3o articula\xE7\xF5es?",
+    conceito: "Articula\xE7\xF5es s\xE3o regi\xF5es do corpo onde dois ou mais ossos se encontram, permitindo dobrar, girar e combinar movimentos (ombros, cotovelos, punhos, quadris, joelhos, tornozelos). Conhec\xEA-las ajuda a se mover com aten\xE7\xE3o e cuidado.",
+    explicacao_infantil: "As articula\xE7\xF5es s\xE3o as dobradi\xE7as do nosso corpo \u2014 os lugares onde dois ou mais ossos se encontram e deixam a gente dobrar, girar e dan\xE7ar! Temos articula\xE7\xF5es nos ombros, cotovelos, punhos, quadris, joelhos e tornozelos. Conhecer elas ajuda a inventar gestos criativos e a cuidar bem do corpo!",
+    dialogo_exemplar: {
+      crianca: "O que s\xE3o articula\xE7\xF5es na dan\xE7a?",
+      candinho: "S\xE3o as dobradi\xE7as m\xE1gicas que deixam voc\xEA dobrar os joelhos, girar os ombros e mexer os punhos! Que tal tentar dan\xE7ar mexendo s\xF3 uma articula\xE7\xE3o de cada vez?"
+    },
+    perguntas_abertas: [
+      "Qual articula\xE7\xE3o do seu corpo gosta mais de girar ou dobrar?",
+      "Como seria inventar uma dan\xE7a usando s\xF3 os ombros e os punhos?",
+      "Como podemos cuidar do nosso corpo ao explorar movimentos?"
+    ],
+    atividade: {
+      nome: "Dan\xE7a das dobradi\xE7as",
+      objetivo: "Reconhecer articula\xE7\xF5es com aten\xE7\xE3o e cuidado.",
+      materiais: ["espa\xE7o seguro"],
+      passos: [
+        "Gire devagar os punhos e depois os ombros.",
+        "Experimente dobrar um pouquinho os joelhos e balan\xE7ar o quadril.",
+        "Misture duas articula\xE7\xF5es ao mesmo tempo e invente um gesto s\xF3 seu!"
+      ]
+    },
+    conexoes: ["dan\xE7a", "corpo", "ci\xEAncias", "educa\xE7\xE3o f\xEDsica", "TKV"],
+    cuidados_pedagogicos: [
+      "Incentivar movimentos gentis, com aten\xE7\xE3o, cuidado e respeito ao conforto de cada corpo."
+    ],
+    palavras_chave: ["articula\xE7\xF5es", "articulacoes", "articula\xE7\xE3o", "ombros", "cotovelos", "joelhos", "punhos", "quadris", "tornozelos"]
+  },
+  danca_tkv: {
+    id: "danca_tkv",
+    tema: "O que \xE9 TKV (T\xE9cnica Klauss Vianna)?",
+    conceito: "TKV significa T\xE9cnica Klauss Vianna, abordagem de investiga\xE7\xE3o do movimento criada a partir das pesquisas de Klauss Vianna e continuada por outros profissionais, incluindo Angel Vianna. Valoriza respira\xE7\xE3o, apoios, percep\xE7\xE3o de tens\xF5es e express\xE3o pr\xF3pria.",
+    explicacao_infantil: "TKV quer dizer **T\xE9cnica Klauss Vianna**! \xC9 um jeito especial de investigar o pr\xF3prio movimento, criado a partir das pesquisas de Klauss Vianna e continuado por artistas como Angel Vianna. Em vez de s\xF3 copiar passos, a TKV convida voc\xEA a sentir a respira\xE7\xE3o, perceber os apoios dos p\xE9s ou do corpo e descobrir o seu jeito \xFAnico de dan\xE7ar!",
+    dialogo_exemplar: {
+      crianca: "O que \xE9 TKV?",
+      candinho: "\xC9 a sigla de T\xE9cnica Klauss Vianna! Ela convida voc\xEA a virar detetive do pr\xF3prio corpo: sentir a respira\xE7\xE3o, descobrir como os p\xE9s se apoiam no ch\xE3o e criar a sua pr\xF3pria dan\xE7a."
+    },
+    perguntas_abertas: [
+      "Como voc\xEA inventaria uma dan\xE7a sem copiar os movimentos de outra pessoa?",
+      "Como voc\xEA sente o peso do seu corpo quando relaxa os ombros e respira fundo?",
+      "Como podemos criar movimentos diferentes respeitando os limites e as possibilidades de cada corpo?"
+    ],
+    atividade: {
+      nome: "Detetive dos apoios",
+      objetivo: "Explorar respira\xE7\xE3o, relaxamento e apoios do corpo.",
+      materiais: ["espa\xE7o tranquilo"],
+      passos: [
+        "Respire fundo e solte o ar relaxando os ombros.",
+        "Sinta quais partes do corpo est\xE3o encostando no ch\xE3o ou na cadeira.",
+        "Mude o peso devagarinho para o lado e invente um movimento a partir disso."
+      ]
+    },
+    conexoes: ["Klauss Vianna", "Angel Vianna", "dan\xE7a", "percep\xE7\xE3o corporal", "articula\xE7\xF5es"],
+    cuidados_pedagogicos: [
+      "Refor\xE7ar que na TKV n\xE3o se exige copiar passos prontos; cada pessoa investiga sua pr\xF3pria express\xE3o."
+    ],
+    palavras_chave: ["tkv", "t\xE9cnica klauss vianna", "tecnica klauss vianna", "klauss vianna", "angel vianna"],
+    imagemUrl: "/assets/aistudio/image_c5ca6b36.png",
+    creditoImagem: "Portal MUD \u2014 Cole\xE7\xE3o Klauss Vianna",
+    fonte: "Portal MUD \u2014 Cole\xE7\xE3o Klauss Vianna",
+    fonteUrl: "https://portalmud.com.br/colecao/klauss-vianna/"
+  },
+  danca_cinesfera: {
+    id: "danca_cinesfera",
+    tema: "O que \xE9 cinesfera?",
+    conceito: "A cinesfera \xE9 o espa\xE7o imagin\xE1rio que envolve nosso corpo e que podemos alcan\xE7ar sem sair do lugar onde estamos apoiados \u2014 como uma grande bolha onde exploramos gestos grandes e pequenos em todas as dire\xE7\xF5es.",
+    explicacao_infantil: "A cinesfera \xE9 como uma grande bolha imagin\xE1ria que envolve o nosso corpo! Sem sair do lugar, podemos esticar os bra\xE7os l\xE1 em cima, explorar bem pertinho do ch\xE3o e alcan\xE7ar os lados. Se voc\xEA se estica ao m\xE1ximo, chega at\xE9 a borda da sua bolha; se faz gestos pequenininhos perto do peito, usa s\xF3 uma partezinha dela!",
+    dialogo_exemplar: {
+      crianca: "O que \xE9 cinesfera?",
+      candinho: "Imagina uma bolha transparente gigante em volta de voc\xEA! Tudo o que voc\xEA alcan\xE7a com as m\xE3os, p\xE9s e corpo sem sair do lugar faz parte da sua cinesfera!"
+    },
+    perguntas_abertas: [
+      "Como seu corpo pode desenhar um c\xEDrculo ou uma espiral dentro da sua cinesfera?",
+      "Qual a diferen\xE7a entre fazer um gesto bem pequenininho e esticar at\xE9 a borda da sua bolha?",
+      "Como podemos explorar a cinesfera respeitando os limites e as possibilidades de cada corpo?"
+    ],
+    atividade: {
+      nome: "Limpando minha bolha m\xE1gica",
+      objetivo: "Perceber os limites e as dire\xE7\xF5es do espa\xE7o pessoal.",
+      materiais: ["espa\xE7o seguro"],
+      passos: [
+        "Imagine uma bolha gigante transparente em volta do seu corpo.",
+        "Tente alcan\xE7ar o alto, os lados e a parte baixa da bolha sem sair do lugar.",
+        "Depois fa\xE7a movimentos bem pequenininhos bem perto do cora\xE7\xE3o!"
+      ]
+    },
+    conexoes: ["Rudolf Laban", "core\xFAtica", "vetores", "espa\xE7o", "dan\xE7a"],
+    cuidados_pedagogicos: [
+      "Lembrar que toda pessoa tem sua pr\xF3pria cinesfera, inclusive sentada ou em cadeira de rodas."
+    ],
+    palavras_chave: ["cinesfera", "bolha", "espa\xE7o imagin\xE1rio", "espa\xE7o pessoal", "dan\xE7a", "laban"],
+    imagemUrl: "/assets/aistudio/image_a732135a.png",
+    creditoImagem: "Ilustra\xE7\xE3o educativa gerada por IA",
+    fonte: "Ilustra\xE7\xE3o educativa gerada por IA (Cinesfera)"
+  }
+};
+var LISTA_ENCICLOPEDIA_ARTE_MUNDO = Object.values(
+  ENCICLOPEDIA_ARTE_MUNDO
+);
+var REGRAS_BUSCA_ENCICLOPEDIA = [
+  {
+    id: "sonhos_001",
+    frasesFortes: [
+      "arte e sonhos",
+      "arte e sonho",
+      "relacao entre arte e sonhos",
+      "desenhar um sonho",
+      "desenhar meu sonho",
+      "pintar um sonho",
+      "sonho virar arte",
+      "sonhos na arte",
+      "posso desenhar um sonho"
+    ],
+    termosUnicos: ["sonho", "sonhos", "sonhei", "sonhando"],
+    termosSecundarios: ["arte", "desenhar", "desenho", "pintar", "musica", "danca", "imaginar", "criar", "obra"]
+  },
+  {
+    id: "sonhos_002",
+    frasesFortes: [
+      "mundos imaginarios",
+      "mundo imaginario",
+      "arte e mundos imaginarios",
+      "arte e imaginacao",
+      "arte e fantasia",
+      "animal que nao existe",
+      "criatura de outro mundo",
+      "inventar um animal",
+      "inventar uma criatura",
+      "inventar um mundo"
+    ],
+    termosUnicos: ["imaginario", "imaginarios", "criatura", "criaturas", "fantasia"],
+    termosSecundarios: ["arte", "inventar", "desenhar", "criar", "mundo", "animal", "imaginacao"]
+  },
+  {
+    id: "emocoes_001",
+    frasesFortes: [
+      "arte e emocoes",
+      "arte e emocao",
+      "arte e sentimentos",
+      "arte e sentimento",
+      "desenho triste",
+      "desenho alegre",
+      "desenho feliz",
+      "representar calma",
+      "emocao em formas e cores",
+      "sentimentos na arte",
+      "relacao entre arte e emocoes",
+      "relacao entre arte e sentimentos"
+    ],
+    termosUnicos: ["emocao", "emocoes", "sentimento", "sentimentos"],
+    termosSecundarios: ["arte", "desenho", "desenhar", "pintura", "musica", "cor", "cores", "obra", "expressar", "triste", "alegre", "calma"]
+  },
+  {
+    id: "emocoes_002",
+    frasesFortes: [
+      "arte e empatia",
+      "pontos de vista",
+      "ponto de vista",
+      "personagem esta com medo",
+      "o que a personagem sente",
+      "leituras de uma imagem",
+      "interpretacoes diferentes",
+      "diferentes pontos de vista"
+    ],
+    termosUnicos: ["empatia", "ponto de vista", "pontos de vista", "interpretacao", "interpretacoes"],
+    termosSecundarios: ["arte", "obra", "imagem", "personagem", "pintura", "olhar"]
+  },
+  {
+    id: "historia_001",
+    frasesFortes: [
+      "arte e historia",
+      "relacao entre arte e historia",
+      "pintura antiga conta a historia",
+      "arte conta a historia",
+      "arte como fonte",
+      "conhecer a historia",
+      "obra antiga",
+      "pintura antiga",
+      "arte e passado",
+      "patrimonio cultural"
+    ],
+    termosUnicos: ["arqueologia", "patrimonio", "evidencia", "evidencias"],
+    termosSecundarios: ["historia", "passado", "antiga", "antigo", "obra", "pintura", "arte", "epoca"]
+  },
+  {
+    id: "historia_002",
+    frasesFortes: [
+      "arte e cultura",
+      "arte cultura e identidade",
+      "arte e identidade",
+      "toda arte brasileira e igual",
+      "arte brasileira e igual",
+      "diversidade cultural",
+      "historias do meu lugar",
+      "relacao entre arte e cultura",
+      "relacao entre arte e identidade"
+    ],
+    termosUnicos: ["identidade", "diversidade cultural", "comunidade", "territorio", "historia oral"],
+    termosSecundarios: ["arte", "cultura", "brasileira", "povos", "regioes", "memoria", "obra"]
+  },
+  {
+    id: "filosofia_001",
+    frasesFortes: [
+      "arte e filosofia",
+      "relacao entre arte e filosofia",
+      "perguntas filosoficas",
+      "uma obra precisa ser bonita",
+      "obra precisa ser bonita",
+      "arte precisa ser bonita",
+      "o que faz algo ser arte",
+      "isso e arte",
+      "pequenos filosofos",
+      "arte e beleza"
+    ],
+    termosUnicos: ["filosofia", "filosofica", "filosoficas", "filosofo", "filosofos", "estetica"],
+    termosSecundarios: ["arte", "obra", "bonita", "beleza", "significado", "pergunta"]
+  },
+  {
+    id: "filosofia_002",
+    frasesFortes: [
+      "arte e autoria",
+      "autoria e escolhas",
+      "usar uma ideia de outra pessoa",
+      "a obra ainda e minha",
+      "diferenca entre inspiracao e copia",
+      "inspiracao e copia",
+      "copiar desenho",
+      "direitos autorais",
+      "arte e etica",
+      "posso copiar"
+    ],
+    termosUnicos: ["autoria", "direitos autorais", "copia", "copiar", "etica"],
+    termosSecundarios: ["arte", "obra", "ideia", "inspiracao", "desenho", "criacao", "colaboracao"]
+  },
+  {
+    id: "religiao_001",
+    frasesFortes: [
+      "arte e religiao",
+      "arte e religioes",
+      "relacao entre arte e religiao",
+      "relacao entre arte e religioes",
+      "imagens em alguns lugares religiosos",
+      "lugares religiosos",
+      "arte sagrada",
+      "arte e espiritualidade",
+      "crencas na arte"
+    ],
+    termosUnicos: ["religiao", "religioes", "religioso", "religiosa", "religiosos", "espiritualidade", "sagrado", "sagrada", "crenca", "crencas", "rituais", "ritual"],
+    termosSecundarios: ["arte", "imagem", "imagens", "musica", "obra", "tradicao", "igreja", "templo", "respeito"]
+  },
+  {
+    id: "religiao_002",
+    frasesFortes: [
+      "arte e simbolos",
+      "simbolos e significados",
+      "esse simbolo quer dizer",
+      "significado de um simbolo",
+      "mesmo simbolo",
+      "simbolos culturais",
+      "simbolos que contam historias"
+    ],
+    termosUnicos: ["simbolo", "simbolos", "semiotica"],
+    termosSecundarios: ["arte", "significado", "significados", "cultura", "imagem", "forma", "contexto"]
+  },
+  {
+    id: "tecnologia_001",
+    frasesFortes: [
+      "arte e tecnologia",
+      "relacao entre arte e tecnologia",
+      "arte digital e arte",
+      "arte digital e arte de verdade",
+      "desenho digital e arte",
+      "do papel para a tela",
+      "criar no tablet",
+      "criar no computador",
+      "ferramentas digitais na arte"
+    ],
+    termosUnicos: ["tecnologia", "arte digital", "animacao", "fotografia"],
+    termosSecundarios: ["arte", "tablet", "computador", "ferramenta", "ferramentas", "digital", "tela", "camera"]
+  },
+  {
+    id: "tecnologia_002",
+    frasesFortes: [
+      "arte e inteligencia artificial",
+      "arte e ia",
+      "ia e artista",
+      "a ia e artista",
+      "inteligencia artificial e artista",
+      "imagem feita por ia",
+      "imagem gerada por ia",
+      "relacao entre arte e ia",
+      "relacao entre arte e inteligencia artificial",
+      "etica digital"
+    ],
+    termosUnicos: ["inteligencia artificial", "prompt", "etica digital", "imagem gerada"],
+    termosSecundarios: ["ia", "arte", "artista", "imagem", "autoria", "ferramenta"]
+  },
+  {
+    id: "neurociencia_001",
+    frasesFortes: [
+      "arte e neurociencia",
+      "relacao entre arte e neurociencia",
+      "meu cerebro participa quando eu pinto",
+      "cerebro participa quando pinto",
+      "arte e cerebro",
+      "cerebro na arte",
+      "sistema nervoso e arte",
+      "lado artistico do cerebro",
+      "detetives da atencao"
+    ],
+    termosUnicos: ["neurociencia", "cerebro", "sistema nervoso"],
+    termosSecundarios: ["arte", "pinto", "pintar", "desenho", "musica", "danca", "atencao", "memoria", "percepcao"]
+  },
+  {
+    id: "neurociencia_002",
+    frasesFortes: [
+      "arte corpo e movimento",
+      "arte e corpo",
+      "arte e movimento",
+      "dancar usando movimentos pequenos",
+      "movimentos pequenos",
+      "desenhar no ar com o corpo",
+      "relacao entre arte e corpo",
+      "relacao entre arte e danca",
+      "coordenacao dos movimentos"
+    ],
+    termosUnicos: ["coordenacao", "percepcao espacial", "movimentos pequenos"],
+    termosSecundarios: ["arte", "corpo", "movimento", "movimentos", "danca", "dancar", "ritmo", "espaco", "equilibrio", "educacao fisica"]
+  },
+  {
+    id: "psicologia_001",
+    frasesFortes: [
+      "arte e psicologia",
+      "relacao entre arte e psicologia",
+      "meu desenho ficou diferente",
+      "diferente do desenho do meu colega",
+      "uma imagem muitas ideias",
+      "por que cada pessoa ve diferente",
+      "duas pessoas veem diferente"
+    ],
+    termosUnicos: ["psicologia", "psicologico", "psicologica"],
+    termosSecundarios: ["arte", "desenho", "pintura", "percepcao", "memoria", "interpretacao", "experiencia", "colega", "diferente"]
+  },
+  {
+    id: "psicologia_002",
+    frasesFortes: [
+      "arte e aprendizagem",
+      "relacao entre arte e aprendizagem",
+      "errei meu desenho",
+      "tenho que comecar de novo",
+      "tenho que recomecar meu desenho",
+      "aprender arte",
+      "aprender a desenhar",
+      "tres tentativas criativas",
+      "como aprender arte"
+    ],
+    termosUnicos: ["experimentacao", "tentativas criativas", "processo artistico"],
+    termosSecundarios: ["arte", "aprender", "aprendizagem", "errei", "erro", "desenho", "comecar de novo", "perfeito", "tentar"]
+  },
+  {
+    id: "escola_001",
+    frasesFortes: [
+      "arte e escola",
+      "relacao entre arte e escola",
+      "por que temos aula de arte",
+      "para que serve aula de arte",
+      "aula de arte se ja sabemos desenhar",
+      "educacao artistica",
+      "exposicao da turma",
+      "arte na escola"
+    ],
+    termosUnicos: ["educacao artistica", "aula de arte", "aulas de arte", "exposicao da turma"],
+    termosSecundarios: ["arte", "escola", "sala", "turma", "apreciacao", "aprender"]
+  },
+  {
+    id: "escola_002",
+    frasesFortes: [
+      "arte e outras disciplinas",
+      "arte e disciplinas",
+      "arte e materias",
+      "arte e matematica",
+      "aprender matematica com arte",
+      "matematica com arte",
+      "arte e ciencias",
+      "arte e geografia",
+      "arte e lingua portuguesa",
+      "arte e portugues",
+      "relacao entre arte e matematica",
+      "relacao entre arte e ciencias",
+      "relacao entre arte e geografia",
+      "um tema diferentes olhares"
+    ],
+    termosUnicos: ["interdisciplinaridade", "interdisciplinar", "interdisciplinares", "simetria", "simetrias"],
+    termosSecundarios: ["arte", "matematica", "ciencias", "geografia", "portugues", "lingua portuguesa", "disciplina", "disciplinas", "materia", "materias"]
+  },
+  {
+    id: "danca_angel_vianna",
+    frasesFortes: ["angel vianna", "quem foi angel vianna", "sobre angel vianna"],
+    termosUnicos: ["angel vianna"],
+    termosSecundarios: ["danca", "bailarina", "movimento", "corpo"]
+  },
+  {
+    id: "danca_tkv",
+    frasesFortes: [
+      "tkv",
+      "o que e tkv",
+      "tecnica klauss vianna",
+      "tecnica de klauss vianna"
+    ],
+    termosUnicos: ["tkv", "tecnica klauss vianna"],
+    termosSecundarios: ["danca", "respiracao", "apoios", "tensoes", "klauss"]
+  },
+  {
+    id: "danca_klauss_vianna",
+    frasesFortes: ["klauss vianna", "quem foi klauss vianna", "sobre klauss vianna"],
+    termosUnicos: ["klauss vianna", "klauss"],
+    termosSecundarios: ["danca", "coreografo", "movimento", "corpo"]
+  },
+  {
+    id: "danca_rudolf_laban",
+    frasesFortes: ["rudolf laban", "quem foi rudolf laban", "quem foi laban", "sobre laban", "laban"],
+    termosUnicos: ["rudolf laban", "laban"],
+    termosSecundarios: ["danca", "movimento", "espaco", "tempo", "peso", "fluxo"]
+  },
+  {
+    id: "danca_cinesfera",
+    frasesFortes: ["cinesfera", "o que e cinesfera", "bolha imaginaria", "bolha do corpo"],
+    termosUnicos: ["cinesfera"],
+    termosSecundarios: ["danca", "bolha", "espaco", "corpo", "direcoes", "laban"]
+  },
+  {
+    id: "danca_coreutica",
+    frasesFortes: ["coreutica", "o que e coreutica", "estudo do espaco na danca"],
+    termosUnicos: ["coreutica"],
+    termosSecundarios: ["danca", "espaco", "niveis", "espiral", "circulo", "direcoes", "laban"]
+  },
+  {
+    id: "danca_eucinetica",
+    frasesFortes: ["eucinetica", "o que e eucinetica", "qualidades do movimento", "qualidade do movimento"],
+    termosUnicos: ["eucinetica"],
+    termosSecundarios: ["danca", "movimento", "forca", "leve", "firme", "nuvens", "laban"]
+  },
+  {
+    id: "danca_fatores_movimento",
+    frasesFortes: [
+      "fatores de movimento",
+      "fatores do movimento",
+      "o que sao fatores de movimento",
+      "quais sao os fatores de movimento"
+    ],
+    termosUnicos: ["fatores de movimento", "fatores do movimento"],
+    termosSecundarios: ["espaco", "tempo", "peso", "forca", "fluxo", "laban", "danca"]
+  },
+  {
+    id: "danca_oito_esforcos",
+    frasesFortes: [
+      "8 esforcos",
+      "oito esforcos",
+      "esforcos do movimento",
+      "esforcos de laban",
+      "acoes basicas de esforco"
+    ],
+    termosUnicos: ["8 esforcos", "oito esforcos", "esforcos do movimento"],
+    termosSecundarios: ["pressionar", "socar", "torcer", "chicotear", "flutuar", "deslizar", "pontuar", "espanar", "laban"]
+  },
+  {
+    id: "danca_vetores",
+    frasesFortes: ["o que sao vetores", "vetores na danca", "vetores do movimento", "vetores"],
+    termosUnicos: ["vetores", "vetor"],
+    termosSecundarios: ["danca", "direcao", "direcoes", "sentido", "diagonal", "seta", "setas"]
+  },
+  {
+    id: "danca_articulacoes",
+    frasesFortes: ["o que sao articulacoes", "articulacoes do corpo", "articulacoes na danca", "articulacoes"],
+    termosUnicos: ["articulacoes", "articulacao"],
+    termosSecundarios: ["ossos", "ombros", "cotovelos", "punhos", "quadris", "joelhos", "tornozelos", "danca", "corpo"]
+  },
+  {
+    id: "danca_improviso",
+    frasesFortes: ["o que e improviso", "improviso na danca", "improvisacao na danca", "improvisar na danca", "improviso", "improvisacao"],
+    termosUnicos: ["improviso", "improvisacao", "improvisar"],
+    termosSecundarios: ["danca", "movimento", "vento", "criar na hora", "imaginacao"]
+  },
+  {
+    id: "danca_estilo_artistico",
+    frasesFortes: ["o que e estilo artistico", "estilo artistico", "estilos artisticos", "estilos de danca"],
+    termosUnicos: ["estilo artistico", "estilos artisticos", "dancas urbanas", "bale classico", "danca contemporanea"],
+    termosSecundarios: ["estilo", "danca", "arte", "samba", "bale", "contemporanea", "urbanas"]
+  }
+];
+function contemTermo(textoNorm, termo) {
+  const t = normalizarTexto(termo);
+  if (!t) return false;
+  if (t.includes(" ")) {
+    return textoNorm.includes(t);
+  }
+  const escaped = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`\\b${escaped}\\b`, "i").test(textoNorm);
+}
+function encontrarRegistroEnciclopedia(mensagem) {
+  const norm = normalizarTexto(mensagem);
+  if (!norm || norm.length < 3) return null;
+  const mencionaArteOuCriacao = /\b(arte|artes|artistico|artistica|artista|obra|obras|pintura|pinturas|pintar|pinto|desenho|desenhos|desenhar|musica|danca|dancar|teatro|escultura|imagem|imagens|criar|criacao|criativo|criativa)\b/.test(
+    norm
+  );
+  const mencionaRelacao = /\b(relacao|relaciona|liga|ligacao|junto|mistura|misturar|combina|combinar|tem a ver|parecido|diferenca|serve|por que|porque|como)\b/.test(
+    norm
+  );
+  const mencionaIA = /\bia\b/.test(norm) || norm.includes("inteligencia artificial");
+  let melhorId = null;
+  let melhorPontuacao = 0;
+  for (const regra of REGRAS_BUSCA_ENCICLOPEDIA) {
+    let score = 0;
+    for (const frase of regra.frasesFortes) {
+      if (contemTermo(norm, frase)) {
+        score += 14 + frase.split(" ").length;
+      }
+    }
+    for (const termo of regra.termosUnicos) {
+      if (contemTermo(norm, termo)) {
+        score += mencionaArteOuCriacao ? 10 : 6;
+      }
+    }
+    if (regra.id === "tecnologia_002" && mencionaIA) {
+      score += mencionaArteOuCriacao ? 11 : 4;
+    }
+    if (regra.termosSecundarios) {
+      let acertosSecundarios = 0;
+      for (const sec of regra.termosSecundarios) {
+        if (contemTermo(norm, sec)) {
+          acertosSecundarios++;
+        }
+      }
+      if (acertosSecundarios >= 2) {
+        score += acertosSecundarios * 3;
+      } else if (acertosSecundarios === 1 && mencionaRelacao && mencionaArteOuCriacao) {
+        score += 4;
+      }
+    }
+    if (score > 0 && score < 8 && !mencionaArteOuCriacao) {
+      score = 0;
+    }
+    if (regra.id === "historia_001" && score < 9 && !/\b(antiga|antigo|passado|epoca|fonte|arte|pintura|obra)\b/.test(norm)) {
+      score = 0;
+    }
+    if (regra.id === "escola_001" && score < 9 && !/\b(aula de arte|educacao artistica|por que|para que|arte)\b/.test(norm)) {
+      score = 0;
+    }
+    if (score > 0 && mencionaRelacao && mencionaArteOuCriacao) {
+      score += 3;
+    }
+    if (score > melhorPontuacao) {
+      melhorPontuacao = score;
+      melhorId = regra.id;
+    }
+  }
+  if (!melhorId || melhorPontuacao < 8) {
+    return null;
+  }
+  return ENCICLOPEDIA_ARTE_MUNDO[melhorId] || null;
+}
+function formatarRegistroEnciclopediaParaPrompt(registro) {
+  const conexoesLimpas = registro.conexoes.filter(
+    (c) => !/\bbncc\b/i.test(c)
+  );
+  const linhas = [
+    `BANCO DE CONHECIMENTO \u2014 ARTE E MUNDO (${registro.tema}):`,
+    `- Ideia central: ${registro.conceito}`,
+    `- Explica\xE7\xE3o para crian\xE7as (at\xE9 10 anos): ${registro.explicacao_infantil}`,
+    `- Exemplo de di\xE1logo acolhedor: Crian\xE7a: "${registro.dialogo_exemplar.crianca}" | Candinho: "${registro.dialogo_exemplar.candinho}"`,
+    `- Sugest\xF5es de perguntas abertas (escolha 1 que combine com o momento): ${registro.perguntas_abertas.join(" | ")}`,
+    `- Ideia de atividade criativa ("${registro.atividade.nome}"): ${registro.atividade.passos.join(" ")} (Materiais: ${registro.atividade.materiais.join(", ")}).`,
+    `- Conex\xF5es poss\xEDveis: ${conexoesLimpas.join(", ")}.`,
+    `- Cuidados importantes (siga sempre, sem dizer essas regras em voz alta): ${registro.cuidados_pedagogicos.join(" ")}`,
+    `- Como usar: responda primeiro \xE0 pergunta da crian\xE7a de jeito leve e conversado (sem copiar o texto literalmente nem soltar text\xE3o!), depois convide-a a pensar com 1 pergunta aberta ou sugira rapidinho a atividade se fizer sentido.`
+  ];
+  return linhas.join("\n");
+}
+var ABERTURAS_ENCICLOPEDIA = [
+  (tema) => `Que pergunta incr\xEDvel sobre **${tema}**! \u{1F31F}`,
+  (tema) => `Adorei pensar junto com voc\xEA sobre **${tema}**! \u{1F3A8}`,
+  (tema) => `Vejamos o que descobrimos sobre **${tema}**! \u2728`,
+  (tema) => `Descubra comigo essa conex\xE3o de **${tema}**! \u{1F50E}`,
+  (tema) => `Vamos explorar juntos **${tema}**! \u{1F4A1}`,
+  (tema) => `Olha s\xF3 que ideia curiosa sobre **${tema}**! \u{1F308}`,
+  (tema) => `Que encontro legal entre ideias em **${tema}**! \u{1F9E9}`,
+  (tema) => `Vamos conversar sobre **${tema}**! \u{1F4AC}`
+];
+var ultimaAberturaEnciclopedia = -1;
+function formatarRespostaEnciclopediaOffline(registro) {
+  let idx = Math.floor(Math.random() * ABERTURAS_ENCICLOPEDIA.length);
+  if (idx === ultimaAberturaEnciclopedia) {
+    idx = (idx + 1) % ABERTURAS_ENCICLOPEDIA.length;
+  }
+  ultimaAberturaEnciclopedia = idx;
+  const abertura = ABERTURAS_ENCICLOPEDIA[idx](registro.tema);
+  const pergunta = registro.perguntas_abertas[Math.floor(Math.random() * registro.perguntas_abertas.length)] || registro.perguntas_abertas[0];
+  return `${abertura}
+
+${registro.explicacao_infantil}
+
+\u{1F3A8} **Ideia para criar \u2014 ${registro.atividade.nome}:** ${registro.atividade.passos.join(" ")}
+
+\u{1F4AC} **Me conta:** ${pergunta}`;
+}
+function construirImagemRegistroEnciclopedia(registro) {
+  if (!registro.imagemUrl) return null;
+  return {
+    imagemUrl: registro.imagemUrl,
+    titulo: registro.tema,
+    credito: registro.creditoImagem || registro.fonte || "Candinho",
+    fonte: registro.fonte || registro.creditoImagem || "Candinho",
+    fonteUrl: registro.fonteUrl
+  };
+}
+
 // src/utils/candinhoConversation.ts
 var PALAVRAS_EMOCIONAIS = [
   "triste",
@@ -18018,14 +19738,16 @@ function analisarEstadoConversa(input) {
     localReply,
     acabouDeSeApresentar,
     obraSelecionada,
+    registroEnciclopedia,
     imagemEnviada
   } = input;
   const normMsg = normalizarTexto(mensagem);
   const palavras = normMsg.split(/\s+/).filter(Boolean);
   const msgCurta = palavras.length <= 5;
   const correcaoBot = SINAIS_CORRECAO_BOT.some((p) => normMsg.includes(p));
-  const ehEmocionalExplicitoAtual = PALAVRAS_EMOCIONAIS.some((p) => normMsg.includes(p));
-  const contemArteOuCultura = Boolean(obraSelecionada) || Boolean(imagemEnviada) || Boolean(
+  const desabafoPessoal = /\b(estou|to|tô|fiquei|me sinto|sinto|acabei de|perdi|me deixaram|me bateram|ninguem gosta|nao tenho amigos)\b/.test(normMsg);
+  const ehEmocionalExplicitoAtual = PALAVRAS_EMOCIONAIS.some((p) => normMsg.includes(p)) && (!registroEnciclopedia || desabafoPessoal);
+  const contemArteOuCultura = Boolean(obraSelecionada) || Boolean(registroEnciclopedia) || Boolean(imagemEnviada) || Boolean(
     localMatchedKey && !["tristeza", "tedio", "raiva", "alegria", "angustia", "ansiedade", "saudacao_nome", "apoio_dificuldade", "piada", "curiosidade"].includes(localMatchedKey)
   ) || SINAIS_ARTE_CULTURA.some((p) => normMsg.includes(p));
   const contemUniversoInfantil = SINAIS_UNIVERSO_INFANTIL.some((p) => normMsg.includes(p));
@@ -18071,8 +19793,10 @@ function analisarEstadoConversa(input) {
     modo = "dificuldade_aprendizagem";
   } else if (trocaAssunto) {
     modo = "troca_de_assunto";
-  } else if (Boolean(imagemEnviada) || Boolean(obraSelecionada) || querLerObraExplicito || emContinuidadeLeituraObra) {
+  } else if (Boolean(imagemEnviada) || Boolean(obraSelecionada) || querLerObraExplicito && !registroEnciclopedia || emContinuidadeLeituraObra && !registroEnciclopedia) {
     modo = "leitura_obra";
+  } else if (registroEnciclopedia) {
+    modo = "explicacao_adaptada";
   } else if (isCriacaoTexto && !localMatchedKey?.startsWith("estado_cultura_")) {
     modo = "oficina_criativa";
   } else if (contemUniversoInfantil && !contemArteOuCultura) {
@@ -18093,7 +19817,7 @@ function analisarEstadoConversa(input) {
     localMatchedKey && !["tristeza", "tedio", "raiva", "alegria", "angustia", "ansiedade", "saudacao_nome", "apoio_dificuldade", "inovacao"].includes(localMatchedKey)
   );
   const temPedidoExplicitoDeArte = SINAIS_ARTE_CULTURA.some((p) => normMsg.includes(p)) || /\b(quadro|pintura|obra|artista|pintor|pintora|museu|portinari|tarsila|van gogh)\b/.test(normMsg);
-  const shouldSearchImage = !imagemEnviada && !isEmocional && !correcaoBot && !sinalDificuldade && (Boolean(obraSelecionada) || pediuImagemExplicitamente || Boolean(acabouDeSeApresentar) || temChaveArtisticaLocal && temPedidoExplicitoDeArte && modo !== "conversa_curta_continuidade" || modo === "explicacao_adaptada" && temPedidoExplicitoDeArte);
+  const shouldSearchImage = !imagemEnviada && !isEmocional && !correcaoBot && !sinalDificuldade && (Boolean(obraSelecionada) || Boolean(registroEnciclopedia?.imagemUrl) || pediuImagemExplicitamente || Boolean(acabouDeSeApresentar) || !registroEnciclopedia && (temChaveArtisticaLocal && temPedidoExplicitoDeArte && modo !== "conversa_curta_continuidade" || modo === "explicacao_adaptada" && temPedidoExplicitoDeArte));
   const aberturasRecentes = extrairAberturasRecentes(historico);
   const memoriaConversa = extrairMemoriaConversa(historico, nomeCrianca);
   const estiloIdx = (historico.length + normMsg.length) % ESTILOS_VARIADOS.length;
@@ -18173,8 +19897,13 @@ ${memoriaConversa}
 ${formatarGuiaObraParaPrompt(obraSelecionada)}
 `;
   }
+  if (registroEnciclopedia && !obraSelecionada && modo !== "acolhimento_emocional" && modo !== "correcao_dialogo" && modo !== "fora_do_campo_seguro") {
+    systemInstruction += `
+${formatarRegistroEnciclopediaParaPrompt(registroEnciclopedia)}
+`;
+  }
   const curatorialDigest = resumirContextoCuratorial(localReply, localMatchedKey);
-  if (curatorialDigest && !obraSelecionada && modo !== "acolhimento_emocional" && modo !== "correcao_dialogo" && modo !== "dificuldade_aprendizagem") {
+  if (curatorialDigest && !obraSelecionada && !registroEnciclopedia && modo !== "acolhimento_emocional" && modo !== "correcao_dialogo" && modo !== "dificuldade_aprendizagem") {
     systemInstruction += "\nREFER\xCANCIA FACTUAL DO ACERVO (use apenas se responder exatamente ao que a crian\xE7a perguntou; reescreva de forma natural para crian\xE7as de at\xE9 10 anos sem copiar texto engessado):\n" + curatorialDigest + "\n";
   }
   if (localMatchedKey && (localMatchedKey.startsWith("estado_cultura_") || localMatchedKey.startsWith("regiao_cultura_"))) {
@@ -20043,12 +21772,19 @@ app.post("/api/groq", async (req, res) => {
     let textoFinal = "";
     let infoExtra = { nascimento: "", morte: "", estilo: "" };
     const obraSelecionada = !acabouDeSeApresentar && !imagemEnviada ? encontrarObraNaBiblioteca(mensagem, typeof obraId === "string" ? obraId : null) : null;
+    const registroEnciclopedia = !acabouDeSeApresentar && !imagemEnviada && !obraSelecionada ? encontrarRegistroEnciclopedia(mensagem) : null;
     const localResult = !acabouDeSeApresentar && !imagemEnviada ? resolverMensagemLocalmente(mensagem, lib) : null;
     if (obraSelecionada) {
       infoExtra = {
         nascimento: obraSelecionada.ano || "---",
         morte: obraSelecionada.artista || "---",
         estilo: obraSelecionada.colecao || "Arte"
+      };
+    } else if (registroEnciclopedia) {
+      infoExtra = {
+        nascimento: "---",
+        morte: "---",
+        estilo: registroEnciclopedia.tema
       };
     } else if (localResult?.matchedKey && lib[localResult.matchedKey]) {
       const item = lib[localResult.matchedKey];
@@ -20067,11 +21803,12 @@ app.post("/api/groq", async (req, res) => {
       localReply: localResult?.reply,
       acabouDeSeApresentar,
       obraSelecionada,
+      registroEnciclopedia,
       imagemEnviada
     });
     const nMsg = normalizarTexto(mensagem);
     const containsImageKeywords = /\b(mostra|mostre|ver|veja|imagem|imagens|foto|fotos|quadro|quadros|pintura|pinturas|desenho|desenhos|retrato|retratos|ilustra\w*)\b/.test(nMsg);
-    if (!obraSelecionada && !imagemEnviada && localResult && deveRetornarExatoSemIA(localResult.matchedKey)) {
+    if (!obraSelecionada && !registroEnciclopedia && !imagemEnviada && localResult && deveRetornarExatoSemIA(localResult.matchedKey)) {
       textoFinal = localResult.reply;
     } else if (ai) {
       textoFinal = await gerarRespostaConversacionalGemini(analise.contents, analise.systemInstruction, Boolean(imagemEnviada));
@@ -20081,6 +21818,8 @@ app.post("/api/groq", async (req, res) => {
         textoFinal = "Que legal voc\xEA mandar uma imagem! \u{1F3A8} No momento eu preciso estar conectado \xE0 minha internet m\xE1gica para enxergar fotos novas, mas posso ler junto com voc\xEA qualquer uma das obras da nossa **Biblioteca de Obras**! Quer escolher uma?";
       } else if (obraSelecionada) {
         textoFinal = formatarRespostaLeituraObraOffline(obraSelecionada);
+      } else if (registroEnciclopedia && analise.modo !== "acolhimento_emocional" && analise.modo !== "correcao_dialogo" && analise.modo !== "fora_do_campo_seguro") {
+        textoFinal = formatarRespostaEnciclopediaOffline(registroEnciclopedia);
       } else if (acabouDeSeApresentar && nomeCrianca) {
         const saudacoes = [
           `Que legal te conhecer, **${nomeCrianca}**! \u{1F3A8} Sobre o que voc\xEA gostaria de conversar, desenhar ou descobrir hoje?`,
@@ -20113,6 +21852,8 @@ app.post("/api/groq", async (req, res) => {
     const permitirImagemNesteTurno = !imagemEnviada && analise.modo !== "fora_do_campo_seguro" && analise.modo !== "correcao_dialogo" && analise.modo !== "dificuldade_aprendizagem" && analise.modo !== "acolhimento_emocional";
     if (permitirImagemNesteTurno && obraSelecionada) {
       imagemResult = await buscarImagemObraBiblioteca(obraSelecionada);
+    } else if (permitirImagemNesteTurno && registroEnciclopedia?.imagemUrl) {
+      imagemResult = construirImagemRegistroEnciclopedia(registroEnciclopedia);
     } else if (permitirImagemNesteTurno && (analise.shouldSearchImage || containsImageKeywords)) {
       if (isEstadoOuRegiaoCultural) {
         imagemResult = localResult?.image || {
@@ -20165,7 +21906,7 @@ app.post("/api/groq", async (req, res) => {
       image: imagemResult,
       info: infoExtra.nascimento || infoExtra.morte || infoExtra.estilo ? infoExtra : null,
       googleArts: {
-        url: obraSelecionada?.fonteUrl || `https://artsandculture.google.com/search?q=${encodeURIComponent(
+        url: obraSelecionada?.fonteUrl || registroEnciclopedia?.fonteUrl || `https://artsandculture.google.com/search?q=${encodeURIComponent(
           obraSelecionada ? `${obraSelecionada.titulo} ${obraSelecionada.artista}` : mensagem
         )}`
       },

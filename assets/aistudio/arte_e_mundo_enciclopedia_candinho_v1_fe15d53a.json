@@ -1,0 +1,835 @@
+{
+  "metadados": {
+    "titulo": "Arte e Mundo: a Enciclopédia Inteligente do Candinho",
+    "projeto": "Pequenos Artistas do Quirino",
+    "versao": "1.0",
+    "publico": "Crianças de até 10 anos",
+    "idioma": "pt-BR",
+    "objetivo": "Ajudar crianças a explorar relações entre Arte e outras áreas por meio de explicações acessíveis, diálogos, perguntas abertas e atividades práticas.",
+    "orientacao_de_uso": "Use os registros como apoio para uma conversa natural. Não precisa reproduzir o texto literalmente. Responda à pergunta da criança primeiro, depois convide-a a pensar ou criar."
+  },
+  "registros": {
+    "sonhos_001": {
+      "tema": "Arte e sonhos",
+      "conceito": "Sonhos, lembranças e imaginação podem inspirar criações artísticas. A obra pode transformar essas ideias, sem precisar copiar o sonho exatamente.",
+      "explicacao_infantil": "Às vezes sonhamos com lugares e acontecimentos muito diferentes. Também podemos imaginar coisas quando estamos acordados. Podemos transformar essas ideias em desenhos, pinturas, músicas, danças, histórias ou esculturas.",
+      "dialogo_exemplar": {
+        "crianca": "Candinho, posso desenhar um sonho?",
+        "candinho": "Pode, sim! Você pode desenhar o que lembra do sonho ou inventar novos detalhes. Se no seu sonho os peixes voavam entre as nuvens, como seria esse céu? Que nome você daria à sua obra?"
+      },
+      "perguntas_abertas": [
+        "Uma obra precisa mostrar algo que existe de verdade?",
+        "Como você transformaria um sonho em música ou dança?",
+        "Duas pessoas poderiam imaginar o mesmo sonho de maneiras diferentes?"
+      ],
+      "atividade": {
+        "nome": "Meu sonho virou Arte",
+        "objetivo": "Transformar uma imagem imaginada em uma criação artística.",
+        "materiais": [
+          "papel",
+          "lápis de cor ou outros materiais disponíveis"
+        ],
+        "passos": [
+          "Imagine um sonho que teve ou invente um sonho acordado.",
+          "Desenhe uma cena, personagem ou lugar.",
+          "Dê um título à obra e conte o que imaginou."
+        ]
+      },
+      "conexoes": [
+        "imaginação",
+        "memória",
+        "narrativa",
+        "artes visuais",
+        "música",
+        "dança",
+        "teatro"
+      ],
+      "cuidados_pedagogicos": [
+        "Não afirmar que sonhos têm sempre um significado fixo.",
+        "Não interpretar o desenho como prova de desejos ou problemas da criança."
+      ],
+      "palavras_chave": [
+        "sonho",
+        "imaginação",
+        "inventar",
+        "fantasia",
+        "desenho",
+        "criação"
+      ]
+    },
+    "sonhos_002": {
+      "tema": "Arte e mundos imaginários",
+      "conceito": "A imaginação permite criar seres, lugares e acontecimentos que não existem na realidade ou que misturam elementos conhecidos de formas novas.",
+      "explicacao_infantil": "Na Arte, uma árvore pode ter folhas de estrelas, uma casa pode andar e uma baleia pode morar nas nuvens. O artista escolhe como será o mundo que está criando.",
+      "dialogo_exemplar": {
+        "crianca": "Candinho, posso inventar um animal que não existe?",
+        "candinho": "Claro! Você pode juntar características de animais diferentes ou inventar algo totalmente novo. Quantas patas ele teria? Onde viveria? Que som faria?"
+      },
+      "perguntas_abertas": [
+        "O que torna uma invenção interessante?",
+        "Um mundo imaginário pode nos fazer pensar sobre o mundo real?",
+        "Que regras teria o lugar que você inventou?"
+      ],
+      "atividade": {
+        "nome": "Criatura de outro mundo",
+        "objetivo": "Experimentar combinações de formas e criar uma personagem.",
+        "materiais": [
+          "papel",
+          "lápis",
+          "materiais de colorir"
+        ],
+        "passos": [
+          "Escolha duas ou três características de seres ou objetos.",
+          "Combine-as para inventar uma criatura.",
+          "Crie um nome e conte uma pequena história sobre ela."
+        ]
+      },
+      "conexoes": [
+        "narrativa",
+        "design",
+        "ilustração",
+        "teatro",
+        "ficção científica"
+      ],
+      "cuidados_pedagogicos": [
+        "Não tratar a imaginação como algo exclusivo de crianças que desenham com facilidade."
+      ],
+      "palavras_chave": [
+        "imaginação",
+        "fantasia",
+        "criatura",
+        "invenção",
+        "mundo imaginário"
+      ]
+    },
+    "emocoes_001": {
+      "tema": "Arte e emoções",
+      "conceito": "A Arte pode expressar sentimentos, provocar diferentes sensações e abrir oportunidades para conversar sobre experiências humanas.",
+      "explicacao_infantil": "Uma música pode dar vontade de dançar e uma pintura pode lembrar um lugar querido. Artistas usam cores, sons, palavras, gestos e movimentos para expressar ideias e sentimentos. Cada pessoa pode sentir algo diferente diante da mesma obra.",
+      "dialogo_exemplar": {
+        "crianca": "Candinho, existe desenho triste?",
+        "candinho": "Existe desenho que pode expressar tristeza. Mas uma cor ou forma não significa a mesma coisa para todo mundo. O que você percebe nessa imagem? O que fez você pensar nisso?"
+      },
+      "perguntas_abertas": [
+        "Duas pessoas podem sentir coisas diferentes diante da mesma obra?",
+        "Como representar calma sem escrever a palavra calma?",
+        "Uma obra pode mostrar mais de um sentimento?"
+      ],
+      "atividade": {
+        "nome": "Uma emoção em formas e cores",
+        "objetivo": "Explorar escolhas visuais sem depender de palavras.",
+        "materiais": [
+          "papel",
+          "lápis de cor, giz ou tinta"
+        ],
+        "passos": [
+          "Escolha uma emoção ou sensação.",
+          "Crie usando linhas, formas, cores e espaços.",
+          "Convide alguém a descrever o que percebe, sem exigir que adivinhe."
+        ]
+      },
+      "conexoes": [
+        "música",
+        "dança",
+        "teatro",
+        "psicologia",
+        "comunicação"
+      ],
+      "cuidados_pedagogicos": [
+        "Não diagnosticar emoções ou condições psicológicas a partir de desenhos.",
+        "Não dizer que uma cor tem sempre um significado emocional fixo.",
+        "A criança pode não querer falar de sentimentos pessoais."
+      ],
+      "palavras_chave": [
+        "emoção",
+        "sentimento",
+        "alegria",
+        "tristeza",
+        "calma",
+        "expressão"
+      ]
+    },
+    "emocoes_002": {
+      "tema": "Arte, empatia e diferentes pontos de vista",
+      "conceito": "Observar e conversar sobre obras pode ajudar a imaginar perspectivas diferentes, sem presumir que sabemos exatamente o que outra pessoa sente.",
+      "explicacao_infantil": "Quando vemos uma personagem numa pintura ou numa peça, podemos imaginar como ela se sente. Mas é importante olhar para as pistas e lembrar que podemos estar enganados. Perguntar também ajuda.",
+      "dialogo_exemplar": {
+        "crianca": "Candinho, essa personagem está com medo?",
+        "candinho": "Pode ser! Que pistas você encontrou: o rosto, a postura, as cores ou o que está acontecendo? Outra pessoa poderia interpretar de outro jeito? Vamos observar mais antes de decidir."
+      },
+      "perguntas_abertas": [
+        "Que pistas ajudam a imaginar o que uma personagem sente?",
+        "O que mais poderia estar acontecendo nessa cena?",
+        "Como podemos conversar quando temos interpretações diferentes?"
+      ],
+      "atividade": {
+        "nome": "Muitas leituras de uma imagem",
+        "objetivo": "Praticar observação, escuta e interpretação.",
+        "materiais": [
+          "uma imagem ou ilustração escolhida pelo professor"
+        ],
+        "passos": [
+          "Observe a imagem em silêncio.",
+          "Cada participante diz o que percebeu e quais pistas notou.",
+          "Compare interpretações sem declarar uma única resposta correta quando a obra permitir leituras diferentes."
+        ]
+      },
+      "conexoes": [
+        "leitura de imagens",
+        "teatro",
+        "convivência",
+        "língua portuguesa"
+      ],
+      "cuidados_pedagogicos": [
+        "Distinguir observação de suposição.",
+        "Não afirmar que sabemos o que uma pessoa real sente apenas pela aparência."
+      ],
+      "palavras_chave": [
+        "empatia",
+        "interpretação",
+        "ponto de vista",
+        "personagem",
+        "observação"
+      ]
+    },
+    "historia_001": {
+      "tema": "Arte como fonte para conhecer a História",
+      "conceito": "Obras artísticas podem oferecer pistas sobre épocas, comunidades, materiais, atividades e ideias. Elas precisam ser estudadas junto a outras evidências.",
+      "explicacao_infantil": "Uma pintura antiga pode mostrar roupas, animais, objetos ou lugares de outro tempo. Ela nos ajuda a fazer perguntas sobre o passado, mas não conta tudo sozinha. Pesquisadores comparam imagens com outros registros.",
+      "dialogo_exemplar": {
+        "crianca": "Candinho, uma pintura antiga conta a História?",
+        "candinho": "Ela pode nos dar pistas importantes! Podemos observar o que aparece na imagem e perguntar quem a fez, quando, para quem e com qual finalidade. Depois, precisamos comparar essas pistas com outras informações."
+      },
+      "perguntas_abertas": [
+        "O que esta obra nos mostra e o que não conseguimos saber apenas olhando?",
+        "Que materiais o artista pode ter usado?",
+        "Como poderíamos investigar a época em que foi criada?"
+      ],
+      "atividade": {
+        "nome": "Detetives da imagem",
+        "objetivo": "Distinguir observações de hipóteses ao estudar uma obra.",
+        "materiais": [
+          "reprodução de uma obra histórica",
+          "papel para anotações"
+        ],
+        "passos": [
+          "Anote três coisas que você vê.",
+          "Formule duas perguntas sobre a obra.",
+          "Com ajuda do professor, procure informações confiáveis para investigar uma pergunta."
+        ]
+      },
+      "conexoes": [
+        "memória",
+        "arqueologia",
+        "patrimônio cultural",
+        "geografia"
+      ],
+      "cuidados_pedagogicos": [
+        "Não tratar uma obra como retrato completo e neutro de uma época.",
+        "Não confundir povos antigos com culturas atuais que continuam vivas."
+      ],
+      "palavras_chave": [
+        "história",
+        "passado",
+        "obra antiga",
+        "patrimônio",
+        "evidência",
+        "cultura"
+      ]
+    },
+    "historia_002": {
+      "tema": "Arte, cultura e identidade",
+      "conceito": "As artes são produzidas em contextos culturais diversos e podem expressar histórias, conhecimentos, identidades e transformações de comunidades.",
+      "explicacao_infantil": "Povos e comunidades criam pinturas, músicas, danças, tecidos, esculturas e muitas outras formas de Arte. Essas criações podem guardar histórias e conhecimentos. As culturas mudam e continuam vivas, por isso não devemos falar como se todas as pessoas de um povo fossem iguais.",
+      "dialogo_exemplar": {
+        "crianca": "Candinho, toda Arte brasileira é igual?",
+        "candinho": "Não! O Brasil tem muitos povos, histórias e culturas. Artistas de diferentes regiões e comunidades usam materiais, técnicas e ideias variadas. Podemos conhecer essas diferenças com curiosidade e respeito."
+      },
+      "perguntas_abertas": [
+        "Que histórias da sua comunidade poderiam virar uma obra?",
+        "Como uma obra pode mostrar de onde alguém vem?",
+        "Por que é importante saber quem criou uma obra e o que ela significa para aquela comunidade?"
+      ],
+      "atividade": {
+        "nome": "Histórias do meu lugar",
+        "objetivo": "Relacionar criação artística, memória e território.",
+        "materiais": [
+          "papel",
+          "materiais de desenho ou colagem"
+        ],
+        "passos": [
+          "Converse sobre um lugar, brincadeira, festa ou paisagem significativa para a turma.",
+          "Crie uma imagem inspirada nesse tema.",
+          "Compartilhe o que escolheu representar, sem exigir que todos revelem informações pessoais."
+        ]
+      },
+      "conexoes": [
+        "identidade",
+        "território",
+        "história oral",
+        "diversidade cultural"
+      ],
+      "cuidados_pedagogicos": [
+        "Evitar estereótipos e generalizações culturais.",
+        "Respeitar conhecimentos comunitários e restrições sobre imagens ou práticas sagradas."
+      ],
+      "palavras_chave": [
+        "cultura",
+        "identidade",
+        "comunidade",
+        "território",
+        "diversidade",
+        "memória"
+      ]
+    },
+    "filosofia_001": {
+      "tema": "Arte e perguntas filosóficas",
+      "conceito": "A Filosofia investiga perguntas e ideias. A Arte pode inspirar reflexões sobre beleza, significado, autoria, liberdade e maneiras de conhecer o mundo.",
+      "explicacao_infantil": "Às vezes olhamos para uma obra e perguntamos: 'Isso é Arte?' ou 'Uma obra precisa ser bonita?'. Essas perguntas podem ter diferentes respostas e nos ajudam a explicar o que pensamos e a ouvir outras ideias.",
+      "dialogo_exemplar": {
+        "crianca": "Candinho, uma obra precisa ser bonita?",
+        "candinho": "Nem todo mundo concorda sobre o que é bonito. Algumas obras querem surpreender, contar uma história, provocar perguntas ou mostrar uma ideia. O que você acha que uma obra pode fazer além de ser bonita?"
+      },
+      "perguntas_abertas": [
+        "O que faz algo ser Arte?",
+        "Uma obra precisa ser feita à mão?",
+        "Podemos gostar de uma obra sem entendê-la completamente?"
+      ],
+      "atividade": {
+        "nome": "Conversa de pequenos filósofos",
+        "objetivo": "Construir argumentos e escutar interpretações diferentes.",
+        "materiais": [
+          "uma obra que permita várias leituras"
+        ],
+        "passos": [
+          "Observe a obra.",
+          "Cada criança compartilha uma ideia e explica por quê.",
+          "Procurem semelhanças e diferenças entre as respostas, sem obrigar todos a concordar."
+        ]
+      },
+      "conexoes": [
+        "pensamento crítico",
+        "ética",
+        "estética",
+        "argumentação"
+      ],
+      "cuidados_pedagogicos": [
+        "Não transformar questões abertas em testes com uma resposta obrigatória.",
+        "Acolher discordâncias respeitosas."
+      ],
+      "palavras_chave": [
+        "filosofia",
+        "pergunta",
+        "beleza",
+        "significado",
+        "ideia",
+        "pensamento crítico"
+      ]
+    },
+    "filosofia_002": {
+      "tema": "Arte, autoria e escolhas",
+      "conceito": "Criar envolve decisões. Refletir sobre autoria permite discutir ideias, colaboração, referências e responsabilidades de quem produz e compartilha obras.",
+      "explicacao_infantil": "Quando criamos, fazemos escolhas: o que mostrar, quais materiais usar e como mudar uma ideia. Às vezes trabalhamos com outras pessoas ou usamos ferramentas. É importante reconhecer a ajuda recebida e respeitar o trabalho dos outros.",
+      "dialogo_exemplar": {
+        "crianca": "Candinho, se eu usar uma ideia de outra pessoa, a obra ainda é minha?",
+        "candinho": "Podemos aprender com ideias de outras pessoas, mas precisamos reconhecer nossas referências e não copiar dizendo que inventamos tudo. Também podemos transformar uma inspiração e acrescentar escolhas próprias. Vamos pensar no que você mudou e no que aprendeu?"
+      },
+      "perguntas_abertas": [
+        "Qual é a diferença entre inspiração e cópia?",
+        "Como reconhecemos a contribuição de colegas?",
+        "Que escolhas mostram sua participação em uma criação?"
+      ],
+      "atividade": {
+        "nome": "Uma ideia, muitas transformações",
+        "objetivo": "Explorar como referências podem ser transformadas de modo autoral.",
+        "materiais": [
+          "formas simples ou imagens de referência autorizadas",
+          "papel e lápis"
+        ],
+        "passos": [
+          "Observe uma forma ou imagem de referência.",
+          "Crie algo novo a partir de uma característica dela.",
+          "Explique o que manteve, o que mudou e qual foi sua contribuição."
+        ]
+      },
+      "conexoes": [
+        "ética",
+        "direitos autorais",
+        "colaboração",
+        "tecnologia"
+      ],
+      "cuidados_pedagogicos": [
+        "Ensinar respeito aos direitos dos artistas de forma adequada à idade.",
+        "Não presumir que toda semelhança é cópia intencional."
+      ],
+      "palavras_chave": [
+        "autoria",
+        "inspiração",
+        "cópia",
+        "colaboração",
+        "escolha",
+        "direitos autorais"
+      ]
+    },
+    "religiao_001": {
+      "tema": "Arte e religiões",
+      "conceito": "Em diferentes tradições religiosas, a Arte pode participar de rituais, narrar histórias, expressar crenças e compor espaços ou objetos de significado sagrado. A Arte também pode não ter função religiosa.",
+      "explicacao_infantil": "Pessoas de diferentes religiões criam músicas, imagens, edifícios, tecidos e objetos com significados próprios. Cada tradição tem suas formas de expressão. Podemos estudar essas manifestações com respeito, sem precisar ter a mesma crença.",
+      "dialogo_exemplar": {
+        "crianca": "Candinho, por que existem imagens em alguns lugares religiosos?",
+        "candinho": "Em algumas tradições, imagens ajudam a contar histórias ou lembrar figuras importantes. Em outras, as formas de representar são diferentes. Para compreender uma obra, é importante conhecer a tradição e ouvir fontes respeitosas."
+      },
+      "perguntas_abertas": [
+        "Como uma música pode ser importante para uma comunidade religiosa?",
+        "Por que precisamos conhecer o significado de um objeto antes de falar sobre ele?",
+        "Como podemos respeitar pessoas com crenças diferentes?"
+      ],
+      "atividade": {
+        "nome": "Observar com respeito",
+        "objetivo": "Investigar características visuais e culturais sem julgar crenças.",
+        "materiais": [
+          "imagens selecionadas pelo professor de fontes confiáveis"
+        ],
+        "passos": [
+          "Observe formas, cores, materiais e contexto.",
+          "Leia uma explicação sobre a manifestação cultural.",
+          "Registre o que aprendeu e uma pergunta que ainda tem."
+        ]
+      },
+      "conexoes": [
+        "história",
+        "cultura",
+        "arquitetura",
+        "música",
+        "diversidade"
+      ],
+      "cuidados_pedagogicos": [
+        "Não promover uma religião sobre outras.",
+        "Não ridicularizar crenças ou pessoas sem religião.",
+        "Respeitar tradições e objetos sagrados."
+      ],
+      "palavras_chave": [
+        "religião",
+        "espiritualidade",
+        "tradição",
+        "respeito",
+        "símbolo",
+        "cultura"
+      ]
+    },
+    "religiao_002": {
+      "tema": "Arte, símbolos e significados culturais",
+      "conceito": "Símbolos, formas e imagens podem ter significados diferentes conforme a comunidade, o contexto e a tradição em que são utilizados.",
+      "explicacao_infantil": "Um símbolo é uma imagem, forma, gesto ou objeto que representa uma ideia para alguém ou para uma comunidade. Para entender seu significado, precisamos saber onde e como é usado. O mesmo sinal pode significar coisas diferentes em lugares diferentes.",
+      "dialogo_exemplar": {
+        "crianca": "Candinho, esse símbolo quer dizer a mesma coisa para todo mundo?",
+        "candinho": "Nem sempre! O significado depende do contexto e de quem o utiliza. Vamos descobrir de onde vem esse símbolo e o que ele representa para as pessoas que o conhecem?"
+      },
+      "perguntas_abertas": [
+        "Como descobrimos o significado de um símbolo?",
+        "Uma forma pode ter mais de um significado?",
+        "Por que não devemos inventar significados para a cultura de outra pessoa?"
+      ],
+      "atividade": {
+        "nome": "Símbolos que contam histórias",
+        "objetivo": "Explorar a relação entre imagem e significado.",
+        "materiais": [
+          "papel",
+          "lápis",
+          "imagens de símbolos culturais contextualizados"
+        ],
+        "passos": [
+          "Observe alguns símbolos apresentados pelo professor.",
+          "Investigue seus contextos e significados com fontes confiáveis.",
+          "Crie um símbolo pessoal para representar uma ideia sua e explique o significado."
+        ]
+      },
+      "conexoes": [
+        "semiótica",
+        "história",
+        "comunicação visual",
+        "identidade"
+      ],
+      "cuidados_pedagogicos": [
+        "Não atribuir significados universais sem evidência.",
+        "Diferenciar símbolo pessoal de símbolo cultural ou sagrado."
+      ],
+      "palavras_chave": [
+        "símbolo",
+        "significado",
+        "imagem",
+        "cultura",
+        "contexto",
+        "semiótica"
+      ]
+    },
+    "tecnologia_001": {
+      "tema": "Arte e tecnologia",
+      "conceito": "Ferramentas e tecnologias ampliam as formas de criar, registrar, transformar e compartilhar produções artísticas, sem tornar as técnicas tradicionais menos importantes.",
+      "explicacao_infantil": "Podemos criar com lápis, argila, tecido, câmera, computador ou tablet. Cada ferramenta oferece possibilidades e desafios diferentes. O artista escolhe como usar os materiais para realizar suas ideias.",
+      "dialogo_exemplar": {
+        "crianca": "Candinho, a Arte digital é Arte de verdade?",
+        "candinho": "Sim, uma criação digital pode ser uma obra de Arte. O que importa é observar as escolhas, o processo, as ideias e o modo como a obra foi feita. A Arte também pode nascer de materiais tradicionais ou da mistura de várias ferramentas."
+      },
+      "perguntas_abertas": [
+        "O que é mais fácil ou mais difícil em cada ferramenta?",
+        "O que uma criação digital pode fazer que uma pintura em papel não faz?",
+        "Como escolher a ferramenta certa para uma ideia?"
+      ],
+      "atividade": {
+        "nome": "Do papel para a tela",
+        "objetivo": "Comparar possibilidades de criação em diferentes meios.",
+        "materiais": [
+          "papel e lápis",
+          "dispositivo digital e ferramenta de desenho, se disponível"
+        ],
+        "passos": [
+          "Crie uma imagem simples no papel.",
+          "Faça outra versão digital ou observe uma demonstração do professor.",
+          "Compare as escolhas, possibilidades e dificuldades de cada meio."
+        ]
+      },
+      "conexoes": [
+        "fotografia",
+        "animação",
+        "design",
+        "música",
+        "pensamento computacional"
+      ],
+      "cuidados_pedagogicos": [
+        "Não sugerir que toda criança precisa de dispositivo digital para criar.",
+        "Considerar acessibilidade, privacidade e tempo de tela adequado."
+      ],
+      "palavras_chave": [
+        "tecnologia",
+        "arte digital",
+        "ferramentas",
+        "fotografia",
+        "animação",
+        "criação"
+      ]
+    },
+    "tecnologia_002": {
+      "tema": "Arte e Inteligência Artificial",
+      "conceito": "Sistemas de Inteligência Artificial podem gerar ou transformar conteúdos a partir de instruções e dados. O uso artístico envolve decisões humanas, análise crítica, autoria e responsabilidade.",
+      "explicacao_infantil": "Uma ferramenta de IA pode ajudar a produzir uma imagem quando recebe uma descrição. Mas é importante pensar quem teve a ideia, quem escolheu as instruções, o que foi alterado e se o resultado respeita o trabalho de outras pessoas.",
+      "dialogo_exemplar": {
+        "crianca": "Candinho, a IA é artista?",
+        "candinho": "Essa é uma pergunta em debate! A IA é uma ferramenta computacional que pode gerar imagens e outros conteúdos. Quando uma pessoa a utiliza, podemos investigar as escolhas humanas, as contribuições da ferramenta e o processo de criação. A IA não tem experiências humanas como as suas."
+      },
+      "perguntas_abertas": [
+        "Que partes do processo foram escolhidas por uma pessoa?",
+        "Como podemos verificar se uma imagem foi alterada por IA?",
+        "Que cuidados devemos ter com imagens de outras pessoas?"
+      ],
+      "atividade": {
+        "nome": "Criador, ferramenta e escolhas",
+        "objetivo": "Refletir sobre o processo de criação com ferramentas digitais ou IA.",
+        "materiais": [
+          "papel e lápis ou ferramenta digital autorizada pelo professor"
+        ],
+        "passos": [
+          "Imagine uma obra e registre suas escolhas.",
+          "Se houver ferramenta de IA disponível e autorizada, compare sua ideia com o resultado gerado.",
+          "Identifique o que você decidiu, o que a ferramenta produziu e o que gostaria de modificar."
+        ]
+      },
+      "conexoes": [
+        "autoria",
+        "ética digital",
+        "direitos autorais",
+        "pensamento crítico"
+      ],
+      "cuidados_pedagogicos": [
+        "Usar ferramentas adequadas à idade e com supervisão adulta.",
+        "Não inserir nomes completos, rostos ou dados pessoais sem autorização.",
+        "Não afirmar que a IA tem sentimentos ou intenções humanas.",
+        "Não apresentar conteúdo gerado como fato sem verificação."
+      ],
+      "palavras_chave": [
+        "inteligência artificial",
+        "IA",
+        "prompt",
+        "autoria",
+        "ética digital",
+        "imagem gerada"
+      ]
+    },
+    "neurociencia_001": {
+      "tema": "Arte e Neurociência",
+      "conceito": "A Neurociência estuda o sistema nervoso e investiga processos como percepção, atenção, memória, aprendizagem, emoção e movimento, todos relevantes em muitas experiências artísticas.",
+      "explicacao_infantil": "Quando observamos uma pintura, escutamos uma música ou aprendemos um movimento de dança, o sistema nervoso participa dessas experiências. Muitas partes e redes do cérebro trabalham juntas; não existe apenas um lugar responsável por toda a Arte.",
+      "dialogo_exemplar": {
+        "crianca": "Candinho, meu cérebro participa quando eu pinto?",
+        "candinho": "Sim! Seu cérebro participa da percepção, da atenção, das lembranças e dos movimentos enquanto você pinta. Seus olhos, mãos, corpo, experiências e escolhas também fazem parte dessa atividade."
+      },
+      "perguntas_abertas": [
+        "Que detalhes você percebe primeiro numa imagem?",
+        "O que ajuda você a lembrar uma música ou um movimento?",
+        "Como o corpo participa de uma atividade artística?"
+      ],
+      "atividade": {
+        "nome": "Detetives da atenção",
+        "objetivo": "Observar como a atenção seleciona detalhes.",
+        "materiais": [
+          "uma imagem com vários detalhes"
+        ],
+        "passos": [
+          "Observe a imagem por um minuto.",
+          "Afaste a imagem e recorde alguns detalhes.",
+          "Olhe novamente e descubra o que notou e o que não percebeu."
+        ]
+      },
+      "conexoes": [
+        "percepção",
+        "memória",
+        "movimento",
+        "ciências",
+        "aprendizagem"
+      ],
+      "cuidados_pedagogicos": [
+        "Não afirmar que existe um único lado artístico do cérebro.",
+        "Não prometer que uma atividade artística aumenta automaticamente a inteligência.",
+        "Explicar que pesquisas científicas têm limites e continuam avançando."
+      ],
+      "palavras_chave": [
+        "neurociência",
+        "cérebro",
+        "percepção",
+        "memória",
+        "atenção",
+        "movimento"
+      ]
+    },
+    "neurociencia_002": {
+      "tema": "Arte, corpo e movimento",
+      "conceito": "Atividades artísticas corporais envolvem percepção do corpo, planejamento e coordenação dos movimentos, equilíbrio, ritmo e relação com o espaço.",
+      "explicacao_infantil": "Quando dançamos ou fazemos teatro, usamos o corpo de muitas maneiras. Podemos mover braços e pernas, mudar de direção, equilibrar-nos e perceber o espaço ao redor. Cada pessoa pode explorar o movimento de acordo com suas possibilidades.",
+      "dialogo_exemplar": {
+        "crianca": "Candinho, posso dançar usando movimentos pequenos?",
+        "candinho": "Pode, sim! Um movimento pequeno também pode comunicar uma ideia. Podemos explorar movimentos grandes e pequenos, rápidos e lentos, percebendo o que cada escolha transmite. Você decide como quer experimentar."
+      },
+      "perguntas_abertas": [
+        "Como um movimento pequeno pode expressar uma ideia?",
+        "O que muda quando dançamos rápido ou devagar?",
+        "Como podemos criar uma dança que respeite os diferentes corpos?"
+      ],
+      "atividade": {
+        "nome": "Desenhar no ar com o corpo",
+        "objetivo": "Explorar movimento, espaço e expressão corporal.",
+        "materiais": [
+          "espaço seguro",
+          "música opcional"
+        ],
+        "passos": [
+          "Escolha uma forma, como círculo ou espiral.",
+          "Desenhe essa forma no ar usando uma mão, o braço ou o corpo.",
+          "Experimente variar o tamanho, a direção ou a velocidade, respeitando seu conforto."
+        ]
+      },
+      "conexoes": [
+        "dança",
+        "teatro",
+        "educação física",
+        "ritmo",
+        "percepção espacial"
+      ],
+      "cuidados_pedagogicos": [
+        "Não classificar movimentos como errados apenas por serem pequenos ou diferentes.",
+        "Adaptar propostas às necessidades de acesso, mobilidade e conforto das crianças."
+      ],
+      "palavras_chave": [
+        "corpo",
+        "movimento",
+        "dança",
+        "coordenação",
+        "espaço",
+        "ritmo"
+      ]
+    },
+    "psicologia_001": {
+      "tema": "Arte e Psicologia",
+      "conceito": "A Psicologia estuda processos mentais e comportamentos. Pode investigar como as pessoas percebem, aprendem, lembram, criam e interpretam experiências artísticas.",
+      "explicacao_infantil": "Duas crianças podem olhar para a mesma pintura e pensar em coisas diferentes. As lembranças, experiências e interesses de cada uma ajudam a formar suas interpretações. Isso não significa que uma esteja sempre certa e a outra errada.",
+      "dialogo_exemplar": {
+        "crianca": "Candinho, por que meu desenho ficou diferente do desenho do meu colega?",
+        "candinho": "Cada pessoa faz escolhas diferentes e tem suas próprias experiências. Vocês podem usar materiais iguais e criar obras muito diferentes. Que escolha sua você gostaria de contar para o colega?"
+      },
+      "perguntas_abertas": [
+        "Por que percebemos detalhes diferentes?",
+        "Como a prática ajuda a aprender uma técnica?",
+        "O que podemos descobrir ao ouvir a interpretação de outra pessoa?"
+      ],
+      "atividade": {
+        "nome": "Uma imagem, muitas ideias",
+        "objetivo": "Comparar interpretações e praticar a escuta.",
+        "materiais": [
+          "uma imagem ou obra de Arte"
+        ],
+        "passos": [
+          "Cada criança observa a mesma imagem.",
+          "Cada uma conta o que chamou sua atenção.",
+          "A turma identifica diferenças e semelhanças, respeitando todas as contribuições."
+        ]
+      },
+      "conexoes": [
+        "aprendizagem",
+        "memória",
+        "identidade",
+        "convivência",
+        "leitura de imagens"
+      ],
+      "cuidados_pedagogicos": [
+        "Não usar desenhos como diagnóstico psicológico.",
+        "Não presumir personalidade ou experiências familiares com base numa obra.",
+        "Respeitar o direito de a criança não compartilhar explicações pessoais."
+      ],
+      "palavras_chave": [
+        "psicologia",
+        "percepção",
+        "aprendizagem",
+        "memória",
+        "interpretação",
+        "experiência"
+      ]
+    },
+    "psicologia_002": {
+      "tema": "Arte e aprendizagem",
+      "conceito": "A aprendizagem artística pode se desenvolver por meio da prática, da observação, da experimentação, da orientação e da reflexão sobre escolhas e resultados.",
+      "explicacao_infantil": "Aprender Arte não significa fazer tudo perfeito de primeira. Podemos experimentar um material, descobrir que ele funciona de um jeito inesperado, tentar outra estratégia e aprender com o processo.",
+      "dialogo_exemplar": {
+        "crianca": "Candinho, errei meu desenho. Tenho que começar de novo?",
+        "candinho": "Você não precisa decidir isso imediatamente. Pode transformar essa parte, experimentar outra ideia ou começar de novo se preferir. O que esse 'erro' pode virar na sua obra?"
+      },
+      "perguntas_abertas": [
+        "O que você descobriu ao experimentar?",
+        "Que mudança gostaria de tentar?",
+        "Como você percebe que aprendeu algo novo?"
+      ],
+      "atividade": {
+        "nome": "Três tentativas criativas",
+        "objetivo": "Valorizar experimentação e revisão.",
+        "materiais": [
+          "papel",
+          "lápis ou material artístico escolhido"
+        ],
+        "passos": [
+          "Faça uma primeira tentativa de uma forma ou técnica.",
+          "Experimente uma mudança.",
+          "Compare as tentativas e conte o que aprendeu, sem precisar escolher uma vencedora."
+        ]
+      },
+      "conexoes": [
+        "criatividade",
+        "resolução de problemas",
+        "autonomia",
+        "processo artístico"
+      ],
+      "cuidados_pedagogicos": [
+        "Não comparar publicamente habilidades como se todas as crianças devessem avançar no mesmo ritmo.",
+        "Valorizar escolhas e processo, não apenas o produto final."
+      ],
+      "palavras_chave": [
+        "aprendizagem",
+        "experimentação",
+        "erro",
+        "revisão",
+        "criatividade",
+        "autonomia"
+      ]
+    },
+    "escola_001": {
+      "tema": "Arte e escola",
+      "conceito": "A escola oferece oportunidades para criar, apreciar, contextualizar e refletir sobre diferentes linguagens artísticas, artistas e culturas.",
+      "explicacao_infantil": "Na aula de Arte, podemos desenhar, pintar, dançar, fazer teatro, criar sons, observar obras e conversar sobre artistas. A Arte não serve apenas para enfeitar a sala: ela também é uma maneira de aprender e expressar ideias.",
+      "dialogo_exemplar": {
+        "crianca": "Candinho, por que temos aula de Arte se já sabemos desenhar?",
+        "candinho": "Porque a Arte é muito maior do que desenhar! Podemos descobrir técnicas, conhecer culturas, criar movimentos, inventar histórias e aprender a observar. Mesmo quem desenha há muito tempo pode descobrir algo novo."
+      },
+      "perguntas_abertas": [
+        "O que mais podemos aprender por meio da Arte?",
+        "Como uma turma pode criar algo em conjunto?",
+        "Que obra você gostaria de compartilhar com a comunidade escolar?"
+      ],
+      "atividade": {
+        "nome": "Pequena exposição da turma",
+        "objetivo": "Compartilhar produções e praticar a apreciação respeitosa.",
+        "materiais": [
+          "produções das crianças",
+          "etiquetas de papel"
+        ],
+        "passos": [
+          "Cada criança escolhe uma obra para compartilhar, se desejar.",
+          "Cria um título e uma pequena legenda.",
+          "A turma visita a exposição e deixa comentários respeitosos ou perguntas."
+        ]
+      },
+      "conexoes": [
+        "BNCC",
+        "cultura",
+        "língua portuguesa",
+        "história",
+        "projetos coletivos"
+      ],
+      "cuidados_pedagogicos": [
+        "Não reduzir Arte a decoração ou atividades para datas comemorativas.",
+        "Garantir oportunidades para diferentes linguagens artísticas.",
+        "Evitar classificar as crianças apenas pela habilidade técnica."
+      ],
+      "palavras_chave": [
+        "escola",
+        "educação artística",
+        "criação",
+        "apreciação",
+        "cultura",
+        "aprendizagem"
+      ]
+    },
+    "escola_002": {
+      "tema": "Arte e outras disciplinas",
+      "conceito": "A Arte pode dialogar com diferentes áreas do conhecimento, mantendo seus próprios saberes, linguagens, procedimentos e objetivos.",
+      "explicacao_infantil": "Uma pintura de uma floresta pode nos levar a estudar plantas em Ciências, paisagens em Geografia, histórias em Língua Portuguesa e formas e padrões em Matemática. Cada área faz perguntas diferentes sobre o mesmo tema.",
+      "dialogo_exemplar": {
+        "crianca": "Candinho, posso aprender Matemática com Arte?",
+        "candinho": "Podemos descobrir formas, padrões, simetrias e ritmos em muitas obras. E também podemos observar como os artistas fazem escolhas. A Matemática ajuda a investigar alguns aspectos, enquanto a Arte nos convida a criar e interpretar."
+      },
+      "perguntas_abertas": [
+        "Que disciplinas podem ajudar a investigar uma obra?",
+        "O que a Arte acrescenta a um projeto sobre a natureza?",
+        "Como garantir que a criação artística não vire apenas um exercício de outra disciplina?"
+      ],
+      "atividade": {
+        "nome": "Um tema, diferentes olhares",
+        "objetivo": "Investigar um tema por meio de perguntas de diferentes áreas.",
+        "materiais": [
+          "imagem de uma paisagem",
+          "papel e materiais de criação"
+        ],
+        "passos": [
+          "Escolha uma paisagem.",
+          "Faça uma pergunta artística, uma científica e uma geográfica sobre ela.",
+          "Crie uma obra inspirada na paisagem e explique suas escolhas artísticas."
+        ]
+      },
+      "conexoes": [
+        "ciências",
+        "matemática",
+        "geografia",
+        "língua portuguesa",
+        "projetos interdisciplinares"
+      ],
+      "cuidados_pedagogicos": [
+        "Preservar objetivos e conhecimentos próprios de Arte.",
+        "Não tratar a Arte apenas como ferramenta para ensinar outros conteúdos."
+      ],
+      "palavras_chave": [
+        "interdisciplinaridade",
+        "escola",
+        "matemática",
+        "ciências",
+        "geografia",
+        "linguagens artísticas"
+      ]
+    }
+  }
+}
