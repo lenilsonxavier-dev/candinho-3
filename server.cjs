@@ -18755,6 +18755,57 @@ var ENCICLOPEDIA_ARTE_MUNDO = {
     imagemUrl: "/assets/aistudio/image_a732135a.png",
     creditoImagem: "Ilustra\xE7\xE3o educativa gerada por IA",
     fonte: "Ilustra\xE7\xE3o educativa gerada por IA (Cinesfera)"
+  },
+  musica_notas_musicais: {
+    id: "musica_notas_musicais",
+    tema: "Notas musicais e sua origem",
+    conceito: "As sete notas musicais (D\xF3, R\xE9, Mi, F\xE1, Sol, L\xE1 e Si) organizam os sons para criar melodias, escalas, can\xE7\xF5es e tocar instrumentos. Seus nomes vieram de um hino em latim dedicado a S\xE3o Jo\xE3o Batista, usado por Guido d'Arezzo (s\xE9culo XI). As notas podem ser escritas na pauta musical (cinco linhas e quatro espa\xE7os) e combinadas com figuras musicais que mostram a dura\xE7\xE3o dos sons.",
+    explicacao_infantil: "Ol\xE1, pequeno artista! Assim como usamos cores e palavras para criar hist\xF3rias, tamb\xE9m usamos sons para criar m\xFAsicas \u2014 e para isso existem as **notas musicais**! \u{1F3A8}\u{1F3B6}\n\nAs sete notas s\xE3o **D\xF3, R\xE9, Mi, F\xE1, Sol, L\xE1 e Si**. Quando colocamos todas em sequ\xEAncia, formamos uma **escala musical**. Experimente cantar subindo: *D\xF3, R\xE9, Mi, F\xE1, Sol, L\xE1, Si, D\xF3!* Depois voltando: *D\xF3, Si, L\xE1, Sol, F\xE1, Mi, R\xE9, D\xF3!* D\xE1 para sentir os sons ficando mais agudos ou mais graves!\n\nH\xE1 quase mil anos (s\xE9culo XI), um monge e professor italiano chamado **Guido d\u2019Arezzo** usou um hino em latim dedicado a S\xE3o Jo\xE3o Batista para ajudar os cantores a decorar as notas. As primeiras s\xEDlabas dos versos deram origem a **Ut, R\xE9, Mi, F\xE1, Sol e L\xE1**. Mais tarde, *Ut* virou **D\xF3** (mais f\xE1cil de cantar!), e nasceu o **Si**, com as iniciais de *Sancte Iohannes* (S\xE3o Jo\xE3o).\n\nE d\xE1 at\xE9 para escrever as notas no papel! Usamos a **pauta musical** (cinco linhas e quatro espa\xE7os), onde a posi\xE7\xE3o mostra se o som \xE9 mais agudo ou mais grave, e as **figuras musicais**, que mostram quanto tempo cada som dura!",
+    dialogo_exemplar: {
+      crianca: "Candinho, quais s\xE3o as notas musicais e de onde vieram esses nomes?",
+      candinho: "S\xE3o sete: D\xF3, R\xE9, Mi, F\xE1, Sol, L\xE1 e Si! H\xE1 quase mil anos, o monge italiano Guido d'Arezzo pegou as primeiras s\xEDlabas de um hino em latim para ensinar os cantores (Ut, R\xE9, Mi, F\xE1, Sol e L\xE1). Depois Ut virou D\xF3 e surgiu o Si, de Sancte Iohannes! Quer tentar cantar a escala subindo e descendo agora?"
+    },
+    perguntas_abertas: [
+      "Voc\xEA j\xE1 tentou cantar D\xF3, R\xE9, Mi, F\xE1, Sol, L\xE1, Si, D\xF3 subindo e depois descendo?",
+      "Se cada nota musical tivesse uma cor, qual cor voc\xEA escolheria para o D\xF3 e para o Sol?",
+      "Qual instrumento voc\xEA mais gosta de ouvir tocando essas notas: piano, viol\xE3o ou flauta?"
+    ],
+    atividade: {
+      nome: "Artista musical \u2014 Meu teclado de papel",
+      objetivo: "Conhecer a ordem das sete notas musicais brincando com cores e formas.",
+      materiais: ["papel", "l\xE1pis de cor ou canetinhas"],
+      passos: [
+        "Desenhe sete c\xEDrculos no papel.",
+        "Escreva uma nota musical em cada c\xEDrculo (D\xF3, R\xE9, Mi, F\xE1, Sol, L\xE1 e Si) e pinte cada um de uma cor diferente.",
+        "Organize os c\xEDrculos na ordem correta para montar seu pr\xF3prio teclado musical de papel!"
+      ]
+    },
+    conexoes: [
+      "m\xFAsica",
+      "escala musical",
+      "pauta musical",
+      "figuras musicais",
+      "hist\xF3ria",
+      "ritmo",
+      "artes visuais"
+    ],
+    cuidados_pedagogicos: [
+      "Convidar a crian\xE7a a experimentar cantar a escala de forma divertida, sem cobrar afina\xE7\xE3o perfeita.",
+      "Explicar o contexto hist\xF3rico de Guido d'Arezzo e do hino em latim de maneira respeitosa e acess\xEDvel."
+    ],
+    palavras_chave: [
+      "notas musicais",
+      "nota musical",
+      "d\xF3 r\xE9 mi f\xE1 sol l\xE1 si",
+      "escala musical",
+      "guido d'arezzo",
+      "pauta musical",
+      "figuras musicais",
+      "origem das notas musicais"
+    ],
+    imagemUrl: "/assets/aistudio/image_0df6d2fe.png",
+    creditoImagem: "Ilustra\xE7\xE3o educativa gerada por IA",
+    fonte: "Ilustra\xE7\xE3o educativa gerada por IA (A origem das Notas Musicais)"
   }
 };
 var LISTA_ENCICLOPEDIA_ARTE_MUNDO = Object.values(
@@ -19149,6 +19200,40 @@ var REGRAS_BUSCA_ENCICLOPEDIA = [
     frasesFortes: ["o que e estilo artistico", "estilo artistico", "estilos artisticos", "estilos de danca"],
     termosUnicos: ["estilo artistico", "estilos artisticos", "dancas urbanas", "bale classico", "danca contemporanea"],
     termosSecundarios: ["estilo", "danca", "arte", "samba", "bale", "contemporanea", "urbanas"]
+  },
+  {
+    id: "musica_notas_musicais",
+    frasesFortes: [
+      "notas musicais",
+      "nota musical",
+      "quais sao as notas musicais",
+      "origem das notas musicais",
+      "origem das notas",
+      "de onde vieram as notas",
+      "nomes das notas",
+      "do re mi",
+      "do re mi fa sol la si",
+      "escala musical",
+      "pauta musical",
+      "figuras musicais",
+      "guido d'arezzo",
+      "guido d arezzo",
+      "guido darezzo",
+      "sancte iohannes",
+      "teclado musical de papel",
+      "conhecer as notas musicais",
+      "ensina as notas musicais"
+    ],
+    termosUnicos: [
+      "notas musicais",
+      "nota musical",
+      "escala musical",
+      "pauta musical",
+      "figuras musicais",
+      "guido",
+      "arezzo"
+    ],
+    termosSecundarios: ["musica", "musicais", "melodia", "sons", "agudo", "grave", "piano", "violao", "flauta", "cantar", "hino"]
   }
 ];
 function contemTermo(textoNorm, termo) {
