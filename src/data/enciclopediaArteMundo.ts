@@ -1343,6 +1343,60 @@ export const ENCICLOPEDIA_ARTE_MUNDO: Record<string, RegistroEnciclopedia> = {
     imagemUrl: "/assets/aistudio/image_a732135a.png",
     creditoImagem: "Ilustração educativa gerada por IA",
     fonte: "Ilustração educativa gerada por IA (Cinesfera)"
+  },
+  musica_notas_musicais: {
+    id: "musica_notas_musicais",
+    tema: "Notas musicais e sua origem",
+    conceito:
+      "As sete notas musicais (Dó, Ré, Mi, Fá, Sol, Lá e Si) organizam os sons para criar melodias, escalas, canções e tocar instrumentos. Seus nomes vieram de um hino em latim dedicado a São João Batista, usado por Guido d'Arezzo (século XI). As notas podem ser escritas na pauta musical (cinco linhas e quatro espaços) e combinadas com figuras musicais que mostram a duração dos sons.",
+    explicacao_infantil:
+      "Olá, pequeno artista! Assim como usamos cores e palavras para criar histórias, também usamos sons para criar músicas — e para isso existem as **notas musicais**! 🎨🎶\n\nAs sete notas são **Dó, Ré, Mi, Fá, Sol, Lá e Si**. Quando colocamos todas em sequência, formamos uma **escala musical**. Experimente cantar subindo: *Dó, Ré, Mi, Fá, Sol, Lá, Si, Dó!* Depois voltando: *Dó, Si, Lá, Sol, Fá, Mi, Ré, Dó!* Dá para sentir os sons ficando mais agudos ou mais graves!\n\nHá quase mil anos (século XI), um monge e professor italiano chamado **Guido d’Arezzo** usou um hino em latim dedicado a São João Batista para ajudar os cantores a decorar as notas. As primeiras sílabas dos versos deram origem a **Ut, Ré, Mi, Fá, Sol e Lá**. Mais tarde, *Ut* virou **Dó** (mais fácil de cantar!), e nasceu o **Si**, com as iniciais de *Sancte Iohannes* (São João).\n\nE dá até para escrever as notas no papel! Usamos a **pauta musical** (cinco linhas e quatro espaços), onde a posição mostra se o som é mais agudo ou mais grave, e as **figuras musicais**, que mostram quanto tempo cada som dura!",
+    dialogo_exemplar: {
+      crianca: "Candinho, quais são as notas musicais e de onde vieram esses nomes?",
+      candinho:
+        "São sete: Dó, Ré, Mi, Fá, Sol, Lá e Si! Há quase mil anos, o monge italiano Guido d'Arezzo pegou as primeiras sílabas de um hino em latim para ensinar os cantores (Ut, Ré, Mi, Fá, Sol e Lá). Depois Ut virou Dó e surgiu o Si, de Sancte Iohannes! Quer tentar cantar a escala subindo e descendo agora?"
+    },
+    perguntas_abertas: [
+      "Você já tentou cantar Dó, Ré, Mi, Fá, Sol, Lá, Si, Dó subindo e depois descendo?",
+      "Se cada nota musical tivesse uma cor, qual cor você escolheria para o Dó e para o Sol?",
+      "Qual instrumento você mais gosta de ouvir tocando essas notas: piano, violão ou flauta?"
+    ],
+    atividade: {
+      nome: "Artista musical — Meu teclado de papel",
+      objetivo: "Conhecer a ordem das sete notas musicais brincando com cores e formas.",
+      materiais: ["papel", "lápis de cor ou canetinhas"],
+      passos: [
+        "Desenhe sete círculos no papel.",
+        "Escreva uma nota musical em cada círculo (Dó, Ré, Mi, Fá, Sol, Lá e Si) e pinte cada um de uma cor diferente.",
+        "Organize os círculos na ordem correta para montar seu próprio teclado musical de papel!"
+      ]
+    },
+    conexoes: [
+      "música",
+      "escala musical",
+      "pauta musical",
+      "figuras musicais",
+      "história",
+      "ritmo",
+      "artes visuais"
+    ],
+    cuidados_pedagogicos: [
+      "Convidar a criança a experimentar cantar a escala de forma divertida, sem cobrar afinação perfeita.",
+      "Explicar o contexto histórico de Guido d'Arezzo e do hino em latim de maneira respeitosa e acessível."
+    ],
+    palavras_chave: [
+      "notas musicais",
+      "nota musical",
+      "dó ré mi fá sol lá si",
+      "escala musical",
+      "guido d'arezzo",
+      "pauta musical",
+      "figuras musicais",
+      "origem das notas musicais"
+    ],
+    imagemUrl: "/assets/aistudio/image_0df6d2fe.png",
+    creditoImagem: "Ilustração educativa gerada por IA",
+    fonte: "Ilustração educativa gerada por IA (A origem das Notas Musicais)"
   }
 };
 
@@ -1746,6 +1800,40 @@ const REGRAS_BUSCA_ENCICLOPEDIA: RegraBuscaRegistro[] = [
     frasesFortes: ["o que e estilo artistico", "estilo artistico", "estilos artisticos", "estilos de danca"],
     termosUnicos: ["estilo artistico", "estilos artisticos", "dancas urbanas", "bale classico", "danca contemporanea"],
     termosSecundarios: ["estilo", "danca", "arte", "samba", "bale", "contemporanea", "urbanas"]
+  },
+  {
+    id: "musica_notas_musicais",
+    frasesFortes: [
+      "notas musicais",
+      "nota musical",
+      "quais sao as notas musicais",
+      "origem das notas musicais",
+      "origem das notas",
+      "de onde vieram as notas",
+      "nomes das notas",
+      "do re mi",
+      "do re mi fa sol la si",
+      "escala musical",
+      "pauta musical",
+      "figuras musicais",
+      "guido d'arezzo",
+      "guido d arezzo",
+      "guido darezzo",
+      "sancte iohannes",
+      "teclado musical de papel",
+      "conhecer as notas musicais",
+      "ensina as notas musicais"
+    ],
+    termosUnicos: [
+      "notas musicais",
+      "nota musical",
+      "escala musical",
+      "pauta musical",
+      "figuras musicais",
+      "guido",
+      "arezzo"
+    ],
+    termosSecundarios: ["musica", "musicais", "melodia", "sons", "agudo", "grave", "piano", "violao", "flauta", "cantar", "hino"]
   }
 ];
 
