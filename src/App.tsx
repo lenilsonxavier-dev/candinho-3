@@ -1797,18 +1797,18 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen p-3 sm:p-6 flex flex-col items-center justify-start overflow-y-auto overflow-x-hidden font-sans transition-colors duration-500 bg-[linear-gradient(135deg,_#1a1a2e_0%,_#16213e_100%)]">
+    <div className="h-[100dvh] min-h-0 p-2 sm:p-3 lg:p-4 flex flex-col items-center justify-center overflow-hidden font-sans transition-colors duration-500 bg-[linear-gradient(135deg,_#1a1a2e_0%,_#16213e_100%)]">
       
       {/* Main Beautiful Container */}
-      <div className="w-full max-w-[800px] rounded-[24px] sm:rounded-[30px] p-3.5 sm:p-[25px] shadow-[0_15px_50px_rgba(0,0,0,0.6)] flex flex-col my-auto transition-all duration-500 border bg-[rgba(22,_33,_62,_0.95)] backdrop-blur-[15px] border-[rgba(255,_215,_0,_0.2)]">
+      <div className="w-full max-w-[820px] flex-1 min-h-0 max-h-[820px] rounded-[20px] sm:rounded-[26px] p-3 sm:p-4 lg:p-5 shadow-[0_15px_50px_rgba(0,0,0,0.6)] flex flex-col transition-all duration-500 border bg-[rgba(22,_33,_62,_0.95)] backdrop-blur-[15px] border-[rgba(255,_215,_0,_0.2)]">
         
         {/* Header with Audio Output toggle, Share and Reset */}
-        <header className="flex items-center justify-between gap-2 sm:gap-4 mb-3 sm:mb-4 pb-3 sm:pb-[15px] border-b-2 border-[#e94560] transition-colors">
-          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+        <header className="shrink-0 flex items-center justify-between gap-2 sm:gap-4 mb-2.5 sm:mb-3 pb-2.5 sm:pb-3 border-b-2 border-[#e94560] transition-colors">
+          <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
             <img 
               src="https://i.imgur.com/fnMYS0Z.png" 
               alt="Candinho" 
-              className="w-[50px] h-[50px] sm:w-[70px] sm:h-[70px] rounded-full object-cover border-2 border-[#ffd700] animate-float flex-shrink-0 transition-all"
+              className="w-[46px] h-[46px] sm:w-[54px] sm:h-[54px] rounded-full object-cover border-2 border-[#ffd700] animate-float flex-shrink-0 transition-all"
               referrerPolicy="no-referrer"
             />
             <div className="min-w-0">
@@ -1859,10 +1859,10 @@ export default function App() {
           </div>
         </header>
 
-        {/* Custom scrollbar Chat area with optimized height */}
+        {/* Custom scrollbar Chat area filling remaining viewport height */}
         <div 
           id="chat"
-          className="h-[300px] sm:h-[380px] md:h-[400px] overflow-y-auto p-3 sm:p-5 rounded-[20px] mb-4 sm:mb-5 flex flex-col gap-3 sm:gap-[15px] scroll-behavior-smooth custom-scrollbar transition-colors bg-[rgba(15,_52,_96,_0.4)]"
+          className="flex-1 min-h-[140px] overflow-y-auto p-3 sm:p-4 rounded-[18px] mb-2.5 sm:mb-3 flex flex-col gap-3 sm:gap-[14px] scroll-behavior-smooth custom-scrollbar transition-colors bg-[rgba(15,_52,_96,_0.4)]"
         >
           <AnimatePresence initial={false}>
             {messages.map((msg, idx) => {
@@ -2067,7 +2067,7 @@ export default function App() {
 
         {/* Audio Output Bar when Candinho is speaking */}
         {(speakingMessageId || loadingAudioMessageId) && (
-          <div className="mb-3 px-3.5 py-2.5 rounded-2xl bg-[rgba(15,_52,_96,_0.65)] border border-[#ffd700]/35 flex flex-wrap items-center justify-between gap-3">
+          <div className="shrink-0 mb-2.5 px-3.5 py-2 rounded-2xl bg-[rgba(15,_52,_96,_0.65)] border border-[#ffd700]/35 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 text-xs sm:text-sm text-white font-medium">
               <Volume2 size={16} className="text-[#ffd700] shrink-0" />
               <span>
@@ -2104,7 +2104,7 @@ export default function App() {
 
         {/* Inline Microphone Error / Permission Notice (always visible even inside iframes/WebViews) */}
         {micNotice && voiceState === "idle" && (
-          <div className="mb-3 px-3.5 py-2.5 rounded-2xl bg-amber-500/15 border border-amber-400/50 flex items-center justify-between gap-2.5">
+          <div className="shrink-0 mb-2.5 px-3.5 py-2 rounded-2xl bg-amber-500/15 border border-amber-400/50 flex items-center justify-between gap-2.5">
             <div className="flex items-center gap-2 min-w-0 flex-1 text-xs sm:text-sm text-amber-100 font-medium">
               <Mic size={15} className="text-amber-300 shrink-0" />
               <span className="leading-snug">{micNotice}</span>
@@ -2122,7 +2122,7 @@ export default function App() {
 
         {/* Live Microphone Status Bar */}
         {voiceState !== "idle" && (
-          <div className="mb-3 px-3.5 py-2.5 rounded-2xl bg-[#e94560]/15 border border-[#e94560]/60 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="shrink-0 mb-2.5 px-3.5 py-2 rounded-2xl bg-[#e94560]/15 border border-[#e94560]/60 flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5 min-w-0 flex-1">
               {voiceState === "transcribing" || voiceState === "requesting" ? (
                 <Loader2 size={16} className="text-[#ffd700] animate-spin shrink-0" />
@@ -2179,7 +2179,7 @@ export default function App() {
 
         {/* Pending Uploaded Image Preview */}
         {pendingImage && (
-          <div className="mb-3 px-3 py-2 rounded-2xl bg-slate-900/75 border border-[#ffd700]/45 flex items-center justify-between gap-3">
+          <div className="shrink-0 mb-2.5 px-3 py-2 rounded-2xl bg-slate-900/75 border border-[#ffd700]/45 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
               <img
                 src={pendingImage.dataUrl}
@@ -2217,7 +2217,7 @@ export default function App() {
         />
 
         {/* Input Area with Microphone, Art Library, Text Box and Send */}
-        <div className="input-area flex items-center gap-2 sm:gap-2.5 w-full">
+        <div className="input-area shrink-0 flex items-center gap-2 sm:gap-2.5 w-full">
           <button
             type="button"
             onClick={handleToggleMic}
@@ -2231,7 +2231,7 @@ export default function App() {
                 ? "Cancelar abertura do microfone"
                 : "Falar com o Candinho pelo microfone"
             }
-            className={`min-w-[44px] min-h-[44px] sm:min-w-[50px] sm:min-h-[50px] rounded-full flex items-center justify-center transition-all cursor-pointer shrink-0 border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd700] disabled:opacity-50 ${
+            className={`min-w-[44px] min-h-[44px] sm:min-w-[46px] sm:min-h-[46px] rounded-full flex items-center justify-center transition-all cursor-pointer shrink-0 border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd700] disabled:opacity-50 ${
               voiceState === "listening"
                 ? "bg-[#e94560] text-white border-white/60 shadow-[0_0_16px_rgba(233,69,96,0.6)]"
                 : voiceState === "transcribing" || voiceState === "requesting"
@@ -2254,7 +2254,7 @@ export default function App() {
             disabled={isProcessing || voiceState !== "idle"}
             aria-label="Abrir biblioteca de obras de arte"
             title="Biblioteca de obras para ler com o Candinho"
-            className={`min-w-[44px] min-h-[44px] sm:min-w-[50px] sm:min-h-[50px] rounded-full flex items-center justify-center transition-all cursor-pointer shrink-0 border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd700] disabled:opacity-50 ${
+            className={`min-w-[44px] min-h-[44px] sm:min-w-[46px] sm:min-h-[46px] rounded-full flex items-center justify-center transition-all cursor-pointer shrink-0 border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd700] disabled:opacity-50 ${
               pendingImage
                 ? "bg-emerald-500 text-slate-950 border-emerald-300 shadow-sm"
                 : "bg-[#686de0] hover:bg-[#7c82f0] text-white border-indigo-300/60 shadow-sm"
@@ -2280,7 +2280,7 @@ export default function App() {
             }
             disabled={isProcessing || voiceState !== "idle"}
             autoComplete="off"
-            className="flex-1 min-w-0 min-h-[44px] sm:min-h-[50px] px-4 sm:px-6 py-2.5 border-2 border-[#e94560] rounded-[30px] bg-[rgba(255,255,255,0.05)] text-white text-sm sm:text-base outline-none focus:border-[#ffd700] focus:bg-[rgba(255,255,255,0.1)] transition-all placeholder-slate-400 disabled:opacity-60"
+            className="flex-1 min-w-0 min-h-[44px] sm:min-h-[46px] px-4 sm:px-5 py-2 border-2 border-[#e94560] rounded-[30px] bg-[rgba(255,255,255,0.05)] text-white text-sm sm:text-base outline-none focus:border-[#ffd700] focus:bg-[rgba(255,255,255,0.1)] transition-all placeholder-slate-400 disabled:opacity-60"
           />
           <button 
             type="button"
@@ -2289,7 +2289,7 @@ export default function App() {
               void handleSend(inputValue);
             }}
             disabled={(!inputValue.trim() && !pendingImage) || isProcessing || voiceState !== "idle"}
-            className="min-h-[44px] sm:min-h-[50px] bg-[#e94560] text-white border-none px-4 sm:px-[28px] rounded-[30px] font-bold cursor-pointer hover:bg-[#d6344d] transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5 select-none shrink-0 whitespace-nowrap text-sm sm:text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd700]"
+            className="min-h-[44px] sm:min-h-[46px] bg-[#e94560] text-white border-none px-4 sm:px-6 rounded-[30px] font-bold cursor-pointer hover:bg-[#d6344d] transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5 select-none shrink-0 whitespace-nowrap text-sm sm:text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd700]"
           >
             <span>Enviar</span>
             <Send size={15} />
@@ -2492,7 +2492,7 @@ export default function App() {
       <OfflineIndicator />
 
       {/* Footer */}
-      <footer className="text-center text-[0.72rem] text-slate-500 mt-4 flex items-center justify-center gap-1 select-none">
+      <footer className="shrink-0 text-center text-[0.7rem] text-slate-500 mt-1.5 sm:mt-2 flex items-center justify-center gap-1 select-none">
         <span>Candinho 2.0 — Criado com carinho para inspirar jovens alunos de artes!</span>
       </footer>
 
